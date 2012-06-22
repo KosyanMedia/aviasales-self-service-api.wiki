@@ -44,7 +44,7 @@ Response example:
 
 * Server should respond in 30 seconds or less.
 * All non HTTP 200 responses are errors. Response should contain text description of error.
-* All HTTP 200 replys are successful replys
+* All HTTP 200 responses are successful responses.
 
 Response content:
 * /variants - root element containing ticket variants.
