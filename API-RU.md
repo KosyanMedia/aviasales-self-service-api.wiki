@@ -92,7 +92,7 @@
         <price>1199</price>
         <profit>200</profit>
         <currency>RUB</currency>
-      <state>PAID</state>
+        <state>PAID</state>
       </booking>
       ...more bookings...
     </bookings>
