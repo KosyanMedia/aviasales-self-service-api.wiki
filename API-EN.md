@@ -46,6 +46,7 @@ Response example:
 * All non HTTP 200 responses are errors. Response should contain text description of error.
 * All HTTP 200 replys are successful replys
 
+Response content:
 * /variants - root element containing ticket variants.
 * //variant - full flight variant
 * variant/price - total price for all the passengers.
@@ -75,6 +76,7 @@ Statistics request example:
   `curl 'http://hostname.com/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret'`
 
 Statistics request parameters:
+
 *  date1 - YYYY-MM-DD date
 *  date2 - YYYY-MM-DD date
 *  partner - partner identifier
@@ -96,6 +98,8 @@ Statistics response example:
       </booking>
       ...more bookings...
     </bookings>
+
+Statistics response content:
 
 * /bookings - root element containgin all bookings
 * //booking - information on one booking
