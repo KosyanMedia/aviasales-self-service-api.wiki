@@ -5,7 +5,7 @@ Request parameters:
 *  from - IATA code of departure city/airport
 *  to - IATA code of arrival city/airport
 *  date1 - YYYY-MM-DD date of departure
-*  date2 - YYYY-MM-DD date of departure for a roundtrip journey. could be omitted
+*  date2 - YYYY-MM-DD date of departure for a roundtrip journey. Sould be omitted for oneway searches
 *  adults - "1" if omitted!
 *  children - "0" by default
 *  infants - "0" by default
