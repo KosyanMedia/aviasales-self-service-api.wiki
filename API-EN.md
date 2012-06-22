@@ -51,7 +51,7 @@ Response content:
 * //variant - full flight variant
 * variant/price - total price for all the passengers.
 * variant/currency - code of currency used in price. For example RUB.
-* variant/url - deepling to variant page for booking.
+* variant/url - deeplink to variant page for booking.
 * variant/validatingCarrier - IATA code of ticket issuing airline
 * variant/segment - 1 elements for one way, 2 for roundtrip
 * variant/segment/flight - 1..n, more than one if there're connecting points in the requested leg
