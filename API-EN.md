@@ -105,7 +105,7 @@ Statistics response content:
 * //booking - information on one booking
 * booking/id - unique identifier of booking
 * booking/created_at - YYYY-MM-DD HH:MM date and time of booking in UTC time
-* booking/marker - marker sent too booking deeplink in GET parameter marker
+* booking/marker - marker sent to booking deeplink in GET parameter marker
 * booking/from - origin IATA
 * booking/to - destination IATA
 * booking/price - prices of tickets
