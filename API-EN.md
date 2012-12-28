@@ -56,7 +56,8 @@ Response content:
 * variant/segment - 1 elements for one way, 2 for roundtrip
 * variant/segment/flight - 1..n, more than one if there're connecting points in the requested leg
 * //flight - one hop flight information 
-* flight/operatingCarrier - airline IATA code (2 latin letters)
+* flight/operatingCarrier - airline IATA code (2 latin letters) aircraft belongs to this airline
+* flight/marketingCarrier - airline IATA code (2 latin letters) of code sharing airline. Should be specified if differs with operatingCarrier
 * flight/number - 2..4 digits, full flight number is (operatingCarrier + number)
 * flight/departure - departure airport IATA code (3 latin letters)
 * flight/departureDate - departure date, 'YYYY-MM-DD', local
