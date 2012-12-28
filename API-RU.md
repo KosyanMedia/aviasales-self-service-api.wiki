@@ -58,6 +58,7 @@
 *  variant/segment/flight - 1..n, все перелёты в одну сторону
 *  //flight - информация об одном перелёте
 *  flight/operatingCarrier - код авиакомпании осуществляющей рейс
+*  flight/marketingCarrier - код авиакомпании продающей рейс, указывается если отличается от авиакомпании осуществляющей рейс (code share)
 *  flight/number - номер рейса
 *  flight/departure - IATA код аэропорта отправления
 *  flight/departureDate - дата отправления, 'YYYY-MM-DD', местное время 
