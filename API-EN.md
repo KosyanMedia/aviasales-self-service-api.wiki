@@ -113,3 +113,5 @@ Statistics response content:
 * booking/profit - metasearch agency profit for this booking
 * booking/currency - currency for fields price and profit
 * booking/state - state of booking. Possible values PROCESSING/PAID/CANCELLED
+
+please use online checker to validate your implementation of gate API http://gate-checker.appspot.com/
