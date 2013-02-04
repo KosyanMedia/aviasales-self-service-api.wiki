@@ -107,3 +107,5 @@
 *  booking/profit - прибыль партнёра от данного бронирования
 *  booking/currency -  валюта в которой указаны прибыль и цена билета
 *  booking/state - состояние брони. Допустимые значения PROCESSING/PAID/CANCELLED
+
+Используейтся онлайн инструмент http://gate-checker.appspot.com/ для проверки соответствия гейта API
