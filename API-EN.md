@@ -1,3 +1,5 @@
+## Requesting price/availability
+
 Request example:
   `curl 'http://hostname.com/api/search?from=BKK&to=BOM&date1=2012-09-25&date2=2012-10-01&adults=2&children=1&infants=1&cabin=Y&partner=jtrdr&password=pass'` 
 
@@ -72,6 +74,8 @@ Client redirects user browser to the url from variant/url tag. Client is also ab
 Full deepling booking URL built as follows variant/url + '&marker' + marker_value. marker_value is string containing 256 characters or less.
 Markers should be returned as a part of booking information in statistics.
 
+## Sales reporting
+
 Statistics request example:
 
   `curl 'http://hostname.com/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret'`
@@ -114,4 +118,4 @@ Statistics response content:
 * booking/currency - currency for fields price and profit
 * booking/state - state of booking. Possible values PROCESSING/PAID/CANCELLED
 
-please use online checker to validate your implementation of gate API http://gate-checker.appspot.com/
+**Please use this online tool to validate your implementation of gate API: http://gate-checker.appspot.com/**
