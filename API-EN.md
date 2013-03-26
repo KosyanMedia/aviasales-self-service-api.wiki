@@ -70,8 +70,8 @@ Response content:
 * flight/equipment - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
 * flight/cabin - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
 
-Client redirects user browser to the url from variant/url tag. Client is also able to add tracking marker string to variant/url URL to track customers.
-Full deepling booking URL built as follows variant/url + '&marker' + marker_value. marker_value is string containing 256 characters or less.
+Client redirects user browser to the url from variant/url tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
+Full deeplink booking URL built as follows: variant/url + '&marker' + marker_value. marker_value is a string containing 256 characters or less.
 Markers should be returned as a part of booking information in statistics.
 
 ## Sales reporting
