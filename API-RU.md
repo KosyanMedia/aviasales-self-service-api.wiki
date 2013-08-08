@@ -98,6 +98,24 @@
         <profit>200</profit>
         <currency>RUB</currency>
         <state>PAID</state>
+        <validatingCarrier>UN</validatingCarrier>
+        <segment>
+          <flight>
+            <operatingCarrier>UN</operatingCarrier>
+            <number>3</number>
+            <departure>DME</departure>
+            <departureDate>2012-09-25</departureDate>
+            <departureTime>09:55</departureTime>
+            <arrival>LED</arrival>
+            <arrivalDate>2012-09-25</arrivalDate>
+            <arrivalTime>11:10</arrivalTime>
+            <equipment>735</equipment>
+            <cabin>Y</cabin>
+          </flight>
+        </segment>
+        <adults>1</adults>
+        <children>0</children>
+        <infants>0</infants>
       </booking>
       ...more bookings...
     </bookings>
@@ -111,5 +129,9 @@
 *  booking/profit - прибыль партнёра от данного бронирования
 *  booking/currency -  валюта в которой указаны прибыль и цена билета
 *  booking/state - состояние брони. Допустимые значения PROCESSING/PAID/CANCELLED
+*  bookings/segments - информация о бронировании (аналогично поисковому запросу)
+*  bookings/adults - кол-во взрослых пассажиров
+*  bookings/children - кол-во детей
+*  bookings/children - кол-во детей до 5 лет
 
 **Используйте онлайн-инструмент http://gate-checker.appspot.com/ для проверки соответствия гейта API**
