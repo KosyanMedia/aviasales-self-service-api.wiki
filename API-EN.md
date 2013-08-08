@@ -100,6 +100,24 @@ Statistics response example:
         <profit>200</profit>
         <currency>RUB</currency>
         <state>PAID</state>
+        <validatingCarrier>UN</validatingCarrier>
+        <segment>
+          <flight>
+            <operatingCarrier>UN</operatingCarrier>
+            <number>3</number>
+            <departure>DME</departure>
+            <departureDate>2012-09-25</departureDate>
+            <departureTime>09:55</departureTime>
+            <arrival>LED</arrival>
+            <arrivalDate>2012-09-25</arrivalDate>
+            <arrivalTime>11:10</arrivalTime>
+            <equipment>735</equipment>
+            <cabin>Y</cabin>
+          </flight>
+        </segment>
+        <adults>1</adults>
+        <children>0</children>
+        <infants>0</infants>
       </booking>
       ...more bookings...
     </bookings>
@@ -117,5 +135,10 @@ Statistics response content:
 * booking/profit - metasearch agency profit for this booking
 * booking/currency - currency for fields price and profit
 * booking/state - state of booking. Possible values PROCESSING/PAID/CANCELLED
+* bookings/segment - same as in search results
+* bookings/validatingCarrier - same as in search results
+* bookings/adults - Adults
+* bookings/children - Children 
+* bookings/infants - Infants 
 
 **Please use this online tool to validate your implementation of gate API: http://gate-checker.appspot.com/**
