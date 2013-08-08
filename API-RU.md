@@ -129,9 +129,10 @@
 *  booking/profit - прибыль партнёра от данного бронирования
 *  booking/currency -  валюта в которой указаны прибыль и цена билета
 *  booking/state - состояние брони. Допустимые значения PROCESSING/PAID/CANCELLED
-*  bookings/segments - информация о бронировании (аналогично поисковому запросу)
+*  bookings/segments - информация о перелётах (аналогично поисковому запросу)
+*  bookings/validatingCarrier - информация о бронировании (аналогично поисковому запросу)
 *  bookings/adults - кол-во взрослых пассажиров
 *  bookings/children - кол-во детей
-*  bookings/children - кол-во детей до 5 лет
+*  bookings/infants - кол-во детей до 5 лет
 
 **Используйте онлайн-инструмент http://gate-checker.appspot.com/ для проверки соответствия гейта API**
