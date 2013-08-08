@@ -133,6 +133,6 @@
 *  bookings/validatingCarrier - информация о бронировании (аналогично поисковому запросу)
 *  bookings/adults - кол-во взрослых пассажиров
 *  bookings/children - кол-во детей
-*  bookings/infants - кол-во детей до 5 лет
+*  bookings/infants - кол-во детей до 2 лет
 
 **Используйте онлайн-инструмент http://gate-checker.appspot.com/ для проверки соответствия гейта API**
