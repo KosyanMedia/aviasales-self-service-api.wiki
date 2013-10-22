@@ -125,6 +125,8 @@
 *  booking/id - уникальный идентификатор бронирования 
 *  booking/created_at - YYYY-MM-DD HH:MM  время и дата бронирования в таймзоне UTC
 *  booking/marker - маркер переданные в GET параметре marker при переходе на бронирование
+*  booking/from - IATA код аэропорта отправления
+*  booking/to - IATA код аэропорта назначения
 *  booking/price - цена билетов
 *  booking/profit - прибыль партнёра от данного бронирования
 *  booking/currency - валюта в которой указаны прибыль и цена билета
