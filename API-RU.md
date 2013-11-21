@@ -83,10 +83,10 @@
   `curl 'http://hostname.com/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret'`
 
 #### Параметры запроса
-* date1 - YYYY-MM-DD дата.
-* date2 - YYYY-MM-DD дата.
-* partner - идентификатор партнёра.
-* password - пароль партнёра.
+* **date1** - YYYY-MM-DD дата.
+* **date2** - YYYY-MM-DD дата.
+* **partner** - идентификатор партнёра.
+* **password** - пароль партнёра.
 
 Ответ должен содержать все брони осуществлённые в период с date1 по date2
 
