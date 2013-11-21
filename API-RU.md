@@ -1,6 +1,6 @@
-##Запрос вариантов перелета с ценами
+## Запрос вариантов перелета с ценами
 
-###Параметры запроса
+### Параметры запроса
 
 * **from** - IATA код пункта отправления.
 * **to** - IATA пункта назначения.
@@ -13,41 +13,41 @@
 * **partner** - Идентификатор клиента делающего запрос.
 * **password** - Пароль клиента делающего запрос.
 
-###Пример запроса
+### Пример запроса
 
   `curl 'http://host/api/search?from=MOW&to=LED&date1=2012-09-25&date2=2012-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass'` 
 
-###Пример ответа
+### Пример ответа
+    <?xml version='1.0' encoding='utf-8' ?>
+    <variants>
+        <variant>
+            <price>2664</price>
+            <currency>rub</currency>
+            <url>BOOKING_PAGE_DEEPLINK</url>
+            <validatingCarrier>UN</validatingCarrier>
+            <segment>
+                <flight>
+                    <operatingCarrier>UN</operatingCarrier>
+                    <number>3</number>
+                    <departure>DME</departure>
+                    <departureDate>2012-09-25</departureDate>
+                    <departureTime>09:55</departureTime>
+                    <arrival>LED</arrival>
+                    <arrivalDate>2012-09-25</arrivalDate>
+                    <arrivalTime>11:10</arrivalTime>
+                    <equipment>735</equipment>
+                    <cabin>Y</cabin>
+                </flight>
+            </segment>
+        </variant>
+        <variant>
+        ...more variants...
+        </variant>
+    </variants>
 
 *  Сервер должен вернуть результаты поиска менее чем за 30 секунд.
 *  Ответы с любым статусом кроме HTTP 200 считаются ошибками. Тело ответа должно содержать описание ошибки.
 *  Все ответы со статусом HTTP 200 считаются успешными ответами.
-
-    <?xml version='1.0' encoding='utf-8' ?>
-    <variants>
-      <variant>
-        <price>2664</price>
-        <currency>rub</currency>
-        <url>BOOKING_PAGE_DEEPLINK</url>
-        <validatingCarrier>UN</validatingCarrier>
-        <segment>
-          <flight>
-            <operatingCarrier>UN</operatingCarrier>
-            <number>3</number>
-            <departure>DME</departure>
-            <departureDate>2012-09-25</departureDate>
-            <departureTime>09:55</departureTime>
-            <arrival>LED</arrival>
-            <arrivalDate>2012-09-25</arrivalDate>
-            <arrivalTime>11:10</arrivalTime>
-            <equipment>735</equipment>
-            <cabin>Y</cabin>
-          </flight>
-        </segment>
-       </variant>
-     <variant>
-    ...more variants...
-    </variants>
 
 #### Содержание ответа
 
@@ -75,7 +75,7 @@
 Для покупки билетов пользователь будет отправлен на URL из тега **variant/url**. Для отслеживания продаж и привязывания к посетителям передаётся дополнительный GET параметр marker.
 Полный URL бронирования строится следующим образом: variant/url + '&marker' + marker_value. marker_value - строка содержащая не более 256 символов. Маркер переданный при переходе на бронирование должен быть частью информации о бронировании в статистике, если пользователь после перехода сделал бронирование.
 
-##Статистика продаж
+## Статистика продаж
 
 Пример запроса статистики:
   `curl 'http://hostname.com/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret'`
