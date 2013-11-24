@@ -1,21 +1,22 @@
 ## Requesting price/availability
 
-Request example:
+### Request example
   `curl 'http://hostname.com/api/search?from=BKK&to=BOM&date1=2012-09-25&date2=2012-10-01&adults=2&children=1&infants=1&cabin=Y&partner=jtrdr&password=pass'` 
 
-Request parameters:
-*  from - IATA code of departure city/airport
-*  to - IATA code of arrival city/airport
-*  date1 - YYYY-MM-DD date of departure
-*  date2 - YYYY-MM-DD date of departure for a roundtrip journey. Sould be omitted for oneway searches
-*  adults - "1" if omitted!
-*  children - "0" by default
-*  infants - "0" by default
-*  cabin -  preferred booking class. "Y" for economy, "C" for business, "F" for first/premium. Empty by default (no preference)
-*  partner - partner company identificator. We will send 'aviasales' value
-*  password - password of current partner
+### Request parameters
 
-Response example:
+*  **from** - IATA code of departure city/airport.
+*  **to** - IATA code of arrival city/airport.
+*  **date1** - YYYY-MM-DD date of departure.
+*  **date2** - YYYY-MM-DD date of departure for a roundtrip journey. Sould be omitted for oneway searches.
+*  **adults** - "1" if omitted!
+*  **children** - "0" by default.
+*  **infants** - "0" by default.
+*  **cabin** -  preferred booking class. "Y" for economy, "C" for business, "F" for first/premium. Empty by default (no preference).
+*  **partner** - partner company identificator. We will send 'aviasales' value.
+*  **password** - password of current partner.
+
+### Response example
 
     <?xml version='1.0' encoding='utf-8' ?>
      <variants>
@@ -48,48 +49,49 @@ Response example:
 * All non HTTP 200 responses are errors. Response should contain text description of error.
 * All HTTP 200 responses are successful responses.
 
-Response content:
-* /variants - root element containing ticket variants.
-* //variant - full flight variant
-* variant/price - total price for all the passengers.
-* variant/currency - code of currency used in price. For example RUB.
-* variant/url - deeplink to variant page for booking.
-* variant/validatingCarrier - IATA code of ticket issuing airline
-* variant/segment - 1 elements for one way, 2 for roundtrip
-* variant/segment/flight - 1..n, more than one if there're connecting points in the requested leg
-* //flight - one hop flight information 
-* flight/operatingCarrier - airline IATA code (2 latin letters) aircraft belongs to this airline
-* flight/marketingCarrier - airline IATA code (2 latin letters) of code sharing airline. Should be specified if differs with operatingCarrier
-* flight/number - 2..4 digits, full flight number is (operatingCarrier + number)
-* flight/departure - departure airport IATA code (3 latin letters)
-* flight/departureDate - departure date, 'YYYY-MM-DD', local
-* flight/departureTime - departure time, 'HH:MM', local
-* flight/arrival - arrival airport IATA code (3 latin letters)
-* flight/arrivalDate - arrival date, 'YYYY-MM-DD', local
-* flight/arrivalTime - arrival time, 'HH:MM', local
-* flight/equipment - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
-* flight/cabin - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
+### Response content
 
-Client redirects user browser to the url from variant/url tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
-Full deeplink booking URL built as follows: variant/url + '&marker' + marker_value. marker_value is a string containing 256 characters or less.
+* **/variants** - root element containing ticket variants.
+* **//variant** - full flight variant
+* **price** - total price for all the passengers.
+* **currency** - code of currency used in price. For example RUB.
+* **url** - deeplink to variant page for booking.
+* **validatingCarrier** - IATA code of ticket issuing airline
+* **segment** - 1 elements for one way, 2 for roundtrip
+* **segment/flight** - 1..n, more than one if there're connecting points in the requested leg
+* **//flight** - one hop flight information 
+  * **operatingCarrier** - airline IATA code (2 latin letters) aircraft belongs to this airline
+  * **marketingCarrier** - airline IATA code (2 latin letters) of code sharing airline. Should be specified if differs with operatingCarrier
+  * **number** - 2..4 digits, full flight number is (operatingCarrier + number)
+  * **departure** - departure airport IATA code (3 latin letters)
+  * **departureDate** - departure date, 'YYYY-MM-DD', local
+  * **departureTime** - departure time, 'HH:MM', local
+  * **arrival** - arrival airport IATA code (3 latin letters)
+  * **arrivalDate** - arrival date, 'YYYY-MM-DD', local
+  * **arrivalTime** - arrival time, 'HH:MM', local
+  * **equipment** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
+  * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
+
+Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
+Full deeplink booking URL built as follows: `variant/url + '&marker' + marker_value`. **Marker_value** is a string containing 256 characters or less.
 Markers should be returned as a part of booking information in statistics.
 
 ## Sales reporting
 
-Statistics request example:
+### Request example
 
   `curl 'http://hostname.com/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret'`
 
-Statistics request parameters:
+### Request parameters
 
-*  date1 - YYYY-MM-DD date
-*  date2 - YYYY-MM-DD date
-*  partner - partner identifier
-*  password - password of current partner
+*  **date1** - YYYY-MM-DD date.
+*  **date2** - YYYY-MM-DD date.
+*  **partner** - partner identifier.
+*  **password** - password of current partner.
 
-response should contain all bookings created between date1 and date2
+Response should contain all bookings created between date1 and date2.
 
-Statistics response example:
+### Response example:
 
     <bookings>
       <booking>
@@ -122,23 +124,34 @@ Statistics response example:
       ...more bookings...
     </bookings>
 
-Statistics response content:
+#### Response content
 
-* /bookings - root element containgin all bookings
-* //booking - information on one booking
-* booking/id - unique identifier of booking
-* booking/created_at - YYYY-MM-DD HH:MM date and time of booking in UTC time
-* booking/marker - marker sent to booking deeplink in GET parameter marker
-* booking/from - origin IATA
-* booking/to - destination IATA
-* booking/price - prices of tickets
-* booking/profit - metasearch agency profit for this booking
-* booking/currency - currency for fields price and profit
-* booking/state - state of booking. Possible values PROCESSING/PAID/CANCELLED
-* bookings/segment - same as in search results
-* bookings/validatingCarrier - same as in search results
-* bookings/adults - Adults
-* bookings/children - Children 
-* bookings/infants - Infants 
+* **/bookings** - root element containgin all bookings.
+* **//booking** - information on one booking.
+* **id** - unique identifier of booking.
+* **created_at** - YYYY-MM-DD HH:MM date and time of booking in UTC time.
+* **marker** - marker sent to booking deeplink in GET parameter marker.
+* **from** - origin IATA.
+* **to** - destination IATA.
+* **price** - prices of tickets.
+* **profit** - metasearch agency profit for this booking.
+* **currency** - currency for fields price and profit.
+* **state** - state of booking. Possible values PROCESSING/PAID/CANCELLED.
+* **validatingCarrier** - same as in search results.
+* **segment** - same as in search results.
+* **//flight** - one hop flight information 
+  * **operatingCarrier** - airline IATA code (2 latin letters) aircraft belongs to this airline
+  * **number** - 2..4 digits, full flight number is (operatingCarrier + number)
+  * **departure** - departure airport IATA code (3 latin letters)
+  * **departureDate** - departure date, 'YYYY-MM-DD', local
+  * **departureTime** - departure time, 'HH:MM', local
+  * **arrival** - arrival airport IATA code (3 latin letters)
+  * **arrivalDate** - arrival date, 'YYYY-MM-DD', local
+  * **arrivalTime** - arrival time, 'HH:MM', local
+  * **equipment** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
+  * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
+* **adults** - Adults.
+* **children** - Children.
+* **infants** - Infants.
 
 **Please use this online tool to validate your implementation of gate API: http://gate-checker.appspot.com/**
