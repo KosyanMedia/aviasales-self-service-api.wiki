@@ -12,10 +12,12 @@
 * **cabin** -  Класс перелёта. "Y" - эконом , "C" - бизнес, "F" - первый.
 * **partner** - Идентификатор клиента делающего запрос.
 * **password** - Пароль клиента делающего запрос.
+* **locale** - Локаль (по умолчанию ru).
+
 
 ### Пример запроса
 
-  `curl 'http://host/api/search?from=MOW&to=LED&date1=2012-09-25&date2=2012-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass'` 
+  `curl 'http://host/api/search?from=MOW&to=LED&date1=2012-09-25&date2=2012-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru'` 
 
 ### Пример ответа
     <?xml version='1.0' encoding='utf-8' ?>
@@ -36,6 +38,20 @@
                     <arrivalDate>2012-09-25</arrivalDate>
                     <arrivalTime>11:10</arrivalTime>
                     <equipment>735</equipment>
+                    <cabin>Y</cabin>
+                </flight>
+            </segment>
+            <segment>
+                <flight>
+                    <operatingCarrier>UN</operatingCarrier>
+                    <number>3</number>
+                    <departure>LED</departure>
+                    <departureDate>2012-09-27</departureDate>
+                    <departureTime>09:55</departureTime>
+                    <arrival>DME</arrival>
+                    <arrivalDate>2012-09-27</arrivalDate>
+                    <arrivalTime>11:10</arrivalTime>
+                    <equipment>736</equipment>
                     <cabin>Y</cabin>
                 </flight>
             </segment>
@@ -80,13 +96,14 @@
 ## Статистика продаж
 
 ### Пример запроса
-  `curl 'http://hostname.com/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret'`
+  `curl 'http://hostname.com/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret&locale=ru'`
 
 #### Параметры запроса
 * **date1** - YYYY-MM-DD дата.
 * **date2** - YYYY-MM-DD дата.
 * **partner** - идентификатор партнёра.
 * **password** - пароль партнёра.
+* **locale** - Локаль (по умолчанию ru)
 
 Ответ должен содержать все брони осуществлённые в период с date1 по date2
 
@@ -95,6 +112,7 @@
     <bookings>
       <booking>
         <id>JHKHVR</id>
+        <PNR>VQEGQY</PNR>
         <created_at>2012-05-02 00:02:01</created_at>
         <marker>1232:1222.t</marker>
         <price>1199</price>
@@ -128,6 +146,7 @@
 *  **/bookings** - корневой элемент содержащий информацию о бронированиях.
 *  **//booking** - информации об одном бронировании.
 *  **id** - уникальный идентификатор бронирования.
+*  **PNR** - PNR бронирования
 *  **created_at** - YYYY-MM-DD HH:MM  время и дата бронирования в таймзоне UTC.
 *  **marker** - маркер переданные в GET параметре marker при переходе на бронирование.
 *  **from** - IATA код аэропорта отправления.
