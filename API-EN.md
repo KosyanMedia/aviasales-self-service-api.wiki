@@ -96,6 +96,7 @@ Response should contain all bookings created between date1 and date2.
     <bookings>
       <booking>
         <id>JHKHVR</id>
+        <PNR>AEFE3S</PNR>
         <created_at>2012-05-02 00:02:01</created_at>
         <marker>1232:1222.t</marker>
         <price>1199</price>
@@ -129,6 +130,7 @@ Response should contain all bookings created between date1 and date2.
 * **/bookings** - root element containgin all bookings.
 * **//booking** - information on one booking.
 * **id** - unique identifier of booking.
+* **PNR** - PNR of booking.
 * **created_at** - YYYY-MM-DD HH:MM date and time of booking in UTC time.
 * **marker** - marker sent to booking deeplink in GET parameter marker.
 * **from** - origin IATA.
