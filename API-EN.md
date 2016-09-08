@@ -1,7 +1,7 @@
 ## Requesting price/availability
 
 ### Request example
-  `curl 'http://hostname.com/api/search?from=BKK&to=BOM&date1=2012-09-25&date2=2012-10-01&adults=2&children=1&infants=1&cabin=Y&partner=jtrdr&password=pass'` 
+  `curl 'http://example.com/api/search?from=BKK&to=BOM&date1=2016-09-25&date2=2016-10-01&adults=2&children=1&infants=1&cabin=Y&partner=jtrdr&password=pass'` 
 
 ### Request parameters
 
@@ -25,6 +25,8 @@
        <currency>rub</currency>
        <url>BOOKING_PAGE_DEEPLINK</url>
        <validatingCarrier>UN</validatingCarrier>
+       <baggage>1PC23</baggage>
+       <seats>6</seats>       
        <segment>
         <flight>
          <operatingCarrier>UN</operatingCarrier>
@@ -54,14 +56,16 @@
 * **/variants** - root element containing ticket variants.
 * **//variant** - full flight variant
 * **price** - total price for all the passengers.
-* **currency** - code of currency used in price. For example RUB.
+* **currency** - currency code used in price. For example RUB.
 * **url** - deeplink to variant page for booking.
 * **validatingCarrier** - IATA code of ticket issuing airline
-* **segment** - 1 elements for one way, 2 for roundtrip
+* **seats** – seats available for booking by current fare. `0..9` number. `0` for no tickets available and `9` for more than 9 tickets available.
+* **baggage** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
+* **segment** - 1 element for one way, 2 for roundtrip
 * **segment/flight** - 1..n, more than one if there're connecting points in the requested leg
 * **//flight** - one hop flight information 
   * **operatingCarrier** - airline IATA code (2 latin letters) aircraft belongs to this airline
-  * **marketingCarrier** - airline IATA code (2 latin letters) of code sharing airline. Should be specified if differs with operatingCarrier
+  * **marketingCarrier** - airline IATA code (2 latin letters) of code sharing airline. Should be specified if differs with `operatingCarrier`
   * **number** - 2..4 digits, full flight number is (operatingCarrier + number)
   * **departure** - departure airport IATA code (3 latin letters)
   * **departureDate** - departure date, 'YYYY-MM-DD', local
@@ -71,16 +75,16 @@
   * **arrivalTime** - arrival time, 'HH:MM', local
   * **equipment** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
   * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
-
+  
 Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
-Full deeplink booking URL built as follows: `variant/url + '&marker' + marker_value`. **Marker_value** is a string containing 256 characters or less.
+Full deeplink booking URL built as follows: `variant/url + '&marker=' + marker_value`. **marker_value** is a string containing 256 characters or less.
 Markers should be returned as a part of booking information in statistics.
 
 ## Sales reporting
 
 ### Request example
 
-  `curl 'http://hostname.com/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret'`
+  `curl 'http://example.com/api/statistics?date1=2016-05-01&date2=2016-06-01&partner=aviasales&password=secret'`
 
 ### Request parameters
 
