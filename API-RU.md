@@ -17,7 +17,7 @@
 
 ### Пример запроса
 
-  `curl 'http://host/api/search?from=MOW&to=LED&date1=2012-09-25&date2=2012-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru'` 
+`curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2012-09-25&date2=2012-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru'` 
 
 ### Пример ответа
     <?xml version='1.0' encoding='utf-8' ?>
@@ -27,6 +27,8 @@
             <currency>rub</currency>
             <url>BOOKING_PAGE_DEEPLINK</url>
             <validatingCarrier>UN</validatingCarrier>
+            <baggage>1PC23</baggage>
+            <seats>3</seats>
             <segment>
                 <flight>
                     <operatingCarrier>UN</operatingCarrier>
@@ -73,6 +75,8 @@
 *  **currency** - валюта используемая в цене билетов.
 *  **url** - URL приземляющий пользователя на страницу бронирования билетов.
 *  **validatingCarrier** - IATA код авиакомпании - ответственного перевозчика.
+*  **seats** – количество билетов, доступных для бронирования по текущему тарифу. Цифра в диапазоне `0..9`. `0` — нет доступных билетов и `9` — доступно 9 и более билетов.
+*  **baggage** — строка в формате {N}PC{WW} где `N` — количество мест багажа по текущему тарифу, и `WW` — максимальный вес каждого места. При отсутствии информации о багаже необходимо отправить пустое значение. Для тарифов, не предусматривающих багаж, используется строка `0PC`.
 *  **segment** - сегменты перелёта. Первый сегмент перелёт туда, второй обратно.
 *  **segment/flight** - 1..n, все перелёты в одну сторону.
 *  **//flight** - информация об одном перелёте.
@@ -91,12 +95,12 @@
 Для покупки билетов пользователь будет отправлен на URL из тега **variant/url**. Для отслеживания продаж и привязывания к посетителям передаётся дополнительный GET параметр marker.
 
 Полный URL бронирования строится следующим образом: 
-`variant/url + '&marker' + marker_value`, где marker_value - строка содержащая не более 256 символов. Маркер переданный при переходе на бронирование должен быть частью информации о бронировании в статистике, если пользователь после перехода сделал бронирование.
+`variant/url + '&marker=' + marker_value`, где marker_value — строка содержащая не более 256 символов. Маркер переданный при переходе на бронирование должен быть частью информации о бронировании в статистике, если пользователь после перехода сделал бронирование.
 
 ## Статистика продаж
 
 ### Пример запроса
-  `curl 'http://hostname.com/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret&locale=ru'`
+`curl 'http://example.ru/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret&locale=ru'`
 
 #### Параметры запроса
 * **date1** - YYYY-MM-DD дата.
