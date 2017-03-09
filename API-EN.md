@@ -25,7 +25,6 @@
        <currency>rub</currency>
        <url>BOOKING_PAGE_DEEPLINK</url>
        <validatingCarrier>UN</validatingCarrier>
-       <baggage>1PC23</baggage>
        <seats>6</seats>       
        <segment>
         <flight>
@@ -39,6 +38,7 @@
          <arrivalTime>11:10</arrivalTime>
          <equipment>735</equipment> 
          <cabin>Y</cabin>
+         <baggage>1PC23</baggage>
         </flight>
        </segment>
       </variant>
@@ -60,7 +60,6 @@
 * **url** - deeplink to variant page for booking.
 * **validatingCarrier** - IATA code of ticket issuing airline
 * **seats** – seats available for booking by current fare. `0..9` number. `0` for no tickets available and `9` for more than 9 tickets available.
-* **baggage** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
 * **segment** - 1 element for one way, 2 for roundtrip
 * **segment/flight** - 1..n, more than one if there're connecting points in the requested leg
 * **//flight** - one hop flight information 
@@ -75,6 +74,8 @@
   * **arrivalTime** - arrival time, 'HH:MM', local
   * **equipment** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
   * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
+  * **baggage** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
+
   
 Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
 Full deeplink booking URL built as follows: `variant/url + '&marker=' + marker_value`. **marker_value** is a string containing 256 characters or less.
