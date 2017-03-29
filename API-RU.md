@@ -28,6 +28,7 @@
             <url>BOOKING_PAGE_DEEPLINK</url>
             <validatingCarrier>UN</validatingCarrier>
             <seats>3</seats>
+            <isCharter>false</isCharter>
             <segment>
                 <flight>
                     <operatingCarrier>UN</operatingCarrier>
@@ -77,6 +78,7 @@
 *  **url** - URL приземляющий пользователя на страницу бронирования билетов.
 *  **validatingCarrier** - IATA код авиакомпании - ответственного перевозчика.
 *  **seats** – количество билетов, доступных для бронирования по текущему тарифу. Цифра в диапазоне `0..9`. `0` — нет доступных билетов и `9` — доступно 9 и более билетов.
+*  **isCharter** — признак чартерного варианта перелёта `true|false`.
 *  **segment** - сегменты перелёта. Первый сегмент перелёт туда, второй обратно.
 *  **segment/flight** - 1..n, все перелёты в одну сторону.
 *  **//flight** - информация об одном перелёте.
