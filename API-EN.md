@@ -25,7 +25,8 @@
        <currency>rub</currency>
        <url>BOOKING_PAGE_DEEPLINK</url>
        <validatingCarrier>UN</validatingCarrier>
-       <seats>6</seats>       
+       <seats>6</seats>
+       <isCharter>false</isCharter>
        <segment>
         <flight>
          <operatingCarrier>UN</operatingCarrier>
@@ -60,6 +61,7 @@
 * **url** - deeplink to variant page for booking.
 * **validatingCarrier** - IATA code of ticket issuing airline
 * **seats** – seats available for booking by current fare. `0..9` number. `0` for no tickets available and `9` for more than 9 tickets available.
+* **isCharter** - qualifies itinerary as charter `true|false`
 * **segment** - 1 element for one way, 2 for roundtrip
 * **segment/flight** - 1..n, more than one if there're connecting points in the requested leg
 * **//flight** - one hop flight information 
