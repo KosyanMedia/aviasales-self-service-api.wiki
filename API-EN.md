@@ -1,7 +1,7 @@
 ## Requesting price/availability
 
 ### Request example
-  `curl 'http://example.com/api/search?from=BKK&to=BOM&date1=2016-09-25&date2=2016-10-01&adults=2&children=1&infants=1&cabin=Y&partner=jtrdr&password=pass'` 
+  `curl 'http://example.com/api/search?from=BKK&to=BOM&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=jtrdr&password=pass&locale=en&currency=usd'` 
 
 ### Request parameters
 
@@ -15,6 +15,8 @@
 *  **cabin** -  preferred booking class. "Y" for economy, "C" for business, "F" for first/premium. Empty by default (no preference).
 *  **partner** - partner company identificator. We will send 'aviasales' value.
 *  **password** - password of current partner.
+*  **locale** - User locale (`en` by default).
+*  **currency** - User currency (`usd` by default).
 
 ### Response example
 
@@ -22,7 +24,7 @@
      <variants>
       <variant>
        <price>2664</price>
-       <currency>rub</currency>
+       <currency>usd</currency>
        <url>BOOKING_PAGE_DEEPLINK</url>
        <validatingCarrier>UN</validatingCarrier>
        <seats>6</seats>
@@ -40,6 +42,7 @@
          <equipment>735</equipment> 
          <cabin>Y</cabin>
          <baggage>1PC23</baggage>
+         <fareCode>WOW1</fareCode>
         </flight>
        </segment>
       </variant>
@@ -51,6 +54,7 @@
 * Server should respond in 30 seconds or less.
 * All non HTTP 200 responses are errors. Response should contain text description of error.
 * All HTTP 200 responses are successful responses.
+* `BOOKING_PAGE_DEEPLINK` string is an URL to booking page. Booking page language and currency must match the language and currency provided in the request.
 
 ### Response content
 
@@ -77,6 +81,7 @@
   * **equipment** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
   * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
   * **baggage** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
+  * **fareCode** – fare code or fare basis for current variant.
 
   
 Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
