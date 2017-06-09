@@ -26,12 +26,12 @@
             <price>2664</price>
             <currency>rub</currency>
             <url>BOOKING_PAGE_DEEPLINK</url>
-            <validatingCarrier>UN</validatingCarrier>
             <seats>3</seats>
             <isCharter>false</isCharter>
             <segment>
                 <flight>
                     <operatingCarrier>UN</operatingCarrier>
+                    <marketingCarrier>SU</marketingCarrier>
                     <number>3</number>
                     <departure>DME</departure>
                     <departureDate>2012-09-25</departureDate>
@@ -43,11 +43,14 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <fareCode>WOW1</fareCode>
+                    <isBus>false</isBus>
+                    <isTrain>false</isTrain>
                 </flight>
             </segment>
             <segment>
                 <flight>
                     <operatingCarrier>UN</operatingCarrier>
+                    <marketingCarrier>SU</marketingCarrier>
                     <number>3</number>
                     <departure>LED</departure>
                     <departureDate>2012-09-27</departureDate>
@@ -59,6 +62,8 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <fareCode>WOW1</fareCode>
+                    <isBus>false</isBus>
+                    <isTrain>false</isTrain>
                 </flight>
             </segment>
         </variant>
@@ -83,14 +88,13 @@
 *  **price** - полная цена за всех пассажиров для данного перелёта.
 *  **currency** - валюта используемая в цене билетов.
 *  **url** - URL приземляющий пользователя на страницу бронирования билетов.
-*  **validatingCarrier** - IATA код авиакомпании - ответственного перевозчика.
 *  **seats** – количество билетов, доступных для бронирования по текущему тарифу. Цифра в диапазоне `0..9`. `0` — нет доступных билетов и `9` — доступно 9 и более билетов.
 *  **isCharter** — признак чартерного варианта перелёта `true|false`.
 *  **segment** - сегменты перелёта. Первый сегмент перелёт туда, второй обратно.
 *  **segment/flight** - 1..n, все перелёты в одну сторону.
 *  **//flight** - информация об одном перелёте.
-  *  **operatingCarrier** - код авиакомпании осуществляющей рейс.
-  *  **marketingCarrier** - код авиакомпании продающей рейс, указывается если отличается от авиакомпании осуществляющей рейс (code share).
+  *  **operatingCarrier** - IATA код авиакомпании осуществляющей рейс.
+  *  **marketingCarrier** - IATA код авиакомпании продающей рейс, указывается если отличается от авиакомпании осуществляющей рейс (code share).
   *  **number** - номер рейса.
   *  **departure** - IATA код аэропорта отправления.
   *  **departureDate** - дата отправления, 'YYYY-MM-DD', местное время.
@@ -101,6 +105,8 @@
   *  **equipment** - IATA транспортного средства осуществляющего перевозку.
   *  **cabin** -  класс перелёта. "Y" - эконом , "C" - бизнес, "F" - первый.
   *  **baggage** — строка в формате {N}PC{WW} где `N` — количество мест багажа по текущему тарифу, и `WW` — максимальный вес каждого места. При отсутствии информации о багаже необходимо отправить пустое значение. Для тарифов, не предусматривающих багаж, используется строка `0PC`.
+  *  **fareCode** — код тарифа для текущего варианта перелёта.
+  *  **isBus**/**isTrain** — признак того, что сегмент является частью мультимодальной перевозки и выполняется автобусом/поездом `true|false`.
   *  **fareCode** — код тарифа для текущего варианта перелёта.
 
 
@@ -135,7 +141,6 @@
         <profit>200</profit>
         <currency>RUB</currency>
         <state>PAID</state>
-        <validatingCarrier>UN</validatingCarrier>
         <segment>
           <flight>
             <operatingCarrier>UN</operatingCarrier>
@@ -172,7 +177,6 @@
 *  **currency** - валюта в которой указаны прибыль и цена билета.
 *  **state** - состояние брони. Допустимые значения PROCESSING/PAID/CANCELLED.
 *  **segment** - информация о перелётах (аналогично поисковому запросу).
-*  **validatingCarrier** - информация о бронировании (аналогично поисковому запросу).
 *  **//flight** - информация об одном перелёте.
   *  **operatingCarrier** - код авиакомпании осуществляющей рейс.
   *  **number** - номер рейса.
