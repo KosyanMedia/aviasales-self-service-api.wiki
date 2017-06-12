@@ -26,12 +26,12 @@
        <price>2664</price>
        <currency>usd</currency>
        <url>BOOKING_PAGE_DEEPLINK</url>
-       <validatingCarrier>UN</validatingCarrier>
        <seats>6</seats>
        <isCharter>false</isCharter>
        <segment>
         <flight>
          <operatingCarrier>UN</operatingCarrier>
+         <marketingCarrier>SU</marketingCarrier>
          <number>3</number>
          <departure>BKK</departure>
          <departureDate>2012-09-25</departureDate>
@@ -43,6 +43,8 @@
          <cabin>Y</cabin>
          <baggage>1PC23</baggage>
          <fareCode>WOW1</fareCode>
+         <isBus>false</isBus>
+         <isTrain>false</isTrain>
         </flight>
        </segment>
       </variant>
@@ -63,7 +65,6 @@
 * **price** - total price for all the passengers.
 * **currency** - currency code used in price. For example RUB.
 * **url** - deeplink to variant page for booking.
-* **validatingCarrier** - IATA code of ticket issuing airline
 * **seats** – seats available for booking by current fare. `0..9` number. `0` for no tickets available and `9` for more than 9 tickets available.
 * **isCharter** - qualifies itinerary as charter `true|false`
 * **segment** - 1 element for one way, 2 for roundtrip
@@ -82,6 +83,7 @@
   * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
   * **baggage** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
   * **fareCode** – fare code or fare basis for current variant.
+  * **isBus**/**isTrain** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
 
   
 Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
@@ -115,7 +117,6 @@ Response should contain all bookings created between date1 and date2.
         <profit>200</profit>
         <currency>RUB</currency>
         <state>PAID</state>
-        <validatingCarrier>UN</validatingCarrier>
         <segment>
           <flight>
             <operatingCarrier>UN</operatingCarrier>
@@ -151,7 +152,6 @@ Response should contain all bookings created between date1 and date2.
 * **profit** - metasearch agency profit for this booking.
 * **currency** - currency for fields price and profit.
 * **state** - state of booking. Possible values PROCESSING/PAID/CANCELLED.
-* **validatingCarrier** - same as in search results.
 * **segment** - same as in search results.
 * **//flight** - one hop flight information 
   * **operatingCarrier** - airline IATA code (2 latin letters) aircraft belongs to this airline
