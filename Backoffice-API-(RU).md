@@ -1,16 +1,16 @@
 ##### Содержание
-* [Получение авторизационного токена](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API-(RU)#%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%82%D0%BE%D0%BA%D0%B5%D0%BD%D0%B0) 
-* [Базовая статистика](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API-(RU)#%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0)
-* [Детализация кликов](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API-(RU)#%D0%94%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BA%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)
-* [Статистика по кликам в разрезе авиакомпаний](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D0%BA%D0%BB%D0%B8%D0%BA%D0%B0%D0%BC-%D0%B2-%D1%80%D0%B0%D0%B7%D1%80%D0%B5%D0%B7%D0%B5-%D0%B0%D0%B2%D0%B8%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B9)
-* [Статистика по направлениям](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%D0%BC)
-* [Статистика по направлениям в разбивке по хостам (в разбивке по дням)](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%D0%BC-%D0%B2-%D1%80%D0%B0%D0%B7%D0%B1%D0%B8%D0%B2%D0%BA%D0%B5-%D0%BF%D0%BE-%D1%85%D0%BE%D1%81%D1%82%D0%B0%D0%BC-%D0%B2-%D1%80%D0%B0%D0%B7%D0%B1%D0%B8%D0%B2%D0%BA%D0%B5-%D0%BF%D0%BE-%D0%B4%D0%BD%D1%8F%D0%BC)
-* [Статистика по направлениям в разбивке по хостам (суммарная)](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%D0%BC-%D0%B2-%D1%80%D0%B0%D0%B7%D0%B1%D0%B8%D0%B2%D0%BA%D0%B5-%D0%BF%D0%BE-%D1%85%D0%BE%D1%81%D1%82%D0%B0%D0%BC-%D1%81%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D0%B0%D1%8F)
-* [Статистика ошибок](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BE%D1%88%D0%B8%D0%B1%D0%BE%D0%BA)
-* [Статистика по хостам](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D1%85%D0%BE%D1%81%D1%82%D0%B0%D0%BC)
+* [Получение авторизационного токена](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(RU)#%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%82%D0%BE%D0%BA%D0%B5%D0%BD%D0%B0) 
+* [Базовая статистика](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(RU)#%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0)
+* [Детализация кликов](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(RU)#%D0%94%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BA%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)
+* [Статистика по кликам в разрезе авиакомпаний](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D0%BA%D0%BB%D0%B8%D0%BA%D0%B0%D0%BC-%D0%B2-%D1%80%D0%B0%D0%B7%D1%80%D0%B5%D0%B7%D0%B5-%D0%B0%D0%B2%D0%B8%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B9)
+* [Статистика по направлениям](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%D0%BC)
+* [Статистика по направлениям в разбивке по хостам (в разбивке по дням)](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%D0%BC-%D0%B2-%D1%80%D0%B0%D0%B7%D0%B1%D0%B8%D0%B2%D0%BA%D0%B5-%D0%BF%D0%BE-%D1%85%D0%BE%D1%81%D1%82%D0%B0%D0%BC-%D0%B2-%D1%80%D0%B0%D0%B7%D0%B1%D0%B8%D0%B2%D0%BA%D0%B5-%D0%BF%D0%BE-%D0%B4%D0%BD%D1%8F%D0%BC)
+* [Статистика по направлениям в разбивке по хостам (суммарная)](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%D0%BC-%D0%B2-%D1%80%D0%B0%D0%B7%D0%B1%D0%B8%D0%B2%D0%BA%D0%B5-%D0%BF%D0%BE-%D1%85%D0%BE%D1%81%D1%82%D0%B0%D0%BC-%D1%81%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D0%B0%D1%8F)
+* [Статистика ошибок](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BE%D1%88%D0%B8%D0%B1%D0%BE%D0%BA)
+* [Статистика по хостам](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(RU)#%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE-%D1%85%D0%BE%D1%81%D1%82%D0%B0%D0%BC)
 ## Получение токена
 ### Пример запроса
-`curl 'http://backoffice.aviasales.ru/api/auth' -H 'Connection: keep-alive' --data-binary '{"username": "aviasales_partner", "password": "e5ee9980510a4f50b0a99b32a1301013"}'`
+`curl 'https://backoffice.aviasales.ru/api/auth' -H 'Connection: keep-alive' --data-binary '{"username": "aviasales_partner", "password": "e5ee9980510a4f50b0a99b32a1301013"}'`
 ### Параметры запроса
 * username - Логин
 * password - md5-хеш от пароля
@@ -20,7 +20,7 @@
 * token - необходимо использовать полученный токен для базовой аутентификации при каждом запросе к API
 ## Базовая статистика
 ### Пример запроса
-`http://backoffice.aviasales.ru/api/statistics?interval=1d&from=2017-09-04&to=2017-09-07`
+`https://backoffice.aviasales.ru/api/statistics?interval=1d&from=2017-09-04&to=2017-09-07`
 ### Параметры запроса
 * interval - Обязательный параметр, определяющий временной период для группировки данных. Возможные значения - 10min, 1h, 1d, 1m (10 минут, 1 час, 1 день, 1 месяц).
 * from - Дата начала периода выборки данных
@@ -50,7 +50,7 @@
 
 ## Детализация кликов
 ### Пример запроса
-`http://backoffice.aviasales.ru/api/clicks?length=2&from=2017-09-04&to=2017-09-05`
+`https://backoffice.aviasales.ru/api/clicks?length=2&from=2017-09-04&to=2017-09-05`
 ### Параметры запроса
 * length - Количество записей  в ответе. Если вы хотите выбрать все записи за период, используйте пустую строку в качестве значения параметра ''. (пример: `..length=&from=..`). 
 * from - Дата начала периода выборки данных
@@ -76,7 +76,7 @@
 
 ## Статистика по кликам в разрезе авиакомпаний
 ### Пример запроса
-`http://backoffice.aviasales.ru/api/clicks_by_airline?length=1000&from=2017-09-04&to=2017-09-05`
+`https://backoffice.aviasales.ru/api/clicks_by_airline?length=1000&from=2017-09-04&to=2017-09-05`
 ### Параметры запроса
 * length - Количество записей  в ответе. Если вы хотите выбрать все записи за период, используйте пустую строку в качестве значения параметра ''. (пример: `..length=&from=..`). 
 * from - Дата начала периода выборки данных
@@ -109,7 +109,7 @@
 
 ## Статистика по направлениям
 ### Пример запроса
-`http://backoffice.aviasales.ru/api/directions?length=100&from=2017-09-04&to=2017-09-05`
+`https://backoffice.aviasales.ru/api/directions?length=100&from=2017-09-04&to=2017-09-05`
 ### Параметры запроса
 * length - Количество записей  в ответе. Если вы хотите выбрать все записи за период, используйте пустую строку в качестве значения параметра ''. (пример: `..length=&from=..`). 
 * from - Дата начала периода выборки данных
@@ -134,7 +134,7 @@
 
 ## Статистика по направлениям в разбивке по хостам (в разбивке по дням)
 ### Пример запроса
-`http://backoffice.aviasales.ru/api/directions_by_host?length=100&from=2017-09-04&to=2017-09-05`
+`https://backoffice.aviasales.ru/api/directions_by_host?length=100&from=2017-09-04&to=2017-09-05`
 ### Параметры запроса
 * length - Количество записей  в ответе. Если вы хотите выбрать все записи за период, используйте пустую строку в качестве значения параметра ''. (пример: `..length=&from=..`). 
 * from - Дата начала периода выборки данных
@@ -162,7 +162,7 @@
 
 ## Статистика по направлениям в разбивке по хостам (суммарная)
 ### Пример запроса
-`http://backoffice.aviasales.ru/api/directions_for_period?length=100&from=2017-09-04&to=2017-09-05`
+`https://backoffice.aviasales.ru/api/directions_for_period?length=100&from=2017-09-04&to=2017-09-05`
 ### Параметры запроса
 * length - Количество записей  в ответе. Если вы хотите выбрать все записи за период, используйте пустую строку в качестве значения параметра ''. (пример: `..length=&from=..`). 
 * from - Дата начала периода выборки данных
@@ -189,7 +189,7 @@
 
 ## Статистика ошибок
 ### Пример запроса
-`http://backoffice.aviasales.ru/api/errors?length=100&from=2017-09-04&to=2017-09-05`
+`https://backoffice.aviasales.ru/api/errors?length=100&from=2017-09-04&to=2017-09-05`
 ### Параметры запроса
 * length - Количество записей  в ответе. Если вы хотите выбрать все записи за период, используйте пустую строку в качестве значения параметра ''. (пример: `..length=&from=..`). 
 * from - Дата начала периода выборки данных
@@ -214,7 +214,7 @@
 ## Статистика по хостам
 Это специфический отчёт. Для него необходимо использовать метод "POST".
 ### Пример запроса
-url: `http://backoffice.aviasales.ru/api/hosts`
+url: `https://backoffice.aviasales.ru/api/hosts`
 data: `from=2017-10-02&to=2017-10-03`
 ### Параметры запроса
 * from - Дата начала периода выборки данных
