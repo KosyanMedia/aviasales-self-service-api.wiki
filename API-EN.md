@@ -42,6 +42,7 @@
          <equipment>735</equipment> 
          <cabin>Y</cabin>
          <baggage>1PC23</baggage>
+         <handbags>1PC5</handbags>
          <fareCode>WOW1</fareCode>
          <isBus>false</isBus>
          <isTrain>false</isTrain>
@@ -82,6 +83,7 @@
   * **equipment** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
   * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
   * **baggage** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
+  * **handbags** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
   * **fareCode** – fare code or fare basis for current variant.
   * **isBus**/**isTrain** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
 
