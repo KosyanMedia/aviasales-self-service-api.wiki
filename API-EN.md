@@ -63,29 +63,29 @@
 
 * **/variants** - root element containing ticket variants.
 * **//variant** - full flight variant
-* **price** - total price for all the passengers.
-* **currency** - currency code used in price. For example RUB.
-* **url** - deeplink to variant page for booking.
-* **seats** – seats available for booking by current fare. `0..9` number. `0` for no tickets available and `9` for more than 9 tickets available.
-* **isCharter** - qualifies itinerary as charter `true|false`
+* **price (mandatory)** - total price for all the passengers.
+* **currency (mandatory)** - currency code used in price. For example RUB.
+* **url (mandatory)** - deeplink to variant page for booking.
+* **seats (optional)** – seats available for booking by current fare. `0..9` number. `0` for no tickets available and `9` for more than 9 tickets available.
+* **isCharter (optional)** - qualifies itinerary as charter `true|false`
 * **segment** - 1 element for one way, 2 for roundtrip
 * **segment/flight** - 1..n, more than one if there're connecting points in the requested leg
 * **//flight** - one hop flight information 
-  * **operatingCarrier** - airline IATA code (2 latin letters) aircraft belongs to this airline
-  * **marketingCarrier** - airline IATA code (2 latin letters) of code sharing airline. Should be specified if differs with `operatingCarrier`
-  * **number** - 2..4 digits, full flight number is (operatingCarrier + number)
-  * **departure** - departure airport IATA code (3 latin letters)
-  * **departureDate** - departure date, 'YYYY-MM-DD', local
-  * **departureTime** - departure time, 'HH:MM', local
-  * **arrival** - arrival airport IATA code (3 latin letters)
-  * **arrivalDate** - arrival date, 'YYYY-MM-DD', local
-  * **arrivalTime** - arrival time, 'HH:MM', local
-  * **equipment** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
-  * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
-  * **baggage** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
-  * **handbags** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
-  * **fareCode** – fare code or fare basis for current variant.
-  * **isBus**/**isTrain** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
+  * **operatingCarrier (mandatory)** - airline IATA code (2 latin letters) aircraft belongs to this airline
+  * **marketingCarrier (optional)** - airline IATA code (2 latin letters) of code sharing airline. Should be specified if differs with `operatingCarrier`
+  * **number (mandatory)** - 2..4 digits, full flight number is (operatingCarrier + number)
+  * **departure (mandatory)** - departure airport IATA code (3 latin letters)
+  * **departureDate (mandatory)** - departure date, 'YYYY-MM-DD', local
+  * **departureTime (mandatory)** - departure time, 'HH:MM', local
+  * **arrival (mandatory)** - arrival airport IATA code (3 latin letters)
+  * **arrivalDate (mandatory)** - arrival date, 'YYYY-MM-DD', local
+  * **arrivalTime (mandatory)** - arrival time, 'HH:MM', local
+  * **equipment (optional)** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
+  * **cabin (optional)** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
+  * **baggage (optional)** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
+  * **handbags (optional)** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
+  * **fareCode (optional)** – fare code or fare basis for current variant.
+  * **isBus (optional)**/**isTrain(optional)** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
 
   
 Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
