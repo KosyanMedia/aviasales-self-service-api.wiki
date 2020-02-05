@@ -1,31 +1,31 @@
 ## Содержание
-* Deprecated endpoints
-* Получение авторизационного токена /auth
-* Передача токена
-* Базовая статистика /statistics
-* Детализация кликов /clicks
-* Статистика по кликам в разрезе авиакомпаний /airlines
-* Статистика по бронированиям /bookings
-* Статистика по направлениям /directions
-* Статистика ошибок /errors
-* Статистика по хостам /hosts
-* Дашборд /dashboard
-* Рынки /markets
-* Информация о пользователе /user_info
-* Список выгруженных отчётов /downloads
-* Отчёт с основной статистикой в виде графика /statistics/chartdata
-* Уведомления /notifications
-* Уведомления /notifications/edit
+* [Deprecated endpoints](#deprecated)
+* [Получение авторизационного токена /auth](#auth_token)
+* [Передача токена](#use_token)
+* [Базовая статистика /statistics](#statistics)
+* [Детализация кликов /clicks](#clicks)
+* [Статистика по кликам в разрезе авиакомпаний /airlines](#airlines)
+* [Статистика по бронированиям /bookings](#bookings)
+* [Статистика по направлениям /directions](#directions)
+* [Статистика ошибок /errors](#errors)
+* [Статистика по хостам /hosts](#hosts)
+* [Дашборд /dashboard](#dashboard)
+* [Рынки /markets](#markets)
+* [Информация о пользователе /user_info](#user_info)
+* [Список выгруженных отчётов /downloads](#downloads)
+* [Отчёт с основной статистикой в виде графика /statistics/chartdata](#chartdata)
+* [Уведомления /notifications](#notifications)
+* [Уведомления /notifications/edit](#notifications_edit)
 ***
 Все эндпоинты новой версии API имеют общий url: [https://backoffice.aviasales.ru/api/v2/](https://backoffice.aviasales.ru/api/v2/).
 
 Исключение: запрос для получения авторизационного токена — для него сохранился url старой версии [https://backoffice.aviasales.ru/api/](https://backoffice.aviasales.ru/api/).
-## Deprecated endpoints
+## Deprecated endpoints <a name="deprecated"></a>
 * **/directions_by_host** — статистика по направлениям в разбивке по хостам. Отчёт не используется.
 * **/debug** — эндпоинт не работает.
 * **/contact** — технический эндпоинт для отправки писем на почту и в слак, дёргается из другого сервиса. Сейчас не работает. 
 * **/notifications/create** — эндпоинт не работает. Планируется обновление всех эндпоинтов, связанных с уведомлениями. 
-## Получение авторизационного токена /auth
+## Получение авторизационного токена /auth <a name="auth_token"></a> 
 **Метод:** POST
 ### Пример запроса
 https://backoffice.aviasales.ru/api/auth
@@ -44,7 +44,7 @@ https://backoffice.aviasales.ru/api/auth
 ### Параметры ответа
 * **token** — авторизационный токен.
 * **permissions** — уровень доступа.
-## Передача токена
+## Передача токена <a name="use_token"></a>
 Полученный токен необходимо использовать для базовой аутентификации при каждом запросе к API.
 Авторизация осуществляется с помощью bearer token. В поле token вводится полученный токен, prefix остаётся пустым.
 При попытке отправить любой запрос без авторизации возвращается ответ:
@@ -59,7 +59,7 @@ https://backoffice.aviasales.ru/api/auth
 * **description** — описание ошибки.
 * **error** — наименование ошибки.
 * **status_code** — HTTP-код ошибки.
-## Базовая статистика /statistics
+## Базовая статистика /statistics <a name="statistics"></a> 
 **Метод:** GET
 ### Пример запроса
 https://backoffice.aviasales.ru/api/v2/statistics?gate_id=21&from=2019-11-04&to=2019-11-07&interval=10min
@@ -120,7 +120,7 @@ https://backoffice.aviasales.ru/api/v2/statistics?gate_id=21&from=2019-11-04&to=
   * **duration** — среднее время ответа на поисковый запрос.
   * **clicks** — количество кликов.
   * **unique_clicks** — количество уникальных кликов.
-## Детализация кликов /clicks
+## Детализация кликов /clicks <a name="clicks"></a>
 **Метод:** GET
 ### Пример запроса
 https://backoffice.aviasales.ru/api/v2/clicks?length%20=10&from=2020-01-21&to=2020-01-22&sort=date&order=descend
@@ -185,7 +185,7 @@ https://backoffice.aviasales.ru/api/v2/clicks?length%20=10&from=2020-01-21&to=20
   * **destination_1** — iata прилёта обратно.
   * **origin** — массив значений origin_0 и origin_1.
   * **destination** — массив значений destination_0 и destination_1. 
-## Статистика по кликам в разрезе авиакомпаний /airlines
+## Статистика по кликам в разрезе авиакомпаний /airlines <a name="airlines"></a>
 **Метод:** GET
 ### Пример запроса
 https://backoffice.aviasales.ru/api/v2/airlines?length=5&from=2020-01-15&to=2020-01-22&sort=total_clicks&order=descend&iata=AD 
@@ -259,7 +259,7 @@ https://backoffice.aviasales.ru/api/v2/airlines?length=5&from=2020-01-15&to=2020
   * **total_paid** — общее количество оплаченных продаж за выбранный период времени.
   * **avg_str** — среднее значение отношения оплаченных продаж к кликам за выбранный период времени.
   * **avg_clicks_share** — средний процент доли кликов по авиакомпании за выбранный период времени.
-## Статистика по бронированиям /bookings
+## Статистика по бронированиям /bookings <a name="bookings"></a>
 **Метод:** GET
 ### Пример запроса
 https://backoffice.aviasales.ru/api/v2/bookings?gate_id=7&length=10&start=0&sort=date&order=descend&market=all&booking_state=paid&from=2020-01-15&to=2020-01-22
@@ -301,7 +301,7 @@ https://backoffice.aviasales.ru/api/v2/bookings?gate_id=7&length=10&start=0&sort
   ]
 }
 ```
-## Статистика по направлениям /directions
+## Статистика по направлениям /directions <a name="directions"></a>
 **Метод:** GET
 ### Пример запроса 
 https://backoffice.aviasales.ru/api/v2/directions?length=100&from=2020-01-04&to=2020-01-06 
@@ -373,7 +373,7 @@ https://backoffice.aviasales.ru/api/v2/directions?length=100&from=2020-01-04&to=
   * **direction** —  направление поиска. Конструируется следующим образом: {origin city iata}{=>/<=>}{destination city iata}, где origin city iata — IATA-код города вылета, destination city iata — IATA-код города прилёта, => — поиск в одну сторону, <=> — поиск туда-обратно.
   * **total_profit**  — общая прибыль (в рублях).
   * **total_uniq_clicks** — общее количество уникальных кликов за выбранный период времени.
-## Статистика ошибок /errors
+## Статистика ошибок /errors <a name="errors"></a>
 **Метод:** GET
 ### Пример запроса
 https://backoffice.aviasales.ru/api/v2/errors?gate_id=37&length=10&sort=count&order=ascend&from=2020-01-16&to=2020-01-23   
@@ -421,7 +421,7 @@ https://backoffice.aviasales.ru/api/v2/errors?gate_id=37&length=10&sort=count&or
   * **errors_share** — процент ошибок.
   * **searches_share** — процент поисков.
   * **total_rows** — всего строк. Параметр неинформативный и нигде не участвует.
-## Статистика по хостам /hosts
+## Статистика по хостам /hosts <a name="hosts"></a>
 **Метод:** GET
 ### Пример запроса:
 https://backoffice.aviasales.ru/api/v2/hosts?gate_id=52&length=10&start=0&from=2020-01-16&to=2020-01-23
@@ -471,7 +471,7 @@ https://backoffice.aviasales.ru/api/v2/hosts?gate_id=52&length=10&start=0&from=2
     * **btr** — конверсия из кликов в бронирования, %.
     * **str** — конверсия из кликов в продажи, %.
     * **cpc** — цена за клик (оплаченные продажи/клики).
-## Дашборд /dashboard 
+## Дашборд /dashboard <a name="dashboard"></a>
 **Метод:** GET
 ### Пример запроса:
 https://backoffice.aviasales.ru/api/v2/dashboard?gate_id=14
@@ -605,7 +605,7 @@ https://backoffice.aviasales.ru/api/v2/dashboard?gate_id=14
 * **errors_last_3days** — список ошибок за три дня в виде массива записей, каждая из которых состоит из:
   * **code** — HTTP-код ошибки.
   * **count** — количество таких ошибок. 
-## Рынки /markets 
+## Рынки /markets <a name="markets"></a>
 **Метод:** GET
 ### Пример запроса:
 https://backoffice.aviasales.ru/api/v2/markets
@@ -627,7 +627,7 @@ https://backoffice.aviasales.ru/api/v2/markets
   "in"
 ]
 ```
-## Информация о пользователе /user_info
+## Информация о пользователе /user_info <a name="user_info"></a>
 **Метод:** GET
 ### Пример запроса:
 https://backoffice.aviasales.ru/api/v2/user_info
@@ -641,7 +641,7 @@ https://backoffice.aviasales.ru/api/v2/user_info
 ```
 ### Параметры ответа: 
 **is_first_login** — пользователь зашёл в бэкофис впервые: true/false. Если в ответе "is_first_login": true, пользователю включится онбординг. 
-## Список выгруженных отчётов /downloads
+## Список выгруженных отчётов /downloads <a name="downloads"></a>
 **Метод:** GET
 ### Пример запроса
 https://backoffice.aviasales.ru/api/downloads?gate_id=7&length=10&start=0
@@ -687,7 +687,7 @@ https://backoffice.aviasales.ru/api/downloads?gate_id=7&length=10&start=0
   * **размер**.
   * **статус**. Возможные значения: ready, in_progress. 
   * **ссылка**. 
-## Отчёт с основной статистикой в виде графика /statistics/chartdata
+## Отчёт с основной статистикой в виде графика /statistics/chartdata <a name="chartdata"></a>
 **Метод:** GET
 ### Пример запроса
 https://backoffice.aviasales.ru/api/v2/statistics/chartdata?gate_id=6&market=all&length=9&start=0&sort=time&order=descend&interval=1h&from=2020-01-16&to=2020-01-23&metrics=Searches&compare=1w 
@@ -738,7 +738,7 @@ https://backoffice.aviasales.ru/api/v2/statistics/chartdata?gate_id=6&market=all
   * **compare_to_searches** — количество поисков, с которым сравниваем. Параметр зависит от параметра запроса metrics. 
   * **time** — дата и время по UTC, за которые посчитана статистика.
   * **searches** — количество поисков. Параметр зависит от параметра запроса metrics. 
-## Уведомления /notifications
+## Уведомления /notifications <a name="notifications"></a>
 **Метод:** GET
 ### Пример запроса
 https://backoffice.aviasales.ru/api/v2/notifications
@@ -773,7 +773,7 @@ https://backoffice.aviasales.ru/api/v2/notifications
   * **type** — тип уведомления.
   * **report** — на какой отчёт в уведомлении генерируется ссылка. Обычно значение errors.
   * **created_at** — дата и время создания уведомления.
-## Уведомления /notifications/edit
+## Уведомления /notifications/edit <a name="notifications_edit"></a>
 **Метод:** GET
 ### Пример запроса
 https://backoffice.aviasales.ru/api/v2/notifications/edit?gate_id=80&id=477
