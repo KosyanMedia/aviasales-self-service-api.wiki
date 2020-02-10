@@ -1,21 +1,21 @@
 ## Table of Contents
-* [Deprecated endpoints](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#deprecated-endpoints)
-* [Get security token](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#get-security-token)
-* [Use security token](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#use-security-token)
-* [Basic statistics](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#basic-statistics)
-* [Clicks stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#clicks-stats)
-* [Clicks by airline](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#clicks-by-airline)
-* [Bookings stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#bookings-stats)
-* [Directions stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#directions-stats)
-* [Errors stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#errors-stats)
-* [Hosts stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#hosts-stats) 
-* [Dashboard](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#dashboard)
-* [Markets](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#markets)
-* [User info](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#user-info)
-* [Downloads](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#downloads)
-* [Basic statistics in chart](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#basic-statistics-in-chart)
-* [Notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#notifications)
-* [Edit notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#edit-notifications)
+* [Deprecated endpoints](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#deprecated-endpoints)
+* [Get security token](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#get-security-token)
+* [Use security token](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#use-security-token)
+* [Basic statistics](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#basic-statistics)
+* [Clicks stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#clicks-stats)
+* [Clicks by airline](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#clicks-by-airline)
+* [Bookings stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#bookings-stats)
+* [Directions stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#directions-stats)
+* [Errors stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#errors-stats)
+* [Hosts stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#hosts-stats) 
+* [Dashboard](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#dashboard)
+* [Markets](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#markets)
+* [User info](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#user-info)
+* [Downloads](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#downloads)
+* [Basic statistics in chart](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#basic-statistics-in-chart)
+* [Notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#notifications)
+* [Edit notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#edit-notifications)
 ## Deprecated endpoints
 * **/directions_by_host** — directions stats by hosts. The report is deprecated.
 * **/debug** — the endpoint does not work at the moment.
@@ -122,7 +122,7 @@ The response is a JSON object with the following keys:
   * **timeouts** — timeouts share.
   * **clicks** — clicks count.
   * **unique_clicks** — unique clicks count.
-### Clicks stats
+## Clicks stats
 **Path:**  /clicks
 
 **Method:** GET
