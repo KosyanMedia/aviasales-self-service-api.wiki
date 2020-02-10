@@ -1,239 +1,828 @@
-##### Table of Contents  
-* [Get security token](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API#get-security-token) 
-* [Base statistics](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API#base-statistics)
-* [Clicks statistics](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API#clicks-statistics)
-* [Сlicks by airline](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API#%D0%A1licks-by-airline)
-* [Directions stats](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API#directions-stats)
-* [Directions stats by hosts](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API#directions-stats-by-hosts)
-* [Directions stats for the period by hosts](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API#directions-stats-for-period-by-hosts)
-* [Errors stats](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API#errors-stats)
-* [Stats by host](https://github.com/KosyanMedia/ota-backoffice-backend/wiki/Backoffice-API#stats-by-host)
+## Table of Contents
+* [Deprecated endpoints](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#deprecated-endpoints)
+* [Get security token](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#get-security-token)
+* [Use security token](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#use-security-token)
+* [Basic statistics](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#basic-statistics)
+* [Clicks stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#clicks-stats)
+* [Clicks by airline](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#clicks-by-airline)
+* [Bookings stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#bookings-stats)
+* [Directions stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#directions-stats)
+* [Errors stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#errors-stats)
+* [Hosts stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#hosts-stats) 
+* [Dashboard](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#dashboard)
+* [Markets](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#markets)
+* [User info](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#user-info)
+* [Downloads](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#downloads)
+* [Basic statistics in chart](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#basic-statistics-in-chart)
+* [Notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#notifications)
+* [Edit notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API#edit-notifications)
+## Deprecated endpoints
+* **/directions_by_host** — directions stats by hosts. The report is deprecated.
+* **/debug** — the endpoint does not work at the moment.
+* **/contact** — technical endpoint from the external service, used for sending emails and slack texts. Does not work at the moment.
+* **/notifications/create** — does not work at the moment. We are planning to update all the notifications endpoints.
 ## Get security token
+**Path:**  /auth
+
+**Method:** POST
 ### Request example
-`curl 'http://backoffice.aviasales.ru/api/auth' -H 'Connection: keep-alive' --data-binary '{"username": "aviasales_partner", "password": "e5ee9980510a4f50b0a99b32a1301013"}'`
+https://backoffice.aviasales.ru/api/auth
 ### Request parameters
-* username - your login
-* password - md5(password)
+* **username** — your login.
+* **password** — md5 (password).
 ### Response example
-`{"token": "eyJhbGciOiJIUzI1NiIsImvhbjsdcCI6MTUwNzcwNTQzMywiaWF0IjoxNTA3MTAwNjMzfQ.eyJnYXRlX2lkIjozMDUsImV4cCI6IjIwMTctMTAtMTEgMTI6NDY6NDMiLCJpZCI6MTA1MywicGVybWlzc2lvbnMiOlsiQmFzaWMgUmVwb3J0cyJdfQ.WbdTky6E_ljRq8TtMe7d4TZKE82DfwRDplw1KtzctqI", "permissions": ["Basic Reports"]}`
+```json
+{
+ "token": "eyJhbGciOiJIUzI1NiIsImvhbjsdcCI6MTUwNzcwNTQzMywiaWF0IjoxNTA3MTAwNjMzfQ.eyJnYXRlX2lkIjozMDUsImV4cCI6IjIwMTctMTAtMTEgMTI6NDY6NDMiLCJpZCI6MTA1MywicGVybWlzc2lvbnMiOlsiQmFzaWMgUmVwb3J0cyJdfQ.WbdTky6E_ljRq8TtMe7d4TZKE82DfwRDplw1KtzctqI",
+ "permissions": [
+ "Basic Reports"
+ ]
+}
+```
 ### Response parameters
-* token - you need to use it for basic auth with every API request
+* **token** — security token.
+* **permissions** — user permissions.
+## Use security token
+You need to use your security token for basic authentication with every API request. Enter your token as a bearer token without prefix. 
+
+If a request does not contain a proper token, the following response returns: 
+```json
+{
+  "description": "Authorization header was missing",
+  "error": "Authorization Required",
+  "status_code": 401
+}
+```
+### Response parameters
+* **description** — error description.
+* **error** — error name.
+* **status_code** — HTTP status code.
+
 ## Basic statistics
+**Path:**  /statistics
+
+**Method:** GET
 ### Request example
-`http://backoffice.aviasales.ru/api/statistics?interval=1d&from=2017-09-04&to=2017-09-07`
+https://backoffice.aviasales.ru/api/v2/statistics?gate_id=21&from=2019-11-04&to=2019-11-07&interval=10min
 ### Request parameters
-* interval - You need to group statistics by time period. The possible values are 10min, 1h, 1d, 1m.
-* from - The start date. %Y-%m-%d format.
-* to - The end date. %Y-%m-%d format.
+Required parameters:
+* **interval** — grouping statistics by time period. The possible values are 
+  * 10min,
+  * 1h,
+  * 1d,
+  * 1m.
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+
+Optional parameters:
+* **gate_id** — partner id.
+* **length** — number of records in response. 
+* **start** — record number which starts the response. 
+* **market** — market where the partner operates. If you want to get all markets, use “All” value.
 ### Response example
-`{"recordsFiltered": 4, "data": [{"bookings": 217, "ctr": "0.52", "zeros": "42.84", "sales": 164, "clicks": 890, "searches": 170836, "duration": "1.03", "timeouts": "0.00", "errors": "0.01", "success": "99.99", "btr": "24.38", "unique_clicks": 576, "time": "2017-09-07", "str": "18.43"}, {"bookings": 278, "ctr": "0.66", "zeros": "40.22", "sales": 194, "clicks": 1191, "searches": 179547, "duration": "1.29", "timeouts": "0.00", "errors": "0.01", "success": "99.99", "btr": "23.34", "unique_clicks": 769, "time": "2017-09-06", "str": "16.29"}, {"bookings": 219, "ctr": "0.58", "zeros": "40.35", "sales": 156, "clicks": 1024, "searches": 177079, "duration": "1.16", "timeouts": "0.00", "errors": "0.01", "success": "99.99", "btr": "21.39", "unique_clicks": 690, "time": "2017-09-05", "str": "15.23"}, {"bookings": 240, "ctr": "0.66", "zeros": "40.59", "sales": 172, "clicks": 1096, "searches": 167166, "duration": "1.17", "timeouts": "0.00", "errors": "0.04", "success": "99.96", "btr": "21.90", "unique_clicks": 717, "time": "2017-09-04", "str": "15.69"}], "recordsTotal": 4}`
+```json
+{
+  "data": [
+    {
+      "zeros": "9.15",
+      "bookings": 0,
+      "str": "0.00",
+      "success": "89.08",
+      "sales": 0,
+      "ctr": "0.00",
+      "btr": "0.00",
+      "time": "2019-11-06 18:40:00",
+      "errors": "1.41",
+      "searches": 568,
+      "timeouts": "0.35",
+      "duration": "6.84",
+      "clicks": 0,
+
+      "unique_clicks": 0
+    },
+ ],
+  "recordsTotal": 288
+}
+```
 ### Response parameters
 The response is a JSON object with the following keys:
-* recordsFiltered - the number of records in response
-* recordsTotal - total number of records
-* data - the root key containing all records
-* * bookings -  all bookings for the period 
-* * ctr - click-through rate (number of clicks / number of searches)
-* * zeros - the percentage of zero responses
-* * sales - paid bookings count
-* * clicks - clicks count
-* * searches - searches count
-* * duration - average response time
-* * timeouts - the percentage of timeouts
-* * errors - the percentage of errors
-* * success - the percentage of successful responses
-* * btr - booking-through rate (number of bookings / number of clicks)
-* * unique_clicks - unique clicks count
-* * time - the time period for which statistics are calculated
-* * str - sell-through rate (number of paid bookings / number of clicks)
+* **recordsTotal** — total number of records.
+* **data** — the root key containing all records. Each record is a list of values:
+  * **zeros** — zero responses share.
+  * **bookings**  — all bookings for the period.
+  * **str** — sell-through rate (number of paid bookings / number of clicks).
+  * **success** — successful responses share.
+  * **sales** — paid bookings count.
+  * **ctr** — click-through rate (number of clicks / number of searches).
+  * **btr** — booking-through rate (number of bookings / number of clicks).
+  * **time** — the time period for which statistics is calculated.
+  * **errors** — errors share.
+  * **searches** — searches count.
+  * **duration** — average response time.
+  * **timeouts** — timeouts share.
+  * **clicks** — clicks count.
+  * **unique_clicks** — unique clicks count.
+### Clicks stats
+**Path:**  /clicks
 
-## Clicks statistics
+**Method:** GET
 ### Request example
-`http://backoffice.aviasales.ru/api/clicks?length=2&from=2017-09-04&to=2017-09-05`
+https://backoffice.aviasales.ru/api/v2/clicks?length%20=10&from=2020-01-21&to=2020-01-22&sort=date&order=descend
 ### Request parameters
-* length - number of records in response. If you want to get all records use empty value '' (example: `..length=&from=..`). 
-* from - The start date. %Y-%m-%d format.
-* to - The end date. %Y-%m-%d format.
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+* **sort** — type of sorting. The possible values are “date”, “price”.
+* **order** — the order how the records are sorted. The possible values are “descend” and “ascend”.
+
+Optional parameters:
+* **length** — number of records in response. 
+* **start** — record number which starts the response. 
+* **market** — market where the partner operates. If you want to get all the markets, use “All” value.
 ### Response example
-`{"recordsFiltered": 2, "recordsTotal": 2, "data": [["2017-09-05 23:13:18", "18c16hiam4", true, 6790, "m.aviasales.ru", "http://booking.example.com/search?origin=LED&detination=MOW&date1=2018-01-01&adt=1", "83.102.198.50", "LED", "MOW", "OW"], ["2017-09-05 23:07:11", "18c10erxfi", false, 13580, "iphone.aviasales.ru", "http://booking.example.com/search?origin=MOW&detination=UFA&date1=2018-01-01&date2=2018-02-01&adt=1", "83.102.198.50", "MOW, UFA", "UFA, MOW", "RT"]]}`
+```json
+{
+  "data": [
+    {
+      "date": "2020-01-21 00:00:15",
+      "id": "cqu5aa1bql1c",
+      "unique": true,
+      "price": 26791,
+      "host": "www.aviasales.ru",
+      "deeplink": "https://www.kupibilet.ru/booking/step0/Y10025JANPEECMB/WV8xMDBfMjVKQU5QRUVDTUJfZ2hlMDU2X18xNTc5NTY0MDMz:128?agent=ghe056&tag=aaa0000&marker=cqu5aa1bql1c&locale=ru",
+      "ip": "2402:4000:13c2:1897:7df5:f184:6a7a:cbe9",
+      "origin_0": "PEE",
+      "destination_0": "CMB",
+      "origin_1": null,
+      "destination_1": null,
+      "origin": [
+        "PEE",
+        null
+      ],
+      "destination": [
+        "CMB",
+        null
+      ]
+    },
+],
+  "recordsTotal": [
+    [
+      29946
+    ]
+  ]
+}
+```
+Response parameters
+The response is a JSON object with the following keys:
+* **recordsTotal** — total number of records.
+* **data** — the root key containing all records. Each record is a list of values:
+  * **date** — click datetime.
+  * **id** — click id.
+  * **unique** — is click unique: true / false.
+  * **price** — proposal price for click.
+  * **host**.
+  * **deeplink**.
+  * **ip** — user IP.
+  * **origin_0** — origin iata.
+  * **destination_0** — destination iata.
+  * **origin_1** — origin iata for return flight. 
+  * **destination_1** — destination iata for return flight.
+  * **origin** — contains values origin_0 and origin_1.
+  * **destination** — contains values destination_0 and destination_1.
+## Clicks by airline
+**Path:**  /airlines
+
+**Method:** GET
+### Request parameters
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+* **sort** — type of sorting. The possible values are
+  * iata,
+  * total_clicks,
+  * avg_str,
+  * total_uniq_clicks,
+  * avg_clicks_share.
+
+Optional parameters:
+* **length** — number of records in response.
+* **order** — the order how the records are sorted. The possible values are “descend” and “ascend”.
+* **start** — record number which starts the response.
+* **gate_id** — partner id.
+* **iata** — airline iata.
+Response example
+```json
+{
+  "data": [
+    {
+      "iata": "AD",
+      "clicks_by_date": [
+        {
+          "airline_iata": "AD",
+          "report_date": "2020-01-22",
+          "searches": 1444725,
+          "clicks": 1,
+          "uniq": 1,
+          "paid": 0,
+          "ctr": 6.92173250964716e-05,
+          "btr": 0.0,
+          "clicks_share": 0.87719298245614
+        },
+      ],
+      "total_clicks": 2,
+      "total_uniq_clicks": 2,
+      "total_searches": 3683801,
+      "total_paid": 0,
+      "avg_str": "0.00",
+      "avg_clicks_share": "0.61"
+    }
+  ],
+  "recordsTotal": 1,
+  "recordsFiltered": 1
+}
+```
+The response is a JSON object with the following keys:
+* **recordsFiltered** — the number of records in response. Returns when the request contains iata.
+* **recordsTotal** — total number of records.
+* **data** — the root key containing all records. Each record is a list of values:
+  * **iata** — airline iata.
+  * **clicks_by_date** — key containing metrics group by day:
+    * **airline_iata** — airline iata.
+    * **report_date** — date for which statistics is calculated.
+    * **searches** — searches count.
+    * **clicks** — clicks count.
+    * **uniq** — unique clicks count.
+    * **paid** — paid bookings count for the “report_date” parameter.
+    * **ctr** — clicks-through rate (number of clicks on a specific airline / number of searches).
+    * **btr** — booking-through rate (number of bookings on a specific airline / number of clicks on a specific airline).
+    * **clicks_share** — clicks share for one day.
+  * **total_clicks** — clicks count for the requested period of time.
+  * **total_uniq_clicks** — unique clicks count for the requested period of time.
+  * **total_searches** — total searches count for the requested period of time.
+  * **total_paid** — paid bookings count for the requested period of time.
+  * **avg_str** — average sell-through rate (number of paid bookings/number of clicks) for chosen period.
+  * **avg_clicks_share** — average clicks share.
+## Bookings stats
+**Path:**  /bookings
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/bookings?gate_id=7&length=10&start=0&sort=date&order=descend&market=all&booking_state=paid&from=2020-01-15&to=2020-01-22
+### Request parameters
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+* **booking_state** — booking status. The possible values are 
+  * processing,
+  * paid,
+  * cancelled,
+  * you can also use the value of all statuses “paid,processing,cancelled”.
+* **sort** — type of sorting. The possible value is “date”.
+* **length** — number of records in response. 
+* **order** —  the order how the records are sorted. The possible values are “descend” and “ascend”.
+
+Optional parameters:
+* **start** — record number which starts the response. 
+* **gate_id** — partner id.
+* **market** — market where the partner operates. If you want to get all markets, use “All”.
+* **last_hour** — is it last hour statistics: true / false.
+### Response example
+```json
+{
+  "data": [
+    {
+      "date": "2020-01-22 23:59:00",
+      "order_number": "6377760491",
+      "state": "paid",
+      "price": 1749,
+      "host": "phone.android.aviasales.ru",
+      "deeplink": "https://www.kupibilet.ru/booking/step0/Y10027JANLEDMOW/WV8xMDBfMjdKQU5MRURNT1dfZ2hlMDU2X18xNTc5NzM3MTY3:140?agent=ghe056&tag=aaa0000&marker=cr8dx7682a74&locale=ru",
+      "ip": "213.87.147.176",
+      "direction": "LED=>MOW"
+    },
+     ],
+  "recordsTotal": [
+    52208
+  ]
+}
+```
 ### Response parameters
 The response is a JSON object with the following keys:
-* recordsFiltered - the number of records in response
-* recordsTotal - total number of records
-* data - the root key containing all records.
-Each record is a list of 10 values. 
-* * record[0] - click datetime
-* * record[1] - click id
-* * record[2] - is unique
-* * record[3] - proposal price for click
-* * record[4] - host
-* * record[5] - deeplink
-* * record[6] - user ip
-* * record[7] - origin
-* * record[8] - destination
-* * record[9] - trip type ("OW"/"RT")
-
-## Сlicks by airline
-### Request example
-`http://backoffice.aviasales.ru/api/clicks_by_airline?length=1000&from=2017-09-04&to=2017-09-05`
-### Request parameters
-* length - number of records in response. If you want to get all records use empty value '' (example: `..length=&from=..`). 
-* from - The start date. %Y-%m-%d format.
-* to - The end date. %Y-%m-%d format.
-### Response example
-`{"data": [{"avg_str": "14.36", "total_searches": 2419464, "avg_clicks_share": "37.31", "total_paid": 1057, "clicks_by_date": [{"clicks_share": 36.228813559322, "searches": 1275908, "uniq": 2229, "ctr": 0.281446624678268, "report_date": "2017-09-05", "airline_iata": "XX", "btr": 15.4831523252576, "paid": 556, "clicks": 3591}, {"clicks_share": 38.3999188805516, "searches": 1143556, "uniq": 2339, "ctr": 0.331159995662652, "report_date": "2017-09-04", "airline_iata": "XX", "btr": 13.229469236863, "paid": 501, "clicks": 3787}], "total_uniq_clicks": 4568, "iata": "XX", "total_clicks": 7378}, {"avg_str": "14.64", "total_searches": 2419464, "avg_clicks_share": "21.45", "total_paid": 481, "clicks_by_date": [{"clicks_share": 21.4533316215175, "searches": 1275908, "uniq": 1012, "ctr": 0.130965555510272, "report_date": "2017-09-05", "airline_iata": "YY", "btr": 14.6020347097546, "paid": 244, "clicks": 1671}, {"clicks_share": 21.4456550624502, "searches": 1143556, "uniq": 971, "ctr": 0.141138693688809, "report_date": "2017-09-04", "airline_iata": "YY", "btr": 14.6840148698885, "paid": 237, "clicks": 1614}], "total_uniq_clicks": 1983, "iata": "YY", "total_clicks": 3285}, {"avg_str": "17.44", "total_searches": 2419464, "avg_clicks_share": "21.11", "total_paid": 435, "clicks_by_date": [{"clicks_share": 19.5780725587342, "searches": 1275908, "uniq": 810, "ctr": 0.0960100571514561, "report_date": "2017-09-05", "airline_iata": "ZZ", "btr": 18.6938775510204, "paid": 229, "clicks": 1225}, {"clicks_share": 22.6391605904322, "searches": 1143556, "uniq": 816, "ctr": 0.111319428169674, "report_date": "2017-09-04", "airline_iata": "ZZ", "btr": 16.1822466614297, "paid": 206, "clicks": 1273}], "total_uniq_clicks": 1626, "iata": "ZZ", "total_clicks": 2498}], "recordsFiltered": 175, "recordsTotal": 175}`
-### Response parameters
-The response is a JSON object with the following keys:
-* recordsFiltered - the number of records in response
-* recordsTotal - total number of records
-* data - the root key containing all records
-* * avg_str - sell-through rate (number of paid bookings/number of clicks) for chosen period
-* * total_searches - total searches count for the requested period of time
-* * avg_clicks_share - average clicks share value
-* * total_paid - paid bookings count for the requested period of time
-* * total_uniq_clicks - unique clicks count for the requested period of time
-* * iata - airline iata
-* * total_clicks - clicks count for the requested period of time
-* * clicks_by_date - key containing metrics group by day
-* * * clicks_share - clicks share value for one day
-* * * searches - searches count
-* * * uniq - unique clicks count
-* * * ctr - clicks-through rate (number of clicks on a specific airline / number of searches)
-* * * report_date - date for which statistics are calculated
-* * * airline_iata - airline iata
-* * * btr - booking-through rate (number of bookings on a specific airline / number of clicks on a specific airline)
-* * * paid - paid bookings count for the report_date
-* * * clicks - clicks count
-
+* **recordsTotal** — total number of records.
+* **data** — the root key containing all records. Each record is a list of values:
+  * **date** — booking datetime.
+  * **order_number**.
+  * **state** — booking status.
+  * **price** — booking price in RUB.
+  * **host**.
+  * **deeplink**.
+  * **ip** — user IP.
+  * **direction** — direction. We split OW and RT stats so “=>” means OW, “<=>” means RT.
 ## Directions stats
+**Path:**/directions
+
+**Method:** GET
 ### Request example
-`http://backoffice.aviasales.ru/api/directions?length=100&from=2017-09-04&to=2017-09-05`
+https://backoffice.aviasales.ru/api/v2/directions?length=100&from=2020-01-04&to=2020-01-06
 ### Request parameters
-* length - number of records in the response. If you want to get all records use empty value '' (example: `..length=&from=..`). 
-* from - The start date. %Y-%m-%d format.
-* to - The end date. %Y-%m-%d format.
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+* **length** — number of records in response. 
+
+Optional parameters:
+* **sort** — type of sorting. The possible values are
+  * direction,
+  * total_searches,
+  * total_profit,
+  * str,
+  * ctr,
+  * avg_check,
+  * total_clicks,
+  * total_unique_clicks,
+  * total_timeouts,
+  * total_paid_bookings,
+  * total_turnover,
+  * total_errors,
+  * total_zeros.
+* **start** — record number which starts the response. 
+* **market** — market where the partner operates. If you want to get all markets, use “All”.
+* **order** —  the order how the records are sorted. The possible values are “descend” and “ascend”.
+* **gate_id** — partner id.
+* **page** — the page where statistics is taken. The possible values are “All Directions”, “dashboard”.
 ### Response example
-`{"data": [["JEQ=>MOW", 12290, 11, 10, 0.0008950366151342555, 3, 0.2727272727272727, 11580, 3860.0], ["MOW<=>SNG", 8797, 14, 12, 0.001591451631237922, 1, 0.07142857142857142, 13760, 13760.0], ["GQM=>MOW", 7253, 68, 45, 0.009375430856197435, 8, 0.11764705882352941, 30520, 3815.0]], "recordsTotal": 3, "recordsFiltered": 3}`
+```json
+{
+  "data": [
+    {
+      "avg_check": "11216.56",
+      "total_errors": "0.04",
+      "str": "12.66",
+      "total_turnover": 661777,
+      "total_timeouts": "0.10",
+      "total_paid_bookings": 59,
+      "ctr": "0.87",
+      "total_zeros": "16.42",
+      "total_searches": 53316,
+      "total_clicks": 466,
+      "direction": "MOW<=>AER",
+      "total_profit": "26965.14",
+      "total_unique_clicks": 466
+    },
+     ],
+  "recordsTotal": [
+    278264
+  ]
+}
+```
 ### Response parameters
 The response is a JSON object with the following keys:
-* recordsFiltered - the number of records in the response
-* recordsTotal - total number of records
-* data - the root key containing all records.
-Each record is a list of 9 values. 
-* * record[0] - direction. We split OW and RT stats so `=>` means OW, '<=>' means RT.
-* * record[1] - searches count
-* * record[2] - clicks count
-* * record[3] - unique clicks count
-* * record[4] - CTR
-* * record[5] - paid bookings count
-* * record[6] - STR
-* * record[7] - turnover in RUB
-* * record[8] - average check in RUB
-
-## Directions stats by hosts
-### Request example
-`http://backoffice.aviasales.ru/api/directions_by_host?length=100&from=2017-09-04&to=2017-09-05`
-### Request parameters
-* length - number of records in the response. If you want to get all records use empty value '' (example: `..length=&from=..`). 
-* from - The start date. %Y-%m-%d format.
-* to - The end date. %Y-%m-%d format.
-### Response example
-`{"recordsTotal": 10, "data": [["2017-09-04", "search.aviasales", "AGS=>LQN", 3482, 1063, 5, 5, 0, 0, 0], ["2017-09-05", "android.aviasales", "AGS=>LQN", 3771, 520, 6, 3, 0, 0, 0], ["2017-09-05", "android.aviasales", "VHQ<=>LQN", 4628, 375, 0, 0, 0, 0, 0], ["2017-09-05", "android.aviasales", "QSM=>LAN", 2893, 333, 7, 5, 2, 5430, 136],["2017-09-05", "wl_aviasales", "AGS=>LQN", 3771, 171, 0, 0, 0, 0, 0], ["2017-09-05", "wl_aviasales", "VHQ<=>LQN", 4628, 556, 0, 0, 0, 0, 0]["2017-09-05", "m.aviasales", "QSM=>LAN", 2893, 415, 19, 14, 2, 10320, 258]], "recordsFiltered": 10, "date_start": "2017-09-04", "date_finish": "2017-09-05"}`
-### Response parameters
-The response is a JSON object with the following keys:
-* recordsFiltered - the number of records in the response
-* recordsTotal - total number of records
-* date_start - the start date
-* date_finish - the end date
-* data - the root key containing all records.
-Each record is a list of 10 values. 
-* * record[0] - date for which statistics are calculated
-* * record[1] - host
-* * record[2] - direction. We split OW and RT stats so `=>` means OW, '<=>' means RT.
-* * record[3] - total searches count for direction (for all hosts)
-* * record[4] - searches count 
-* * record[5] - clicks count
-* * record[6] - unique clicks count
-* * record[7] - paid bookings count
-* * record[8] - turnover in RUB
-* * record[9] - profit in RUB
-
-## Directions stats for the period by hosts
-### Request example
-`http://backoffice.aviasales.ru/api/directions_for_period?length=100&from=2017-09-04&to=2017-09-05`
-### Request parameters
-* length - number of records in the response. If you want to get all records use empty value '' (example: `..length=&from=..`). 
-* from - The start date. %Y-%m-%d format.
-* to - The end date. %Y-%m-%d format.
-### Response example
-`{"date_finish": "2017-09-05", "data": [["search.aviasales", "PLD=>JSG", 12290, 4127, 4, 3, 2, 8240, 206], ["iphone.aviasales", "PLD=>JSG", 12290, 3184, 3, 3, 0, 0, 0], ["m.aviasales", "PLD=>JSG", 12290, 2053, 0, 0, 0, 0, 0], ["android.aviasales", "PLD=>JSG", 12290, 1796, 1, 1, 1, 3340, 84], ["wl_aviasales", "PLD=>JSG", 12290, 868, 3, 3, 0, 0, 0], ["ipad.aviasales", "PLD=>JSG", 12290, 251, 0, 0, 0, 0, 0], ["wp.aviasales", "PLD=>JSG", 12290, 11, 0, 0, 0, 0, 0], ["search.aviasales", "JSG<=>LBQ", 8797, 3709, 10, 8, 1, 13760, 344], ["iphone.aviasales", "JSG<=>LBQ", 8797, 1762, 1, 1, 0, 0, 0], ["m.aviasales", "JSG<=>LBQ", 8797, 1342, 1, 1, 0, 0, 0], ["wl_aviasales", "JSG<=>LBQ", 8797, 1113, 1, 1, 0, 0, 0]], "recordsTotal": 127, "recordsFiltered": 127, "date_start": "2017-09-04"}`
-### Response parameters
-The response is a JSON object with the following keys:
-* recordsFiltered - the number of records in the response
-* recordsTotal - total number of records
-* date_start - the start date
-* date_finish - the end date
-* data - the root key containing all records.
-Each record is a list of 9 values. 
-* * record[0] - host
-* * record[1] - direction. We split OW and RT stats so `=>` means OW, '<=>' means RT.
-* * record[2] - total searches count for direction (for all hosts)
-* * record[3] - searches count 
-* * record[4] - clicks count
-* * record[5] - unique clicks count
-* * record[6] - paid bookings count
-* * record[7] - turnover in RUB
-* * record[8] - profit in RUB
-
+* **recordsTotal** — total number of records.
+* **data** — the root key containing all records. Each record is a list of values:
+  * **avg_check** — average check in RUB.
+  * **total_errors** — errors share. 
+  * **str** — sell-through rate (number of paid bookings/number of clicks) for chosen period.
+  * **total_turnover** —  turnover in RUB.
+  * **total_timeouts** — timeouts share.
+  * **total_paid_bookings** — paid bookings count.
+  * **ctr** — clicks-through rate (number of clicks on a specific airline / number of searches).
+  * **total_zeros** — zero responses count.
+  * **total_searches**  — searches count.
+  * **total_clicks** — clicks count.
+  * **direction** — direction. We split OW and RT stats so “=>” means OW, “<=>” means RT.
+  * **total_profit** —  profit in RUB.
+  * **total_uniq_clicks** — unique clicks count.
 ## Errors stats
-### Request example
-`http://backoffice.aviasales.ru/api/errors?length=100&from=2017-09-04&to=2017-09-05`
-### Request parameters
-* length - number of records in the response. If you want to get all records use empty value '' (example: `..length=&from=..`). 
-* from - The start date. %Y-%m-%d format.
-* to - The end date. %Y-%m-%d format.
-### Response example
-`{"recordsFiltered": 2, "data": [[null, "(<class 'tornado.gen.TimeoutError'>, TimeoutError('Timeout',))", 14, 17, 461804, "SIP1209LED200"], [null, "(<class 'KeyError'>, KeyError('W',))", 3, 17, 461804, "UFA1509AER100"]], "recordsTotal": 2, "total_searches_count": 461804, "total_errors_count": 17}`
-### Response parameters
-The response is a JSON object with the following keys:
-* recordsFiltered - the number of records in the response
-* recordsTotal - total number of records
-* total_searches_count - total searches count
-* total_errors_count - total errors count
-* data - the root key containing all records.
-Each record is a list of 9 values. 
-* * record[0] - HTTP error code if it is HTTP error else null value
-* * record[1] - error text
-* * record[2] - specific error count
-* * record[3] - total error count (sum all errors)
-* * record[4] - total searches count
-* * record[5] - search example
+**Path:**  /errors
 
-## Stats by host
-This is a specific report. You need use "POST" method.
+**Method:** GET
 ### Request example
-url: `http://backoffice.aviasales.ru/api/hosts`
-data: `from=2017-10-02&to=2017-10-03`
-### Request parameters 
-* from - The start date. %Y-%m-%d format.
-* to - The end date. %Y-%m-%d format.
+https://backoffice.aviasales.ru/api/v2/errors?gate_id=37&length=10&sort=count&order=ascend&from=2020-01-16&to=2020-01-23
+### Request parameters
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+* **length** — number of records in response. 
+* **sort** — type of sorting. The possible values are
+  * count,
+  * errors_share,
+  * searches_share.
+
+Optional parameters:
+* **start** — record number which starts the response. 
+* **order** —  the order how the records are sorted. The possible values are “descend” and “ascend”.
+* **gate_id** — partner id.
 ### Response example
-`{"date_start": "2017-10-02 00:00:00", "data": [{"search_aviasales_clicks": 2241, "iphone_aviasales_btr": 18.0878879404474227, "android_aviasales_paid_bookings_profit": 1000, "android_aviasales_clicks": 174, "other_aviasales_cpc": 0.0, "android_aviasales_btr": 222.182270804577701, "ipad_aviasales_paid_bookings_profit": 427, "android_aviasales_cbc": 22, "wl_aviasales_searches": 21547, "other_aviasales_pbc": 0, "iphone_aviasales_str": 20.78951985227222589, "other_aviasales_bc": 0, "search_aviasales_searches": 5057228, "other_aviasales_cbc": 0, "m_aviasales_cbc": 14, "android_aviasales_searches": 178572, "search_aviasales_btr": 25.8094519127022224, "search_aviasales_paid_bookings_profit": 757, "iphone_aviasales_cpc": 29.1404474228202249, "other_aviasales_clicks": 1, "wl_aviasales_paid_bookings_profit": 2291, "other_aviasales_paid_bookings_profit": 0, "wl_aviasales_cpc": 11.28125, "search_aviasales_str": 21.114229750149275, "wl_aviasales_cbc": 0, "ipad_aviasales_cbc": 22, "m_aviasales_searches": 247, "wl_aviasales_str": 7.2275, "android_aviasales_cpc": 22.9022448275892098, "m_aviasales_cpc": 9.571428571428571, "ipad_aviasales_searches": 17712, "date": "2017-10-02", "ipad_aviasales_bc": 7, "m_aviasales_clicks": 198, "wl_aviasales_clicks": 222, "iphone_aviasales_bc": 50, "m_aviasales_paid_bookings_profit": 1104, "iphone_aviasales_paid_bookings_profit": 49522, "other_aviasales_searches": 1198, "wl_aviasales_pbc": 22, "other_aviasales_str": 0.0, "android_aviasales_str": 17.54022788505747, "wl_aviasales_btr": 7.2275, "wl_aviasales_bc": 22, "iphone_aviasales_searches": 288922, "search_aviasales_cpc": 27.174122487722907, "m_aviasales_pbc": 10, "other_aviasales_btr": 0.0, "search_aviasales_pbc": 72, "m_aviasales_bc": 24, "iphone_aviasales_cbc": 122, "m_aviasales_str": 5.752228075222807529, "search_aviasales_bc": 88, "ipad_aviasales_pbc": 4, "ipad_aviasales_str": 22.229, "ipad_aviasales_cpc": 225.58229, "m_aviasales_btr": 14.285714285714289, "android_aviasales_pbc": 224, "iphone_aviasales_pbc": 227, "ipad_aviasales_btr": 58.229, "ipad_aviasales_clicks": 12, "android_aviasales_bc": 59, "iphone_aviasales_clicks": 178, "search_aviasales_cbc": 19}], "recordsFiltered": 1, "recordsTotal": 1, "date_finish": "2017-10-02 23:59:59"}`
+```json
+{
+  "data": [
+    {
+      "description": "Internal gate error",
+      "error_type": "PartnerError",
+      "code": 500,
+      "url": null,
+      "count": 15023,
+      "errors_share": 68.61697268658074,
+      "searches_share": 0.06991331316924737,
+      "total_rows": 1512
+    },
+    ],
+  "recordsTotal": 1512
+}
+```
 ### Response parameters
-The response is a JSON object with the following keys:
-* recordsFiltered - the number of records in the response
-* recordsTotal - total number of records
-* date_start - the start date
-* date_finish - the end date
-* data - the root key containing all records.
-Each dictionary contains stats for all possible hosts: android_aviasales, ipad_aviasales, iphone_aviasales, m_aviasales, other_aviasales, search_aviasales, wl_aviasales. 
-Stats metrics:
-* * searches - total searches count
-* * clicks - total clicks count
-* * bc - total bookings count
-* * cbc - cancelled bookings count
-* * pbc - paid bookings count
-* * paid_bookings_profit - paid bookings profit in rub
-* * cpc - cost per click (paid_bookings_profit/clicks)
-* * str - paid bookings / clicks
-* * btr - all bookings / clicks
+* **recordsTotal** — total number of records.
+* **data** — the root key containing all records. Each record is a list of values:
+  * **description** — error description. 
+  * **error_type** — error type. The possible values are “PartnerError”, “InfrastructureError”, “DeltaError”. 
+  * **code** — HTTP status code.
+  * **url** — example of search with error.
+  * **count** — errors count.
+  * **errors_share**.
+  * **searches_share**.
+  * **total_rows** — the parameter is inconclusive and we do not use it. 
+## Hosts stats
+**Path:**  /hosts
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/hosts?gate_id=52&length=10&start=0&from=2020-01-16&to=2020-01-23
+### Request parameters
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+
+Optional parameters:
+* **length** — number of records in response. 
+* **start** — record number which starts the response. 
+* **gate_id** — partner id.
+
+### Response example
+```json
+{
+  "data": {
+    "android": [
+      {
+        "searches": 478743,
+        "clicks": 3209,
+        "bc": 741,
+        "pbc": 644,
+        "cbc": 97,
+        "paid_bookings_profit": 245191,
+        "date": "2020-01-16",
+        "btr": 23.09,
+        "str": 20.07,
+        "cpc": 51.22
+      },
+        ]
+  },
+  "recordsTotal": 2
+}
+```
+### Response parameters
+* **recordsTotal** — total number of records.
+* **data** — the root key containing all records. Each record is a list of values:
+  * **adroid** — host. The possible values are “web”, “android”, “iphone”, “ipad”, “mobile”, “wl_jetradar”, “other”.
+    * **searches** — searches count.
+    * **clicks** — clicks count.
+    * **bc** — bookings count.
+    * **pbc** — paid bookings count.
+    * **cbc** — cancelled bookings count.
+    * **paid_bookings_profit** — profit in RUB.
+    * **date** — date for which statistics is calculated.
+    * **btr** — booking-through rate (number of bookings on a specific airline / number of clicks on a specific airline).
+    * **str** — sell-through rate (number of paid bookings/number of clicks) for chosen period.
+    * **cpc** — cost per click (paid_bookings_profit/clicks).
+## Dashboard
+**Path:**  /dashboard
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/dashboard?gate_id=14
+### Request parameters
+For this request no parameters are required. Security token provides all the information. 
+### Response example
+```json
+{
+  "data": [
+    {
+      "gate_id": 70,
+      "bookings_current_last_hour": 161,
+      "bookings_previous_last_hour": 374,
+      "bookings_current_yesterday": null,
+      "bookings_previous_yesterday": null,
+      "bookings_current_last_3days": 11479,
+      "bookings_previous_last_3days": 40251,
+      "avg_price_last_hour": 9449.14414414414,
+      "avg_price_yesterday": 10853.2745098039,
+      "avg_price_last_3days": 10475.5262347,
+      "str_last_hour": null,
+      "str_yesterday": null,
+      "str_last_3days": 19.9384543923823,
+      "clicks_current_last_hour": 1556,
+      "clicks_previous_last_hour": 1465,
+      "clicks_current_yesterday": 11353,
+      "clicks_previous_yesterday": 12797,
+      "clicks_current_last_3days": 51669,
+      "clicks_previous_last_3days": 178174,
+      "ctr_last_hour": 0.0,
+      "ctr_yesterday": 0.698919269991658,
+      "ctr_last_3days": 0.587521337432304,
+      "searches_current_last_hour": 0,
+      "searches_previous_last_hour": 166980,
+      "searches_current_yesterday": 1624365,
+      "searches_previous_yesterday": 1656754,
+      "searches_current_last_3days": 8794404,
+      "searches_previous_last_3days": 27213678,
+      "errors_last_hour": 0.0742226912683962,
+      "zeroes_last_hour": 17.4481310958285,
+      "timeout_last_hour": 0.0,
+      "errors_yesterday": 0.689684892250202,
+      "zeroes_yesterday": 3.31249442089678,
+      "timeout_yesterday": 0.624674872950353,
+      "errors_last_3days": 0.0962430199931684,
+      "zeroes_last_3days": 17.1015795953882,
+      "timeout_last_3days": 0.0,
+      "web_pessimizer": 100.0,
+      "mobile_pessimizer": 100.0
+    }
+  ],
+  "errors_last_hour": [
+    {
+      "code": 404,
+      "count": 2
+    },
+    {
+      "code": null,
+      "count": 15
+    }
+  ],
+  "errors_yesterday": [
+    {
+      "code": 404,
+      "count": 10
+    },
+    {
+      "code": null,
+      "count": 536
+    }
+  ],
+  "errors_last_3days": [
+    {
+      "code": 404,
+      "count": 37
+    },
+    {
+      "code": null,
+      "count": 1723
+    }
+  ]
+}
+```
+### Response parameters
+* **data** — the root key containing all records. Each record is a list of values:
+  * **gate_id** — partner id.
+  * **bookings_current_last_hour** — bookings count for the last hour. 
+  * **bookings_previous_last_hour** —  bookings count for the last hour last week.
+  * **bookings_current_yesterday** —  bookings count for yesterday.
+  * **bookings_previous_yesterday** — bookings count for the previous day a week ago.
+  * **bookings_current_last_3days** — bookings count for the last three days. 
+  * **bookings_previous_last_3days** — bookings count for the last three days a week ago. 
+  * **avg_price_last_hour** — average price for the last hour.
+  * **avg_price_yesterday** — average price for yesterday.
+  * **avg_price_last_3days** —  average price for the last three days. 
+  * **str_last_hour**— str for the last hour.
+  * **str_yesterday** — str for yesterday.
+  * **str_last_3days** — str for the last three days. 
+  * **clicks_current_last_hour** — clicks count for the last hour. 
+  * **clicks_previous_last_hour** — clicks count for the last hour a week ago.
+  * **clicks_current_yesterday** — clicks count for yesterday.
+  * **clicks_previous_yesterday** — clicks count for the previous day a week ago. 
+  * **clicks_current_last_3days** — clicks count for the last three days.
+  * **clicks_previous_last_3days** — clicks count for the last three days a week ago.
+  * **ctr_last_hour** — ctr for the last hour.
+  * **ctr_yesterday** — ctr for yesterday.
+  * **ctr_last_3days** — ctr for the last three days.
+  * **searches_current_last_hour** — searches count for the last hour. 
+  * **searches_previous_last_hour** — searches count for the last hour a week ago. 
+  * **searches_current_yesterday** — searches count for yesterday.
+  * **searches_previous_yesterday** — searches count for the previous day a week ago.
+  * **searches_current_last_3days** — searches count for the last three days.
+  * **searches_previous_last_3days** — searches count for the last three days a week ago.
+  * **errors_last_hour** — errors share for the last hour. 
+  * **zeroes_last_hour** — zeroes share for the last hour.
+  * **timeout_last_hour** — timeouts share for the last hour. 
+  * **errors_yesterday** — errors share for yesterday. 
+  * **zeroes_yesterday** — zeroes share for yesterday.
+  * **timeout_yesterday** — timeouts share for yesterday.
+  * **errors_last_3days** — errors share for the last three days.
+  * **zeroes_last_3days** — zeroes share for the last three days.
+  * **timeout_last_3days** — timeouts share for the last three days.
+  * **web_pessimizer** — pessimizer value for web-traffic.
+  * **mobile_pessimizer** — pessimizer value for mobile-traffic.
+* **errors_last_hour** — list of errors for the last hour. Each record is a list of values:
+  * **code** — HTTP status code.
+  * **count** — errors of this type count.
+* **errors_yesterday** — list of errors for the last hour. Each record is a list of values:
+  * **code** — HTTP status code.
+  * **count** — errors of this type count.
+* **errors_last_3days** — list of errors for the last hour. Each record is a list of values:
+  * **code** — HTTP status code.
+  * **count** — errors of this type count.
+## Markets
+**Path:**  /markets
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/markets
+### Request parameters
+For this request no parameters are required. Security token provides all the information. 
+### Response example
+Returns the list of available markets.
+```json
+[
+  "ru",
+  "ua",
+  "kz",
+  "by",
+  "uz",
+  "az",
+  "kg",
+  "am",
+  "None",
+  "in"
+]
+```
+## User info
+**Path:**  /user_info
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/user_info
+### Request parameters
+For this request no parameters are required. Security token provides all the information. 
+### Response example
+```json
+{
+  "is_first_login": false
+}
+```
+### Response parameters
+**is_first_login** — is it the first login in backoffice for the user:  true / false. If true, the user will get the onboarding.
+## Downloads
+**Path:**  /downloads
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/downloads?gate_id=7&length=10&start=0
+### Request parameters
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+
+Optional parameters:
+* **start** — record number which starts the response. 
+* **gate_id** — partner id.
+### Response example
+```json
+{
+  "data": [
+    [
+      "airlines",
+      "2020-01-14 08:23",
+      "5.4 sec",
+      "2019-12-15 to 2020-01-14",
+      "796 KB",
+      "Ready",
+      "0c1b395c849003ede417a5d6c0e74afa"
+    ],
+ ]
+}
+```
+### Response parameters
+* **data** — the root key containing all records. Each record is a list of values:
+  * **repot type**. The possible values are 
+    * airlines,
+    * bookings,
+    * conversions,
+    * clicks,
+    * all_routes,
+    * directions_by_host,
+    * feedbacks,
+    * bookings_detailed,
+    * clicks_detailed.
+  * **the date of report generation**.
+  * **the speed of report generation**.
+  * **time interval**.
+  * **report size**.
+  * **status**. The possible values are “ready”, “in_progress”.
+  * **link**.
+## Basic statistics in chart 
+**Path:**  /statistics/chartdata
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/statistics/chartdata?gate_id=6&market=all&length=9&start=0&sort=time&order=descend&interval=1h&from=2020-01-16&to=2020-01-23&metrics=Searches&compare=1w
+
+### Request parameters
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+* **compare** — the time period for which we compare the values. The possible values are: 
+  * 1w (last week),
+  * 1d (last day),
+  * 1m (last month),
+  * 1y (last year).
+* **metrics** — type of metrics. For the values of this parameter use capital letters. The possible values are: 
+  * Searches,
+  * Sales,
+  * Clicks,
+  * Errors,
+  * Zeros,
+  * Timeouts,
+  * Ctr,
+  * Str,
+  * Search_results.
+* **interval** — time period for which statistics is calculated. The possible values are: 
+  * 1h,
+  * 1d,
+  * 1m.
+
+Optional parameters:
+* **start** — record number which starts the response. 
+* **gate_id** — partner id.
+* **length** — number of records in response. 
+* **sort** — type of sorting. The possible value is “time”.
+* **order** — the order how the records are sorted. The possible values are “descend” and “ascend”.
+### Response example
+```json
+{
+  "data": [
+    {
+      "compare_to_searches": 29100,
+      "time": "2020-01-20 00:00",
+      "searches": 37345
+    }
+     ]
+}
+```
+### Response parameters
+* **data** — the root key containing all records. Each record is a list of values:
+  * **compare_to_searches** — searches count to which we compare the value. Depends on the “metrics“ request parameter.
+  * **time** — statistics datetime.
+  * **searches** — searches count. Depends on the “metrics“ request parameter.
+## Notifications
+**Path:**  /notifications
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/notifications
+### Request parameters
+For this request no parameters are required. Security token provides all the information. 
+### Response example
+```json
+{
+  "newNotifications": [],
+  "archivedNotifications": [
+    {
+      "id": 902,
+      "header": "Monitoring",
+      "description": "Error rate is 76%",
+      "checked": true,
+      "deleted": false,
+      "type": "error",
+      "report": "errors",
+      "created_at": "2018-10-04T09:28:00.762347"
+      }
+  ]
+}
+```
+### Response parameters
+* **newNotifications** — contains the records for new notifications.
+* **archivedNotifications** — contains the records for the notifications in the archive. Each record is a list of values:
+  * **id** — notification id. 
+  * **header** — notification header.
+  * **description** — notification description, error type.
+  * **checked** — is the notification checked: true / false.
+  * **deleted** —  is the notification deleted: true / false.
+  * **type** — notification type.
+  * **report**  — type of the report, which the notification refers to. Typically, the value is “errors“. 
+  * **created_at** — notification generation datetime. 
+## Edit notifications  
+**Path:**  /notifications/edit
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/notifications/edit?gate_id=80&id=477
+### Request parameters
+Required parameters:
+* **gate_id** — partner id.
+* **id** — notification id. 
+### Response example
+```json
+{
+  "status": "ok"
+}
+```
+### Response parameters
+**Status** — notification status. The only possible value is “ok“.
