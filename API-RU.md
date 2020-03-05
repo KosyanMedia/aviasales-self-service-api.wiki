@@ -28,6 +28,7 @@
             <url>BOOKING_PAGE_DEEPLINK</url>
             <seats>3</seats>
             <isCharter>false</isCharter>
+            <commission>0.0493</commission>
             <segment>
                 <flight>
                     <operatingCarrier>UN</operatingCarrier>
@@ -92,6 +93,7 @@
 *  **url (mandatory)** - URL приземляющий пользователя на страницу бронирования билетов.
 *  **seats (optional)** – количество билетов, доступных для бронирования по текущему тарифу. Цифра в диапазоне `0..9`. `0` — нет доступных билетов и `9` — доступно 9 и более билетов.
 *  **isCharter (optional)** — признак чартерного варианта перелёта `true|false`.
+*  **commission (optional)** - процентная ставка комиссии для конкретного предложения.
 *  **segment** - сегменты перелёта. Первый сегмент перелёт туда, второй обратно.
 *  **segment/flight** - 1..n, все перелёты в одну сторону.
 *  **//flight** - информация об одном перелёте.
