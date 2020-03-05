@@ -28,6 +28,7 @@
        <url>BOOKING_PAGE_DEEPLINK</url>
        <seats>6</seats>
        <isCharter>false</isCharter>
+       <commission>0.045</commission>
        <segment>
         <flight>
          <operatingCarrier>UN</operatingCarrier>
@@ -68,6 +69,7 @@
 * **url (mandatory)** - deeplink to variant page for booking.
 * **seats (optional)** – seats available for booking by current fare. `0..9` number. `0` for no tickets available and `9` for more than 9 tickets available.
 * **isCharter (optional)** - qualifies itinerary as charter `true|false`
+* **commission (optional)** - commission rate for a specific proposal
 * **segment** - 1 element for one way, 2 for roundtrip
 * **segment/flight** - 1..n, more than one if there're connecting points in the requested leg
 * **//flight** - one hop flight information 
