@@ -83,21 +83,21 @@ https://backoffice.aviasales.ru/api/v2/statistics?gate_id=21&from=2019-11-04&to=
 {
   "data": [
     {
-      "zeros": "9.15",
-      "bookings": 0,
-      "str": "0.00",
-      "success": "89.08",
-      "sales": 0,
-      "ctr": "0.00",
-      "btr": "0.00",
-      "time": "2019-11-06 18:40:00",
-      "errors": "1.41",
-      "searches": 568,
-      "timeouts": "0.35",
-      "duration": "6.84",
-      "clicks": 0,
-
-      "unique_clicks": 0
+      "timeouts": "0.56",
+      "zeros": "13.93",
+      "sales": 4769,
+      "errors": "0.04",
+      "duration": "3.95",
+      "str": "23.28",
+      "success": "85.48",
+      "unique_clicks": 15372,
+      "btr": "25.26",
+      "time": "2020-03-25",
+      "productivity": "0.95",
+      "ctr": "1.34",
+      "clicks": 20482,
+      "searches": 1531858,
+      "bookings": 5174
     },
  ],
   "recordsTotal": 288
@@ -119,6 +119,7 @@ https://backoffice.aviasales.ru/api/v2/statistics?gate_id=21&from=2019-11-04&to=
   * **timeouts** — процент таймаутов от общего количества поисков.
   * **duration** — среднее время ответа на поисковый запрос.
   * **clicks** — количество кликов.
+  * **productivity** — отношение фактического количества оплаченных бронирований к предсказанному. За сегодняшний день продуктивность всегда равно 0, так как мы рассчитываем её на исторических данных.
   * **unique_clicks** — количество уникальных кликов.
 ## Детализация кликов /clicks <a name="clicks"></a>
 **Метод:** GET
@@ -147,6 +148,7 @@ https://backoffice.aviasales.ru/api/v2/clicks?length%20=10&from=2020-01-21&to=20
       "host": "www.aviasales.ru",
       "deeplink": "https://www.kupibilet.ru/booking/step0/Y10025JANPEECMB/WV8xMDBfMjVKQU5QRUVDTUJfZ2hlMDU2X18xNTc5NTY0MDMz:128?agent=ghe056&tag=aaa0000&marker=cqu5aa1bql1c&locale=ru",
       "ip": "2402:4000:13c2:1897:7df5:f184:6a7a:cbe9",
+      "prediction": "0.22498",
       "origin_0": "PEE",
       "destination_0": "CMB",
       "origin_1": null,
@@ -179,6 +181,7 @@ https://backoffice.aviasales.ru/api/v2/clicks?length%20=10&from=2020-01-21&to=20
   * **host** — хост.
   * **deeplink** — диплинк.
   * **ip** — IP-адрес пользователя.
+  * **prediction** — вероятность конверсии клика в бронирование.
   * **origin_0** — iata вылета туда.
   * **destination_0** — iata прилёта туда.
   * **origin_1** — iata вылета обратно.
@@ -188,7 +191,7 @@ https://backoffice.aviasales.ru/api/v2/clicks?length%20=10&from=2020-01-21&to=20
 ## Статистика по кликам в разрезе авиакомпаний /airlines <a name="airlines"></a>
 **Метод:** GET
 ### Пример запроса
-https://backoffice.aviasales.ru/api/v2/airlines?length=5&from=2020-01-15&to=2020-01-22&sort=total_clicks&order=descend&iata=AD 
+https://backoffice.aviasales.ru/api/v2/airlines?length=5&from=2020-03-25&to=2020-03-25&sort=total_clicks&order=descend&iata=DP 
 ### Параметры запроса
 Обязательные параметры:
 * **from** — дата начала периода выборки данных.
@@ -214,27 +217,26 @@ https://backoffice.aviasales.ru/api/v2/airlines?length=5&from=2020-01-15&to=2020
       "iata": "AD",
       "clicks_by_date": [
         {
-          "airline_iata": "AD",
-          "report_date": "2020-01-22",
-          "searches": 1444725,
-          "clicks": 1,
-          "uniq": 1,
-          "paid": 0,
-          "ctr": 6.92173250964716e-05,
-          "btr": 0.0,
-          "clicks_share": 0.87719298245614
+          "report_date": "2020-03-25 00:00:00",
+          "airline_iata": "DP",
+          "clicks": 10172,
+          "uniq": 7596,
+          "paid": 2712,
+          "clicks_share": 42.29697700528088486000,
+          "str": 26.66142351553283523400,
+          "productivity": "0.94"
         },
       ],
-      "total_clicks": 2,
-      "total_uniq_clicks": 2,
-      "total_searches": 3683801,
-      "total_paid": 0,
-      "avg_str": "0.00",
-      "avg_clicks_share": "0.61"
+      "total_clicks": 10172,
+      "total_uniq_clicks": 7596,
+      "total_paid": 2712,
+      "avg_str": "26.66",
+      "avg_clicks_share": "42.30",
+      "productivity": "0.94"
     }
   ],
-  "recordsTotal": 1,
-  "recordsFiltered": 1
+  "recordsTotal": 78,
+  "recordsFiltered": 78
 }
 ```
 ### Параметры ответа
@@ -246,19 +248,18 @@ https://backoffice.aviasales.ru/api/v2/airlines?length=5&from=2020-01-15&to=2020
   * **clicks_by_date** — ключ, содержащий в себе статистику по дням: 
     * **airline_iata** — iata авиакомпании.
     * **report_date** — дата, за которую посчитана статистика.
-    * **searches** — количество поисков.
     * **clicks** — количество кликов.
     * **uniq** — количество уникальных кликов.
     * **paid** — количество оплаченных бронирований.
-    * **ctr** — конверсия из поисков в клики, %.
-    * **btr** — отношение общего количества продаж к кликам, %.
+    * **str** — конверсия из кликов в продажи, %.
     * **clicks_share** — процент доли кликов по авиакомпании за день.
+    * **productivity** — отношение фактического количества оплаченных бронирований к предсказанному. За сегодняшний день продуктивность всегда равно 0, так как мы рассчитываем её на исторических данных.
   * **total_clicks** — общее количество кликов за выбранный период времени.
   * **total_uniq_clicks** — общее количество уникальных кликов за выбранный период времени.
-  * **total_searches** — общее количество поисков за выбранный период времени.
   * **total_paid** — общее количество оплаченных продаж за выбранный период времени.
   * **avg_str** — среднее значение отношения оплаченных продаж к кликам за выбранный период времени.
   * **avg_clicks_share** — средний процент доли кликов по авиакомпании за выбранный период времени.
+  * **productivity** — отношение фактического количества оплаченных бронирований к предсказанному.
 ## Статистика по бронированиям /bookings <a name="bookings"></a>
 **Метод:** GET
 ### Пример запроса
@@ -452,16 +453,16 @@ https://backoffice.aviasales.ru/api/v2/hosts?gate_id=52&length=10&start=0&from=2
   "data": {
     "android": [
       {
-        "searches": 478743,
-        "clicks": 3209,
-        "bc": 741,
-        "pbc": 644,
-        "cbc": 97,
-        "paid_bookings_profit": 245191,
+        "bc": 1057,
+        "pbc": 945,
+        "str": 24.40,
+        "productivity": 0.97,
+        "cbc": 2,
         "date": "2020-01-16",
-        "btr": 23.09,
-        "str": 20.07,
-        "cpc": 51.22
+        "host": "android",
+        "btr": 27.29,
+        "clicks": 3873,
+        "searches": 288173
       },
         ]
   },
@@ -478,11 +479,11 @@ https://backoffice.aviasales.ru/api/v2/hosts?gate_id=52&length=10&start=0&from=2
     * **bc** — количество продаж.
     * **pbc** — количество оплаченных продаж.
     * **cbc** — количество отменённых продаж.
-    * **paid_bookings_profit** — прибыль с оплаченных продаж в рублях.
+    * **productivity** — отношение фактического количества оплаченных бронирований к предсказанному. За сегодняшний день продуктивность всегда равно 0, так как мы рассчитываем её на исторических данных.
     * **date** — дата, за которую посчитана статистика.
+    * **host** — хост.
     * **btr** — конверсия из кликов в бронирования, %.
     * **str** — конверсия из кликов в продажи, %.
-    * **cpc** — цена за клик (оплаченные продажи/клики).
 ## Дашборд /dashboard <a name="dashboard"></a>
 **Метод:** GET
 ### Пример запроса:
