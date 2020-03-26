@@ -63,7 +63,7 @@ If a request does not contain a proper token, the following response returns:
 
 **Method:** GET
 ### Request example
-https://backoffice.aviasales.ru/api/v2/statistics?gate_id=21&from=2019-11-04&to=2019-11-07&interval=10min
+https://backoffice.aviasales.ru/api/v2/statistics?gate_id=21&from=2020-03-25&to=2020-03-25&interval=10d
 ### Request parameters
 Required parameters:
 * **interval** — grouping statistics by time period. The possible values are 
@@ -84,21 +84,21 @@ Optional parameters:
 {
   "data": [
     {
-      "zeros": "9.15",
-      "bookings": 0,
-      "str": "0.00",
-      "success": "89.08",
-      "sales": 0,
-      "ctr": "0.00",
-      "btr": "0.00",
-      "time": "2019-11-06 18:40:00",
-      "errors": "1.41",
-      "searches": 568,
-      "timeouts": "0.35",
-      "duration": "6.84",
-      "clicks": 0,
-
-      "unique_clicks": 0
+      "timeouts": "0.56",
+      "zeros": "13.93",
+      "sales": 4769,
+      "errors": "0.04",
+      "duration": "3.95",
+      "str": "23.28",
+      "success": "85.48",
+      "unique_clicks": 15372,
+      "btr": "25.26",
+      "time": "2020-03-25",
+      "productivity": "0.95",
+      "ctr": "1.34",
+      "clicks": 20482,
+      "searches": 1531858,
+      "bookings": 5174
     },
  ],
   "recordsTotal": 288
@@ -121,6 +121,7 @@ The response is a JSON object with the following keys:
   * **duration** — average response time.
   * **timeouts** — timeouts share.
   * **clicks** — clicks count.
+  * **productivity** — number of paid bookings, divided by predicted number of bookings. Today's productivity is always 0, since we calculate it based on historical data.
   * **unique_clicks** — unique clicks count.
 ## Clicks stats
 **Path:**  /clicks
@@ -151,6 +152,7 @@ Optional parameters:
       "host": "www.aviasales.ru",
       "deeplink": "https://www.kupibilet.ru/booking/step0/Y10025JANPEECMB/WV8xMDBfMjVKQU5QRUVDTUJfZ2hlMDU2X18xNTc5NTY0MDMz:128?agent=ghe056&tag=aaa0000&marker=cqu5aa1bql1c&locale=ru",
       "ip": "2402:4000:13c2:1897:7df5:f184:6a7a:cbe9",
+      "prediction": "0.22498",
       "origin_0": "PEE",
       "destination_0": "CMB",
       "origin_1": null,
@@ -183,6 +185,7 @@ The response is a JSON object with the following keys:
   * **host**.
   * **deeplink**.
   * **ip** — user IP.
+  * **prediction** — probability that click will be converted into paid booking.
   * **origin_0** — origin iata.
   * **destination_0** — destination iata.
   * **origin_1** — origin iata for return flight. 
@@ -193,6 +196,8 @@ The response is a JSON object with the following keys:
 **Path:**  /airlines
 
 **Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/airlines?length=5&from=2020-03-25&to=2020-03-25&sort=total_clicks&order=descend&iata=DP
 ### Request parameters
 Required parameters:
 * **from** — the start date. %Y-%m-%d format.
@@ -218,27 +223,26 @@ Response example
       "iata": "AD",
       "clicks_by_date": [
         {
-          "airline_iata": "AD",
-          "report_date": "2020-01-22",
-          "searches": 1444725,
-          "clicks": 1,
-          "uniq": 1,
-          "paid": 0,
-          "ctr": 6.92173250964716e-05,
-          "btr": 0.0,
-          "clicks_share": 0.87719298245614
+          "report_date": "2020-03-25 00:00:00",
+          "airline_iata": "DP",
+          "clicks": 10172,
+          "uniq": 7596,
+          "paid": 2712,
+          "clicks_share": 42.29697700528088486000,
+          "str": 26.66142351553283523400,
+          "productivity": "0.94"
         },
       ],
-      "total_clicks": 2,
-      "total_uniq_clicks": 2,
-      "total_searches": 3683801,
-      "total_paid": 0,
-      "avg_str": "0.00",
-      "avg_clicks_share": "0.61"
+      "total_clicks": 10172,
+      "total_uniq_clicks": 7596,
+      "total_paid": 2712,
+      "avg_str": "26.66",
+      "avg_clicks_share": "42.30",
+      "productivity": "0.94"
     }
   ],
-  "recordsTotal": 1,
-  "recordsFiltered": 1
+  "recordsTotal": 78,
+  "recordsFiltered": 78
 }
 ```
 The response is a JSON object with the following keys:
@@ -249,19 +253,18 @@ The response is a JSON object with the following keys:
   * **clicks_by_date** — key containing metrics group by day:
     * **airline_iata** — airline iata.
     * **report_date** — date for which statistics is calculated.
-    * **searches** — searches count.
     * **clicks** — clicks count.
     * **uniq** — unique clicks count.
     * **paid** — paid bookings count for the “report_date” parameter.
-    * **ctr** — clicks-through rate (number of clicks on a specific airline / number of searches).
-    * **btr** — booking-through rate (number of bookings on a specific airline / number of clicks on a specific airline).
+    * **str** — sell-through rate (number of paid bookings/number of clicks) for chosen period.
     * **clicks_share** — clicks share for one day.
+    * **productivity** — number of paid bookings, divided by predicted number of bookings. Today's productivity is always 0, since we calculate it based on historical data.
   * **total_clicks** — clicks count for the requested period of time.
   * **total_uniq_clicks** — unique clicks count for the requested period of time.
-  * **total_searches** — total searches count for the requested period of time.
   * **total_paid** — paid bookings count for the requested period of time.
   * **avg_str** — average sell-through rate (number of paid bookings/number of clicks) for chosen period.
   * **avg_clicks_share** — average clicks share.
+  * **productivity** — number of paid bookings, divided by predicted number of bookings.
 ## Bookings stats
 **Path:**  /bookings
 
@@ -463,16 +466,16 @@ Optional parameters:
   "data": {
     "android": [
       {
-        "searches": 478743,
-        "clicks": 3209,
-        "bc": 741,
-        "pbc": 644,
-        "cbc": 97,
-        "paid_bookings_profit": 245191,
+        "bc": 1057,
+        "pbc": 945,
+        "str": 24.40,
+        "productivity": 0.97,
+        "cbc": 2,
         "date": "2020-01-16",
-        "btr": 23.09,
-        "str": 20.07,
-        "cpc": 51.22
+        "host": "android",
+        "btr": 27.29,
+        "clicks": 3873,
+        "searches": 288173
       },
         ]
   },
@@ -488,11 +491,11 @@ Optional parameters:
     * **bc** — bookings count.
     * **pbc** — paid bookings count.
     * **cbc** — cancelled bookings count.
-    * **paid_bookings_profit** — profit in RUB.
+    * **productivity** — number of paid bookings, divided by predicted number of bookings. Today's productivity is always 0, since we calculate it based on historical data.
     * **date** — date for which statistics is calculated.
+    * **host** — host.
     * **btr** — booking-through rate (number of bookings on a specific airline / number of clicks on a specific airline).
     * **str** — sell-through rate (number of paid bookings/number of clicks) for chosen period.
-    * **cpc** — cost per click (paid_bookings_profit/clicks).
 ## Dashboard
 **Path:**  /dashboard
 
