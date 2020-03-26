@@ -62,7 +62,7 @@ https://backoffice.aviasales.ru/api/auth
 ## Базовая статистика /statistics <a name="statistics"></a> 
 **Метод:** GET
 ### Пример запроса
-https://backoffice.aviasales.ru/api/v2/statistics?gate_id=21&from=2019-11-04&to=2019-11-07&interval=10min
+https://backoffice.aviasales.ru/api/v2/statistics?gate_id=21&from=2020-03-25&to=2020-03-25&interval=10d
 ### Параметры запроса
 Обязательные параметры:
 * **interval** — временной период для группировки данных. Возможные значения: 
