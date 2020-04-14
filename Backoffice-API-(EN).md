@@ -16,6 +16,7 @@
 * [Basic statistics in chart](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#basic-statistics-in-chart)
 * [Notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#notifications)
 * [Edit notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#edit-notifications)
+* [Feedbacks stats](#feedbacks)
 ## Deprecated endpoints
 * **/directions_by_host** — directions stats by hosts. The report is deprecated.
 * **/debug** — the endpoint does not work at the moment.
@@ -140,6 +141,7 @@ Optional parameters:
 * **length** — number of records in response. 
 * **start** — record number which starts the response. 
 * **market** — market where the partner operates. If you want to get all the markets, use “All” value.
+* **currency** — the currency of the ticket price with uppercase characters. If the parameter is not passed, the price returns in RUB.
 ### Response example
 ```json
 {
@@ -181,7 +183,7 @@ The response is a JSON object with the following keys:
   * **date** — click datetime.
   * **id** — click id.
   * **unique** — is click unique: true / false.
-  * **price** — proposal price for click.
+  * **price** — proposal price for click (in RUB if the currency parameter was not passed in the request).
   * **host**.
   * **deeplink**.
   * **ip** — user IP.
@@ -288,6 +290,7 @@ Optional parameters:
 * **start** — record number which starts the response. 
 * **gate_id** — partner id.
 * **market** — market where the partner operates. If you want to get all markets, use “All”.
+* **currency** — the currency of the ticket price with uppercase characters. If the parameter is not passed, the price returns in RUB.
 * **last_hour** — is it last hour statistics: true / false.
 ### Response example
 ```json
@@ -316,7 +319,7 @@ The response is a JSON object with the following keys:
   * **date** — booking datetime.
   * **order_number**.
   * **state** — booking status.
-  * **price** — booking price in RUB.
+  * **price** — booking price (in RUB if the currency parameter was not passed in the request).
   * **host**.
   * **deeplink**.
   * **ip** — user IP.
@@ -350,6 +353,7 @@ Optional parameters:
   * total_zeros.
 * **start** — record number which starts the response. 
 * **market** — market where the partner operates. If you want to get all markets, use “All”.
+* **currency** — the currency of the ticket price with uppercase characters. If the parameter is not passed, the price returns in RUB.
 * **order** —  the order how the records are sorted. The possible values are “descend” and “ascend”.
 * **gate_id** — partner id.
 * **page** — the page where statistics is taken. The possible values are “All Directions”, “dashboard”.
@@ -382,10 +386,10 @@ Optional parameters:
 The response is a JSON object with the following keys:
 * **recordsTotal** — total number of records.
 * **data** — the root key containing all records. Each record is a list of values:
-  * **avg_check** — average check in RUB.
+  * **avg_check** — average check (in RUB if the currency parameter was not passed in the request).
   * **total_errors** — errors share. 
   * **str** — sell-through rate (number of paid bookings/number of clicks) for chosen period.
-  * **total_turnover** —  turnover in RUB.
+  * **total_turnover** —  turnover (in RUB if the currency parameter was not passed in the request).
   * **total_timeouts** — timeouts share.
   * **total_paid_bookings** — paid bookings count.
   * **ctr** — clicks-through rate (number of clicks on a specific airline / number of searches).
@@ -393,7 +397,7 @@ The response is a JSON object with the following keys:
   * **total_searches**  — searches count.
   * **total_clicks** — clicks count.
   * **direction** — direction. We split OW and RT stats so “=>” means OW, “<=>” means RT.
-  * **total_profit** —  profit in RUB.
+  * **total_profit** —  profit (in RUB if the currency parameter was not passed in the request).
   * **total_uniq_clicks** — unique clicks count.
 ## Errors stats
 **Path:**  /errors
@@ -502,8 +506,12 @@ Optional parameters:
 **Method:** GET
 ### Request example
 https://backoffice.aviasales.ru/api/v2/dashboard?gate_id=14
+
 ### Request parameters
-For this request no parameters are required. Security token provides all the information. 
+For this request no parameters are required. Security token provides all the information.
+
+Optional parameters:
+* **currency** — the currency of the ticket price with uppercase characters. If the parameter is not passed, the price returns in RUB.  
 ### Response example
 ```json
 {
@@ -591,9 +599,9 @@ For this request no parameters are required. Security token provides all the inf
   * **bookings_previous_yesterday** — bookings count for the previous day a week ago.
   * **bookings_current_last_3days** — bookings count for the last three days. 
   * **bookings_previous_last_3days** — bookings count for the last three days a week ago. 
-  * **avg_price_last_hour** — average price for the last hour.
-  * **avg_price_yesterday** — average price for yesterday.
-  * **avg_price_last_3days** —  average price for the last three days. 
+  * **avg_price_last_hour** — average price for the last hour (in RUB if the currency parameter was not passed in the request).
+  * **avg_price_yesterday** — average price for yesterday (in RUB if the currency parameter was not passed in the request).
+  * **avg_price_last_3days** —  average price for the last three days (in RUB if the currency parameter was not passed in the request). 
   * **str_last_hour**— str for the last hour.
   * **str_yesterday** — str for yesterday.
   * **str_last_3days** — str for the last three days. 
@@ -829,3 +837,48 @@ Required parameters:
 ```
 ### Response parameters
 **Status** — notification status. The only possible value is “ok“.
+## Feedbacks stats /feedbacks <a name="feedbacks"></a>
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/feedbacks?gate_id=4&length=10&start=0&market=all&currency=RUB&order=descend&sort=created_at&from=2020-04-07&to=2020-04-14 
+### Request parameters
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+* **sort** — type of sorting. The possible value is “created_at”.
+
+Optional parameters:
+* **start** — record number which starts the response. 
+* **gate_id** — partner id.
+* **length** — number of records in response. 
+* **order** — the order how the records are sorted. The possible values are “descend” and “ascend”.
+* **currency** — the currency of the ticket price with uppercase characters. If the parameter is not passed, the price returns in RUB.
+* **market** — market where the partner operates. If you want to get all markets, use “All” value.
+### Response example
+```json
+"data": [
+    {
+      "rating": null,
+      "created_at": "2020-04-07 12:45:05",
+      "reasons": [
+        "wrong_price"
+      ],
+      "host": "iphone.aviasales.ru                                                                                                                                                                                                                                            ",
+      "proposal_price": 4695,
+      "feedback_comment": "                                                                                                                                                                                                                                                               ",
+      "deeplink": "{\"url\":\"https://www.kupibilet.ru/booking/step0/Y10011APRLEDMRV/WV8xMDBfMTFBUFJMRURNUlZfZ2hlMDU2X18xNTg2MjYyODk3:1?agent=ghe056&tag=aaa0000&marker=d67ef7e1n8jk&locale=ru\"}"
+    },
+ ],
+  "recordsTotal": 36
+}   
+```
+### Response parameters
+* **recordsTotal** — total number of records.
+* **data** — the root key containing all records. Each record is a list of values:
+  * **rating** — the rating that the user sets: from 1 to 5.
+  * **created_at** — user response datetime.
+  * **reasons** — the reason why the user did not buy the ticket. Possible values: no_wish, no_card, buy_later, wrong_price, site_error, buy_at_official, no_trust, no_ticket, card_error, use_problem, null. 
+  * **host** — host. Host 'other' corresponds to a click from an affiliated site.
+  * **proposal_price** — proposal price (in RUB if the currency parameter was not passed in the request). 
+  * **feedback_comment** — user's feedback.
+  * **deeplink** — the link in the search results that was clicked on by a user.
