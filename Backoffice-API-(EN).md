@@ -7,6 +7,7 @@
 * [Clicks by airline](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#clicks-by-airline)
 * [Bookings stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#bookings-stats)
 * [Directions stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#directions-stats)
+* [Dynamic Auction stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#dynamic-auction-stats)
 * [Errors stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#errors-stats)
 * [Hosts stats](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#hosts-stats) 
 * [Dashboard](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#dashboard)
@@ -176,7 +177,7 @@ Optional parameters:
   ]
 }
 ```
-Response parameters
+### Response parameters
 The response is a JSON object with the following keys:
 * **recordsTotal** — total number of records.
 * **data** — the root key containing all records. Each record is a list of values:
@@ -217,7 +218,7 @@ Optional parameters:
 * **start** — record number which starts the response.
 * **gate_id** — partner id.
 * **iata** — airline iata.
-Response example
+### Response example
 ```json
 {
   "data": [
@@ -247,6 +248,7 @@ Response example
   "recordsFiltered": 78
 }
 ```
+### Response parameters
 The response is a JSON object with the following keys:
 * **recordsFiltered** — the number of records in response. Returns when the request contains iata.
 * **recordsTotal** — total number of records.
@@ -399,6 +401,69 @@ The response is a JSON object with the following keys:
   * **direction** — direction. We split OW and RT stats so “=>” means OW, “<=>” means RT.
   * **total_profit** —  profit (in RUB if the currency parameter was not passed in the request).
   * **total_uniq_clicks** — unique clicks count.
+## Dynamic Auction stats
+**Path:**  /auction
+
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/auction?gate_id=4&length=10&start=0&sort=avg_str&order=descend&market=all&currency=RUB&from=2020-05-25&to=2020-05-26
+### Request parameters
+Required parameters:
+* **from** — the start date. %Y-%m-%d format.
+* **to** — the end date. %Y-%m-%d format.
+* **sort** — type of sorting. The possible values are 
+  * avg_str, 
+  * avg_commission, 
+  * iata, 
+  * avg_price.
+
+Optional parameters:
+* **length** — number of records in response.
+* **order** — the order how the records are sorted. The possible values are “descend” and “ascend”.
+* **start** — record number which starts the response.
+* **gate_id** — partner id.
+* **iata** — airline iata. 
+* **market** — market where the partner operates. If you want to get all markets, use “All”.
+* **currency** — the currency of the ticket price with uppercase characters. If the parameter is not passed, the price returns in RUB.
+### Response example
+```json
+{
+  "data": [
+    {
+      "iata": "",
+      "avg_str": "19.78",
+      "avg_commission": "0.50",
+      "avg_price": "2738",
+      "values_by_date": [
+        {
+          "iata": "",
+          "report_date": "2020-05-26",
+          "str": 16.0337552742616034,
+          "avg_commission": 0.500000000000002,
+          "avg_price": 2801.4
+        },
+      ]
+    }
+  ],
+  "recordsTotal": 1,
+  "recordsFiltered": 1
+}
+```
+### Response parameters
+The response is a JSON object with the following keys:
+* **recordsFiltered** — the number of records in response. 
+* **recordsTotal** — total number of records.
+* **data** — the root key containing all records. Each record is a list of values:
+  * **iata** — airline iata.
+  * **avg_str** — average sell-through rate (number of paid bookings / number of clicks).
+  * **avg_commission** — the average commission of Dynamic Auction for the selected interval of time.
+  * **avg_price** — the average price of the paid bookings for the selected interval of time.
+  * **values_by_date** — detailed data by date:
+    * **iata** — airline iata.
+    * **report_date** — date for which statistics is calculated.
+    * **str** — sell-through rate (number of paid bookings / number of clicks).
+    * **avg_commission** — the average commission of Dynamic Auction for the day.
+    * **avg_price** — the average price of the paid bookings for the day.
 ## Errors stats
 **Path:**  /errors
 
