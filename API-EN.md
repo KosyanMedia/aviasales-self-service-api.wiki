@@ -172,4 +172,4 @@ Response should contain all bookings created between date1 and date2.
 * **children** - Children.
 * **infants** - Infants.
 
-**Please use this online tool to validate your implementation of gate API: http://gate-checker.appspot.com/**
+**Please use this online tool to validate your implementation of gate API: https://aviasales-gate-tester.herokuapp.com/**
