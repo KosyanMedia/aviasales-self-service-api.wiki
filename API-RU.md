@@ -67,6 +67,12 @@
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
                     <isTrain>false</isTrain>
+                    <technicalStop>
+                        <airportCode>AER</airportCode>
+                    </technicalStop>
+                    <technicalStop>
+                        <airportCode>AAQ</airportCode>
+                    </technicalStop>
                 </flight>
             </segment>
         </variant>
@@ -112,7 +118,8 @@
   *  **handbags (optional)** — строка в формате {N}PC{WW} где `N` — количество мест ручной клади по текущему тарифу, и `WW` — её максимальный вес. При отсутствии информации о ручной клади необходимо отправить пустое значение. Для тарифов, не предусматривающих ручную кладь, используется строка `0PC`.
   *  **fareCode (optional)** — код тарифа для текущего варианта перелёта.
   *  **isBus (optional)**/**isTrain (optional)** — признак того, что сегмент является частью мультимодальной перевозки и выполняется автобусом/поездом `true|false`.
-
+  *  **//technicalStop** — список технических остановок
+  *  **airportCode** — IATA-код аэропорта технической остановки
 
 Для покупки билетов пользователь будет отправлен на URL из тега **variant/url**. Для отслеживания продаж и привязывания к посетителям передаётся дополнительный GET параметр marker.
 
