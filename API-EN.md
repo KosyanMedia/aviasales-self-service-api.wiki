@@ -47,6 +47,12 @@
          <fareCode>WOW1</fareCode>
          <isBus>false</isBus>
          <isTrain>false</isTrain>
+         <technicalStop>
+             <airportCode>AER</airportCode>
+         </technicalStop>
+         <technicalStop>
+             <airportCode>AAQ</airportCode>
+         </technicalStop>
         </flight>
        </segment>
       </variant>
@@ -88,6 +94,8 @@
   * **handbags (optional)** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
   * **fareCode (optional)** – fare code or fare basis for current variant.
   * **isBus (optional)**/**isTrain(optional)** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
+  *  **//technicalStop** — List of Technical Stops
+     *  **airportCode** — IATA-code of the airport
 
   
 Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
