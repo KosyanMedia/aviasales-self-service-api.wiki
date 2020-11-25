@@ -144,34 +144,28 @@ https://backoffice.aviasales.ru/api/v2/clicks?length%20=10&from=2020-01-21&to=20
 {
   "data": [
     {
-      "date": "2020-01-21 00:00:15",
-      "id": "cqu5aa1bql1c",
+      "date": "2020-01-22 23:59:35",
+      "id": "cr8ezmn3cqcg",
       "unique": true,
-      "price": 26791,
+      "price": 5632,
       "host": "www.aviasales.ru",
-      "deeplink": "https://www.kupibilet.ru/booking/step0/Y10025JANPEECMB/WV8xMDBfMjVKQU5QRUVDTUJfZ2hlMDU2X18xNTc5NTY0MDMz:128?agent=ghe056&tag=aaa0000&marker=cqu5aa1bql1c&locale=ru",
-      "ip": "2402:4000:13c2:1897:7df5:f184:6a7a:cbe9",
-      "prediction": "0.22498",
-      "origin_0": "PEE",
-      "destination_0": "CMB",
-      "origin_1": null,
-      "destination_1": null,
+      "deeplink": "https://www.kupibilet.ru/booking/step0/Y10023JANMCXMOW/WV8xMDBfMjNKQU5NQ1hNT1dfZ2hlMDU2X18xNTc5NzM3NTIw:3?agent=ghe056&tag=aaa0000&marker=cr8ezmn3cqcg&locale=ru",
+      "ip": "213.5.20.146",
+      "prediction": "0.21129",
+      "platform": "web",
+      "market": "ru",
+      "main_airline": null,
+      "ticket_info": null,
       "origin": [
-        "PEE",
+        "MCX",
         null
       ],
       "destination": [
-        "CMB",
+        "MOW",
         null
-      ]
-    },
-],
-  "recordsTotal": [
-    [
-      29946
-    ]
-  ]
-}
+      ],
+      "is_mixed": false
+    }
 ```
 ### Параметры ответа
 Ответ является JSON-объектом, содержащим следующие ключи:
@@ -185,12 +179,16 @@ https://backoffice.aviasales.ru/api/v2/clicks?length%20=10&from=2020-01-21&to=20
   * **deeplink** — диплинк.
   * **ip** — IP-адрес пользователя.
   * **prediction** — вероятность конверсии клика в бронирование.
+  * **platform** — платформа пользователя (web/iphone/android/mobile web/other).
+  * **market** — рынок пользователя.
+  * **main_airline** — основная авиакомпания в билете. Если в билете несколько АК, за основную берём АК из самого длинного перелёта.
   * **origin_0** — iata вылета туда.
   * **destination_0** — iata прилёта туда.
   * **origin_1** — iata вылета обратно.
   * **destination_1** — iata прилёта обратно.
   * **origin** — массив значений origin_0 и origin_1.
   * **destination** — массив значений destination_0 и destination_1. 
+  * **is_mixed** — билет смешанный, если в нём участвуют разные авиакомпании. Если маркетинговые перевозчики всех рейсов одинаковые, билет не смешанный.
 ## Статистика по кликам в разрезе авиакомпаний /airlines <a name="airlines"></a>
 **Метод:** GET
 ### Пример запроса
