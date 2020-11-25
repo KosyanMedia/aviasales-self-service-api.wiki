@@ -148,34 +148,28 @@ Optional parameters:
 {
   "data": [
     {
-      "date": "2020-01-21 00:00:15",
-      "id": "cqu5aa1bql1c",
+      "date": "2020-01-22 23:59:35",
+      "id": "cr8ezmn3cqcg",
       "unique": true,
-      "price": 26791,
+      "price": 5632,
       "host": "www.aviasales.ru",
-      "deeplink": "https://www.kupibilet.ru/booking/step0/Y10025JANPEECMB/WV8xMDBfMjVKQU5QRUVDTUJfZ2hlMDU2X18xNTc5NTY0MDMz:128?agent=ghe056&tag=aaa0000&marker=cqu5aa1bql1c&locale=ru",
-      "ip": "2402:4000:13c2:1897:7df5:f184:6a7a:cbe9",
-      "prediction": "0.22498",
-      "origin_0": "PEE",
-      "destination_0": "CMB",
-      "origin_1": null,
-      "destination_1": null,
+      "deeplink": "https://www.kupibilet.ru/booking/step0/Y10023JANMCXMOW/WV8xMDBfMjNKQU5NQ1hNT1dfZ2hlMDU2X18xNTc5NzM3NTIw:3?agent=ghe056&tag=aaa0000&marker=cr8ezmn3cqcg&locale=ru",
+      "ip": "213.5.20.146",
+      "prediction": "0.21129",
+      "platform": "web",
+      "market": "ru",
+      "main_airline": null,
+      "ticket_info": null,
       "origin": [
-        "PEE",
+        "MCX",
         null
       ],
       "destination": [
-        "CMB",
+        "MOW",
         null
-      ]
-    },
-],
-  "recordsTotal": [
-    [
-      29946
-    ]
-  ]
-}
+      ],
+      "is_mixed": false
+    }
 ```
 ### Response parameters
 The response is a JSON object with the following keys:
@@ -189,12 +183,16 @@ The response is a JSON object with the following keys:
   * **deeplink**.
   * **ip** — user IP.
   * **prediction** — probability that click will be converted into paid booking.
+  * **platform** — user platform (web/iphone/android/mobile web/other).
+  * **market** — user market.
+  * **main_airline** — ticket main airline or longest segment airline.
   * **origin_0** — origin iata.
   * **destination_0** — destination iata.
   * **origin_1** — origin iata for return flight. 
   * **destination_1** — destination iata for return flight.
   * **origin** — contains values origin_0 and origin_1.
   * **destination** — contains values destination_0 and destination_1.
+  * **is_mixed** — the ticket is mixed if includes more than one airline. If the marketing carriers of all flights are the same the ticket is not mixed.  
 ## Clicks by airline
 **Path:**  /airlines
 
