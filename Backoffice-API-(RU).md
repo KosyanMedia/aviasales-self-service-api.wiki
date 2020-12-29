@@ -18,6 +18,7 @@
 * [Уведомления /notifications](#notifications)
 * [Уведомления /notifications/edit](#notifications_edit)
 * [Статистика по отзывам /feedbacks](#feedbacks)
+* [Отчет о фильтрации АК /airlines_productivity](#airlines_productivity)
 ***
 Все эндпоинты новой версии API имеют общий url: [https://backoffice.aviasales.ru/api/v2/](https://backoffice.aviasales.ru/api/v2/).
 
@@ -914,3 +915,52 @@ https://backoffice.aviasales.ru/api/v2/feedbacks?gate_id=4&length=10&start=0&mar
   * **proposal_price** — цена предложения (в рублях, если в запросе не был передан параметр currency). 
   * **feedback_comment** — комментарий пользователя.
   * **deeplink** — ссылка, по которой пользователь перешёл с метапоиска на сайт партнёра.
+## Отчет о фильтрации АК /airlines_productivity <a name="airlines_productivity"></a>
+**Метод:** GET
+### Пример запроса
+https://backoffice.aviasales.ru/api/v2/airlines_productivity?iata=DP&productivity=medium&gate_id=70
+### Параметры запроса
+Необязательные параметры:
+* **gate_id** — gate id партнёра.
+* **iata** — IATA для поиска по определенной АК.
+* **productivity** — фильтрации по уровню продуктивности. Допустимые значения: 🟩 - `good`, 🟨 - `medium`, 🟥 - `bad`
+### Пример ответа
+```json
+{
+  "data": [
+    {
+      "main_airline": "DP",
+      "clicks_count": 65533,
+      "predicted": 18811.0,
+      "sales": 20485,
+      "productivity": 1.065,
+      "alpha": 0.881682206124937,
+      "threshold": 0.982,
+      "minimum_productivity": 1.18617569089491,
+      "details": [
+        {
+          "pdate": "2020-12-22",
+          "main_airline": "DP",
+          "clicks_count": 9474,
+          "predicted": 2731,
+          "sales": 3009
+        }
+      ]
+    }
+  ]
+}
+```
+### Параметры ответа 
+* **data** — корневой элемент, значением которого является массив записей. Каждая запись содержит следующие значения:  
+  * **main_airline** — IATA Авиакомпании
+  * **clicks_count** — Общее количество кликов
+  * **predicted** — Общее количество предсказанных продаж
+  * **sales** — Общее количество реальных продаж
+  * **productivity** — Продуктивность
+  * **threshold** — Пороговое значение продуктивности для фильтрации
+  * **details** — Информация о фильтрации в разрезе по дням. Каждая запись содержит следующие значения:
+      * **pdate** - Дата
+      * **main_airline** - IATA Авиакомпании
+      * **clicks_count** - Количество кликов за текущую дату
+      * **predicted** -  Количество предсказанных продаж за текущую дату
+      * **sales** -  Количество реальных продаж за текущую дату
