@@ -18,6 +18,7 @@
 * [Notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#notifications)
 * [Edit notifications](https://github.com/KosyanMedia/aviasales-self-service-api/wiki/Backoffice-API-(EN)#edit-notifications)
 * [Feedbacks stats](#feedbacks)
+* [Filtered Airlines Report](#airlines_productivity)
 ## Deprecated endpoints
 * **/directions_by_host** — directions stats by hosts. The report is deprecated.
 * **/debug** — the endpoint does not work at the moment.
@@ -945,3 +946,52 @@ Optional parameters:
   * **proposal_price** — proposal price (in RUB if the currency parameter was not passed in the request). 
   * **feedback_comment** — user's feedback.
   * **deeplink** — the link in the search results that was clicked on by a user.
+## Filtered Airlines Report /airlines_productivity <a name="airlines_productivity"></a>
+**Method:** GET
+### Request example
+https://backoffice.aviasales.ru/api/v2/airlines_productivity?iata=DP&productivity=medium&gate_id=70
+### Request parameters
+Optional parameters:
+* **gate_id** — partner id.
+* **iata** — Airline IATA
+* **productivity** — level of productivity. Allowed values: 🟩 - `good`, 🟨 - `medium`, 🟥 - `bad`
+### Response example
+```json
+{
+  "data": [
+    {
+      "main_airline": "DP",
+      "clicks_count": 65533,
+      "predicted": 18811.0,
+      "sales": 20485,
+      "productivity": 1.065,
+      "alpha": 0.881682206124937,
+      "threshold": 0.982,
+      "minimum_productivity": 1.18617569089491,
+      "details": [
+        {
+          "pdate": "2020-12-22",
+          "main_airline": "DP",
+          "clicks_count": 9474,
+          "predicted": 2731,
+          "sales": 3009
+        }
+      ]
+    }
+  ]
+}
+```
+### Response parameters
+* **data** — the root key containing all records. Each record is a list of values:
+  * **main_airline** — Airline IATA
+  * **clicks_count** — Total clicks
+  * **predicted** — Total predicted sales
+  * **sales** — Total sales
+  * **productivity** — Productivity
+  * **threshold** — Threshold for productivity
+  * **details** — Detailed information by days. Each record is a list of values:
+      * **pdate** - Date
+      * **main_airline** - Airline IATA
+      * **clicks_count** - Total clicks for the date
+      * **predicted** -  Total predicted sales for the date
+      * **sales** -  Total sales for the date
