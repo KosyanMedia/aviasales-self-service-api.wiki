@@ -952,9 +952,8 @@ Optional parameters:
 https://backoffice.aviasales.ru/api/v2/airlines_productivity?iata=DP&productivity=medium&gate_id=70
 ### Request parameters
 Optional parameters:
-* **gate_id** — partner id.
-* **iata** — Airline IATA
-* **productivity** — level of productivity. Allowed values: 🟩 - `good`, 🟨 - `medium`, 🟥 - `bad`
+* **iata** — airline IATA
+* **productivity** — level of productivity. Allowed values: 🟩 — `good`, 🟨 — `medium`, 🟥 — `bad`.
 ### Response example
 ```json
 {
@@ -983,15 +982,15 @@ Optional parameters:
 ```
 ### Response parameters
 * **data** — the root key containing all records. Each record is a list of values:
-  * **main_airline** — Airline IATA
-  * **clicks_count** — Total clicks
-  * **predicted** — Total predicted sales
-  * **sales** — Total sales
-  * **productivity** — Productivity
-  * **threshold** — Threshold for productivity
-  * **details** — Detailed information by days. Each record is a list of values:
-      * **pdate** - Date
-      * **main_airline** - Airline IATA
-      * **clicks_count** - Total clicks for the date
-      * **predicted** -  Total predicted sales for the date
-      * **sales** -  Total sales for the date
+  * **main_airline** — airline IATA.
+  * **clicks_count** — total clicks.
+  * **predicted** — total predicted sales.
+  * **sales** — total sales.
+  * **productivity** — productivity.
+  * **threshold** — threshold for productivity.
+  * **details** — detailed information by days. Each record is a list of values:
+      * **pdate** — date;
+      * **main_airline** — airline IATA;
+      * **clicks_count** — total clicks for the date;
+      * **predicted** —  total predicted sales for the date;
+      * **sales** —  total sales for the date.
