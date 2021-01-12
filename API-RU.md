@@ -35,10 +35,10 @@
                     <marketingCarrier>SU</marketingCarrier>
                     <number>3</number>
                     <departure>DME</departure>
-                    <departureDate>2012-09-25</departureDate>
+                    <departureDate>2017-09-25</departureDate>
                     <departureTime>09:55</departureTime>
                     <arrival>LED</arrival>
-                    <arrivalDate>2012-09-25</arrivalDate>
+                    <arrivalDate>2017-09-25</arrivalDate>
                     <arrivalTime>11:10</arrivalTime>
                     <equipment>735</equipment>
                     <cabin>Y</cabin>
@@ -55,10 +55,10 @@
                     <marketingCarrier>SU</marketingCarrier>
                     <number>3</number>
                     <departure>LED</departure>
-                    <departureDate>2012-09-27</departureDate>
+                    <departureDate>2017-10-01</departureDate>
                     <departureTime>09:55</departureTime>
                     <arrival>DME</arrival>
-                    <arrivalDate>2012-09-27</arrivalDate>
+                    <arrivalDate>2017-10-01</arrivalDate>
                     <arrivalTime>11:10</arrivalTime>
                     <equipment>736</equipment>
                     <cabin>Y</cabin>
@@ -125,6 +125,93 @@
 
 Полный URL бронирования строится следующим образом: 
 `variant/url + '&marker=' + marker_value`, где marker_value — строка содержащая не более 256 символов. Маркер переданный при переходе на бронирование должен быть частью информации о бронировании в статистике, если пользователь после перехода сделал бронирование.
+
+### Пример запроса сложного маршрута
+`curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&from2=LED&to2=IKT&date2=2017-10-01&from3=IKT&to3=VVO&date3=2017-10-03&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'`
+
+### Пример ответа сложного маршрута
+    <?xml version='1.0' encoding='utf-8' ?>
+    <variants>
+        <variant>
+            <price>2664</price>
+            <currency>rub</currency>
+            <url>BOOKING_PAGE_DEEPLINK</url>
+            <seats>3</seats>
+            <isCharter>false</isCharter>
+            <commission>0.0493</commission>
+            <segment>
+                <flight>
+                    <operatingCarrier>UN</operatingCarrier>
+                    <marketingCarrier>SU</marketingCarrier>
+                    <number>3</number>
+                    <departure>DME</departure>
+                    <departureDate>2017-09-25</departureDate>
+                    <departureTime>09:55</departureTime>
+                    <arrival>LED</arrival>
+                    <arrivalDate>2017-09-25</arrivalDate>
+                    <arrivalTime>11:10</arrivalTime>
+                    <equipment>735</equipment>
+                    <cabin>Y</cabin>
+                    <baggage>1PC23</baggage>
+                    <handbags>1PC5</handbags>
+                    <fareCode>WOW1</fareCode>
+                    <isBus>false</isBus>
+                    <isTrain>false</isTrain>
+                </flight>
+            </segment>
+            <segment>
+                <flight>
+                    <operatingCarrier>UN</operatingCarrier>
+                    <marketingCarrier>SU</marketingCarrier>
+                    <number>3</number>
+                    <departure>LED</departure>
+                    <departureDate>2017-10-01</departureDate>
+                    <departureTime>09:55</departureTime>
+                    <arrival>IKT</arrival>
+                    <arrivalDate>2017-10-01</arrivalDate>
+                    <arrivalTime>11:10</arrivalTime>
+                    <equipment>736</equipment>
+                    <cabin>Y</cabin>
+                    <baggage>1PC23</baggage>
+                    <handbags>1PC5</handbags>
+                    <fareCode>WOW1</fareCode>
+                    <isBus>false</isBus>
+                    <isTrain>false</isTrain>
+                    <technicalStop>
+                        <airportCode>AER</airportCode>
+                    </technicalStop>
+                    <technicalStop>
+                        <airportCode>AAQ</airportCode>
+                    </technicalStop>
+                </flight>
+            </segment>
+            <segment>
+                <flight>
+                    <operatingCarrier>SU</operatingCarrier>
+                    <marketingCarrier>SU</marketingCarrier>
+                    <number>3</number>
+                    <departure>IKT</departure>
+                    <departureDate>2017-10-03</departureDate>
+                    <departureTime>10:55</departureTime>
+                    <arrival>VVO</arrival>
+                    <arrivalDate>2017-10-03</arrivalDate>
+                    <arrivalTime>15:00</arrivalTime>
+                    <equipment>736</equipment>
+                    <cabin>Y</cabin>
+                    <baggage>1PC23</baggage>
+                    <handbags>1PC5</handbags>
+                    <fareCode>WOW1</fareCode>
+                    <isBus>false</isBus>
+                    <isTrain>false</isTrain>
+                </flight>
+            </segment>
+        </variant>
+        <variant>
+        ...more variants...
+        </variant>
+    </variants>
+
+
 
 ## Статистика продаж
 
