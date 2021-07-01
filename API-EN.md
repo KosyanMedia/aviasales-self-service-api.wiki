@@ -101,7 +101,7 @@
 Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
 Full deeplink booking URL built as follows: 
 1. Parse Deeplink URL
-2. Add `marker=<marker_value>` to query params section
+2. Add `marker=<marker_value>` to query params section (make sure the request parameters of the original deep link URL comply with the [RFC 3986 standard](https://datatracker.ietf.org/doc/html/rfc3986#section-3.4))
 3. Encode query params section
 
 **marker_value** is a string containing 256 characters or less. Markers should be returned as a part of booking information in statistics.
