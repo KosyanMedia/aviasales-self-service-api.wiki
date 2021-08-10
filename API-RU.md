@@ -311,11 +311,11 @@
 `curl 'http://example.ru/api/supported_directions?partner=aviasales&password=secret'`
 
 ### Пример ответа
-MOW,LED
-LED,MOW
-...
-MOW,KUF
-KUF,MOW
+`MOW,LED`
+`LED,MOW`
+`...`
+`MOW,KUF`
+`KUF,MOW`
 
 #### Содержание ответа
 
