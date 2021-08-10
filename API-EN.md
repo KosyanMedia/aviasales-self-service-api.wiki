@@ -270,3 +270,24 @@ Response should contain all bookings created between date1 and date2.
 * **infants** - Infants.
 
 **Please use this online tool to validate your implementation of gate API: https://aviasales-gate-tester.herokuapp.com/**
+
+## Supported directions
+
+### Request example
+`curl 'http://example.ru/api/supported_directions?partner=aviasales&password=secret'`
+
+### Response example:
+
+`LON,PAR`
+
+`PAR,LON`
+
+`...`
+
+`NYC,MOW`
+
+`MOW,NYC`
+
+### Response content
+
+We expect to receive in response a pair of IATA codes of departure and arrival cities.
