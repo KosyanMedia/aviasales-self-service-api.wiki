@@ -304,3 +304,19 @@
 *  **infants** - кол-во детей до 2 лет.
 
 **Используйте онлайн-инструмент https://aviasales-gate-tester.herokuapp.com/ для проверки соответствия гейта API**
+
+## Список направлений
+
+### Пример запроса
+`curl 'http://example.ru/api/supported_directions?partner=aviasales&password=secret'`
+
+### Пример ответа
+MOW,LED
+LED,MOW
+...
+MOW,KUF
+KUF,MOW
+
+#### Содержание ответа
+
+Мы ожидаем получить в ответе пары IATA-кодов городов вылета и прилёта.
