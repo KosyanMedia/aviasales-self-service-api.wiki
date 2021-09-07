@@ -66,6 +66,10 @@
 * All HTTP 200 responses are successful responses.
 * `BOOKING_PAGE_DEEPLINK` string is an URL to booking page. Booking page language and currency must match the language and currency provided in the request.
 
+### Empty response example (no proposals)
+    <?xml version='1.0' encoding='utf-8' ?>
+    <variants></variants>
+
 ### Response content
 
 * **/variants** - root element containing ticket variants.
