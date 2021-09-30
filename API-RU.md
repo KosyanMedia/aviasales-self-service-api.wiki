@@ -334,10 +334,10 @@
 Если возвращенный билет/сегмент попадает под правила для PAID_REFUND, мы ожидаем получить полную комиссию за весь заказ, включая возвращенную часть. Изменений в  <price> и <profit> не происходит.
 
 ### Схема валидных переходов статусов
-
+![](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/states_transitions.png)
 
 ### Жизненный цикл бронирования
-
+![](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/lifecycle.png)
 
 ## Список направлений
 
