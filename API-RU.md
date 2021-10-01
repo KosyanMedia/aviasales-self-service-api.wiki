@@ -230,7 +230,7 @@
 
 
 
-## Статистика продаж
+## [Статистика продаж](#sales-reporting)
 
 ### Пример запроса
 `curl 'http://example.ru/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret&locale=ru'`
