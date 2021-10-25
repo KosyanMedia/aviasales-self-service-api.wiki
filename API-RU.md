@@ -2,7 +2,7 @@
 
 ### Пример запроса
 
-`curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'` 
+`curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'` 
 
 ### Параметры запроса
 
@@ -18,6 +18,7 @@
 * **password** - Пароль клиента делающего запрос.
 * **locale** - Локаль (по умолчанию ru).
 * **currency** - Валюта (по умолчанию rub).
+* **market** - Рынок, на котором планируется запуск интеграции (по умолчанию ru).
 
 ### Пример ответа
     <?xml version='1.0' encoding='utf-8' ?>
