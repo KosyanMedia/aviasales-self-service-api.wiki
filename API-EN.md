@@ -1,7 +1,7 @@
 ## Requesting price/availability
 
 ### Request example
-  `curl 'http://example.com/api/search?from=BKK&to=BOM&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=jtrdr&password=pass&locale=en&currency=usd'` 
+  `curl 'http://example.com/api/search?from=BKK&to=BOM&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=jtrdr&password=pass&locale=en&currency=usd&market=us'` 
 
 ### Request parameters
 
@@ -17,6 +17,7 @@
 *  **password** - password of current partner.
 *  **locale** - User locale (`en` by default).
 *  **currency** - User currency (`usd` by default).
+*  **market** - Market where your brand launches (`us` by default).
 
 ### Response example
 
