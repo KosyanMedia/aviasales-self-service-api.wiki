@@ -17,7 +17,7 @@
 *  **password** - password of current partner.
 *  **locale** - User locale (`en` by default).
 *  **currency** - User currency (`usd` by default).
-*  **market** - Market where your brand launches (`us` by default).
+*  **market** - Market where integration launches (`us` by default).
 
 ### Response example
 
