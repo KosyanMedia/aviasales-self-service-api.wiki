@@ -36,7 +36,7 @@
          <marketingCarrier>SU</marketingCarrier>
          <number>3</number>
          <departure>BKK</departure>
-         <departureDate>2012-09-25</departureDate>
+         <departureDate>2021-09-25</departureDate>
          <departureTime>09:55</departureTime>
          <arrival>BOM</arrival>
          <arrivalDate>2012-09-25</arrivalDate>
@@ -45,6 +45,8 @@
          <cabin>Y</cabin>
          <baggage>1PC23</baggage>
          <handbags>1PC5</handbags>
+         <baggageRecheck>false</baggageRecheck>
+         <virtualInterline>false</virtualInterline>
          <fareCode>WOW1</fareCode>
          <isBus>false</isBus>
          <isTrain>false</isTrain>
@@ -56,6 +58,30 @@
          </technicalStop>
         </flight>
        </segment>
+       <segment>
+        <flight>
+          <operatingCarrier>UN</operatingCarrier>
+            <marketingCarrier>SU</marketingCarrier>
+            <number>3</number>
+            <departure>BOM</departure>
+            <departureDate>2021-10-01</departureDate>
+            <departureTime>09:55</departureTime>
+            <arrival>DEL</arrival>
+            <arrivalDate>2017-10-01</arrivalDate>
+            <arrivalTime>11:10</arrivalTime>
+            <equipment>736</equipment>
+            <cabin>Y</cabin>
+            <baggage>1PC23</baggage>
+            <handbags>1PC5</handbags>
+            <baggageRecheck>false</baggageRecheck>
+            <virtualInterline>false</virtualInterline>
+            <fareCode>WOW1</fareCode>
+            <isBus>false</isBus>
+            <isTrain>false</isTrain>
+            <technicalStop>
+            </technicalStop>
+           </flight>
+        </segment>
       </variant>
     <variant>
     ...more variants...
@@ -97,6 +123,8 @@
   * **cabin (optional)** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
   * **baggage (optional)** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
   * **handbags (optional)** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
+  * **baggageRecheck (optional)** — the feature describing the passenger has to re-check his baggage between the flight with attribute and previous one true|false.
+  * **virtualInterline (optional)** — the feature describing the passenger has to check in again between segment with the interline and previous one true|false.
   * **fareCode (optional)** – fare code or fare basis for current variant.
   * **isBus (optional)**/**isTrain(optional)** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
   *  **//technicalStop** — List of Technical Stops
@@ -139,6 +167,8 @@ Full deeplink booking URL built as follows:
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
+                    <baggageRecheck>false</baggageRecheck>
+                    <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
                     <isTrain>false</isTrain>
@@ -159,6 +189,8 @@ Full deeplink booking URL built as follows:
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
+                    <baggageRecheck>true</baggageRecheck>
+                    <virtualInterline>true</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
                     <isTrain>false</isTrain>
@@ -185,6 +217,8 @@ Full deeplink booking URL built as follows:
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
+                    <baggageRecheck>false</baggageRecheck>
+                    <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
                     <isTrain>false</isTrain>
