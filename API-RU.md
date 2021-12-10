@@ -152,7 +152,6 @@
             <url>BOOKING_PAGE_DEEPLINK</url>
             <seats>3</seats>
             <isCharter>false</isCharter>
-            <isVirtualInterline>false</isVirtualInterline>
             <commission>0.0493</commission>
             <segment>
                 <flight>
@@ -170,6 +169,7 @@
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
                     <baggageRecheck>false</baggageRecheck>
+                    <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
                     <isTrain>false</isTrain>
@@ -190,7 +190,8 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
-                    <baggageRecheck>false</baggageRecheck>
+                    <baggageRecheck>true</baggageRecheck>
+                    <virtualInterline>true</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
                     <isTrain>false</isTrain>
@@ -218,6 +219,7 @@
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
                     <baggageRecheck>false</baggageRecheck>
+                    <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
                     <isTrain>false</isTrain>
