@@ -100,6 +100,24 @@
             <isTrain>false</isTrain>
             <technicalStop>
             </technicalStop>
+         <fare>
+               <returnBeforeFlight>
+                   <available>false</available>
+               </returnBeforeFlight>
+               <returnAfterFlight>
+                   <available>true</available>
+                   <currency>RUB</currency>
+                   <penalty>2940.00</penalty>
+               </returnAfterFlight>
+               <changeBeforeFlight>
+                   <available>false</available>
+               </changeBeforeFlight>
+               <changeAfterFlight>
+                   <available>true</available>
+                   <currency>RUB</currency>
+                   <penalty>0</penalty>
+               </changeAfterFlight>
+          </fare>
            </flight>
         </segment>
       </variant>
