@@ -50,6 +50,26 @@
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
                     <isTrain>false</isTrain>
+                    <fare>
+                        <returnBeforeFlight>
+                            <available>true</available>
+                            <currency>RUB</currency>
+                            <penalty>0</penalty> --- возврат до вылета возможен бесплатно
+                        </returnBeforeFlight>
+                        <returnAfterFlight>
+                            <available>true</available>
+                            <currency>RUB</currency>
+                            <penalty>2940.00</penalty> --- возврат после вылета возможен за доплату
+                        </returnAfterFlight>
+                        <changeBeforeFlight>
+                            <available>false</available> --- обмен до вылета невозможен
+                        </changeBeforeFlight>
+                        <changeAfterFlight>
+                            <available>true</available>
+                            <currency>RUB</currency>
+                            <penalty>7640.00</penalty>
+                        </changeAfterFlight>
+                    </fare>
                 </flight>
             </segment>
             <segment>
@@ -78,6 +98,26 @@
                     <technicalStop>
                         <airportCode>AAQ</airportCode>
                     </technicalStop>
+                    <fare>
+                        <returnBeforeFlight>
+                            <available>true</available>
+                            <currency>RUB</currency>
+                            <penalty>0</penalty> --- возврат до вылета возможен бесплатно
+                        </returnBeforeFlight>
+                        <returnAfterFlight>
+                            <available>true</available>
+                            <currency>RUB</currency>
+                            <penalty>2940.00</penalty> --- возврат после вылета возможен за доплату
+                        </returnAfterFlight>
+                        <changeBeforeFlight>
+                            <available>false</available> --- обмен до вылета невозможен
+                        </changeBeforeFlight>
+                        <changeAfterFlight>
+                            <available>true</available>
+                            <currency>RUB</currency>
+                            <penalty>7640.00</penalty>
+                        </changeAfterFlight>
+                    </fare>
                 </flight>
             </segment>
         </variant>
@@ -127,6 +167,14 @@
   *  **isBus (optional)**/**isTrain (optional)** — признак того, что сегмент является частью мультимодальной перевозки и выполняется автобусом/поездом `true|false`.
   *  **//technicalStop** — список технических остановок
   *  **airportCode** — IATA-код аэропорта технической остановки
+  *  **//fare (optional)** — расширенная информация по условиям тарифа для конкретного перелёта
+  * * **returnBeforeFlight** — информация о возможности вернуть билет до вылета
+  * * * **available** — принимает значение true/false
+  * * * **currency** — Валюта пенальти
+  * * * **penalty** — Стоимость пенальти. Если услуша предоставляется бесплатно, ожидаем получить 0.
+  * * **returnAfterFlight** — информация о возможности вернуть билет после вылета. вложенность тегов аналогична returnBeforeFlight
+  * * **changeBeforeFlight** — информация о возможности обменять билет до вылета. вложенность тегов аналогична returnBeforeFlight
+  * * **changeAfterFlight** — информация о возможности обменять билет после вылета. вложенность тегов аналогична returnBeforeFlight
 
 Для покупки билетов пользователь будет отправлен на URL из тега **variant/url**. Для отслеживания продаж и привязывания к посетителям передаётся дополнительный GET параметр marker.
 
