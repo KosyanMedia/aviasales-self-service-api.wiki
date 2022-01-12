@@ -56,6 +56,26 @@
          <technicalStop>
              <airportCode>AAQ</airportCode>
          </technicalStop>
+         <fare>
+               <returnBeforeFlight>
+                   <available>true</available>
+                   <currency>RUB</currency>
+                   <penalty>0</penalty> --- return before departure is possible free of charge
+               </returnBeforeFlight>
+               <returnAfterFlight>
+                   <available>true</available>
+                   <currency>RUB</currency>
+                   <penalty>2940.00</penalty> --- return after departure is possible for a surcharge
+               </returnAfterFlight>
+               <changeBeforeFlight>
+                   <available>false</available> --- exchange before departure is not possible
+               </changeBeforeFlight>
+               <changeAfterFlight>
+                   <available>true</available>
+                   <currency>RUB</currency>
+                   <penalty>7640.00</penalty>
+               </changeAfterFlight>
+          </fare>
         </flight>
        </segment>
        <segment>
@@ -129,6 +149,14 @@
   * **isBus (optional)**/**isTrain(optional)** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
   *  **//technicalStop** — List of Technical Stops
      *  **airportCode** — IATA-code of the airport
+  *  **//fare (optional)** — extended information on the fare conditions for a specific flight
+  * * **returnBeforeFlight** — information about the possibility to return the ticket before departure
+  * * * **available** — true if it's possible/false of it's impossibple
+  * * * **currency** — surcharge currency
+  * * * **penalty** — surcharge value. If the service is provided free of charge, we expect to receive 0
+  * * **returnAfterFlight** — information on the possibility of returning the ticket after departure. nesting tags are similar to the returnBeforeFlight tag
+  * * **changeBeforeFlight** — information on the possibility of exchanging a ticket before departure. nesting tags are similar to the returnBeforeFlight tag
+  * * **changeAfterFlight** — information on the possibility of exchanging a ticket after departure. nesting tags are similar to the returnBeforeFlight tag
 
   
 Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
