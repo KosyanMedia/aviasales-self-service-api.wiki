@@ -185,7 +185,7 @@
 
 `marker_value` — строка содержащая не более 256 символов. Маркер переданный при переходе на бронирование должен быть частью информации о бронировании в статистике, если пользователь после перехода сделал бронирование.
 
-**Используйте онлайн-инструмент https://aviasales-gate-tester.herokuapp.com/ для проверки соответствия гейта API**
+**Для проверки соответствия гейта формату интеграции используйте инструмент тестирования Fast API в личном кабинете, доступ к которому вам предоставит команда поддержки интеграций**
 
 ### Пример запроса сложного маршрута
 `curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&from2=LED&to2=IKT&date2=2017-10-01&from3=IKT&to3=VVO&date3=2017-10-03&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'`
@@ -193,8 +193,7 @@
 ### Пример ответа сложного маршрута
     <?xml version='1.0' encoding='utf-8' ?>
     <variants>
-        <variant>**Используйте онлайн-инструмент https://aviasales-gate-tester.herokuapp.com/ для проверки соответствия гейта API**
-
+        <variant>
             <price>2664</price>
             <currency>rub</currency>
             <url>BOOKING_PAGE_DEEPLINK</url>
