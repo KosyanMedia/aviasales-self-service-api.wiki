@@ -354,7 +354,7 @@ Response should contain all bookings created between date1 and date2.
 * **children** - Children.
 * **infants** - Infants.
 
-**Please use this online tool to validate your implementation of gate API: https://aviasales-gate-tester.herokuapp.com/**
+**Please use Fast API tester located in Aviasales Backoffice in order to check the integration format. Contact Integrations Support for credentials**
 
 ## Supported directions
 
