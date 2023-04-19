@@ -45,7 +45,6 @@
          <cabin>Y</cabin>
          <baggage>1PC23</baggage>
          <handbags>1PC5</handbags>
-         <baggageRecheck>false</baggageRecheck>
          <virtualInterline>false</virtualInterline>
          <fareCode>WOW1</fareCode>
          <isBus>false</isBus>
@@ -93,7 +92,6 @@
             <cabin>Y</cabin>
             <baggage>1PC23</baggage>
             <handbags>1PC5</handbags>
-            <baggageRecheck>false</baggageRecheck>
             <virtualInterline>false</virtualInterline>
             <fareCode>WOW1</fareCode>
             <isBus>false</isBus>
@@ -161,7 +159,6 @@
   * **cabin (optional)** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
   * **baggage (optional)** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
   * **handbags (optional)** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
-  * **baggageRecheck (optional)** — the feature describing the passenger has to re-check his baggage between the flight with attribute and _next one_ `true|false`.
   * **virtualInterline (optional)** — the feature describing the passenger has to check in again between segment with the interline and _next one_ `true|false`.
   * **fareCode (optional)** – fare code or fare basis for current variant.
   * **isBus (optional)**/**isTrain(optional)** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
@@ -213,7 +210,6 @@ Full deeplink booking URL built as follows:
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
-                    <baggageRecheck>false</baggageRecheck>
                     <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
@@ -235,7 +231,6 @@ Full deeplink booking URL built as follows:
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
-                    <baggageRecheck>true</baggageRecheck>
                     <virtualInterline>true</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
@@ -263,7 +258,6 @@ Full deeplink booking URL built as follows:
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
-                    <baggageRecheck>false</baggageRecheck>
                     <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
