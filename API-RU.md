@@ -45,7 +45,6 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
-                    <baggageRecheck>false</baggageRecheck>
                     <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
@@ -87,7 +86,6 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
-                    <baggageRecheck>false</baggageRecheck>
                     <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
@@ -161,7 +159,6 @@
   *  **cabin (optional)** -  класс перелёта. "Y" - эконом , "C" - бизнес, "F" - первый.
   *  **baggage (optional)** — строка в формате {N}PC{WW} где `N` — количество мест багажа по текущему тарифу, и `WW` — максимальный вес каждого места. При отсутствии информации о багаже необходимо отправить пустое значение. Для тарифов, не предусматривающих багаж, используется строка `0PC`.
   *  **handbags (optional)** — строка в формате {N}PC{WW} где `N` — количество мест ручной клади по текущему тарифу, и `WW` — её максимальный вес. При отсутствии информации о ручной клади необходимо отправить пустое значение. Для тарифов, не предусматривающих ручную кладь, используется строка `0PC`.
-  *  **baggageRecheck (optional)** — признак того, что пассажиру нужно сделать речек багажа между перелётом с признаком и *следующим* перелётом `true|false`.
   *  **virtualInterline (optional)** — признак того, что пассажиру нужно заново пройти регистрацию между перелётом с признаком и *следующим* перелётом `true|false`.
   *  **fareCode (optional)** — код тарифа для текущего варианта перелёта. Пожалуйста, передавайте нам реальное значение fareCode, это поможет нам в ряде случаев предоставить пользователю информацию об условиях тарифа.
   *  **isBus (optional)**/**isTrain (optional)** — признак того, что сегмент является частью мультимодальной перевозки и выполняется автобусом/поездом `true|false`.
@@ -215,7 +212,6 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
-                    <baggageRecheck>false</baggageRecheck>
                     <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
@@ -237,7 +233,6 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
-                    <baggageRecheck>true</baggageRecheck>
                     <virtualInterline>true</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
@@ -265,7 +260,6 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
-                    <baggageRecheck>false</baggageRecheck>
                     <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
