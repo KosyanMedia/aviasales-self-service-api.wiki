@@ -12,7 +12,7 @@
 *  **adults** - "1" if omitted!
 *  **children** - "0" by default.
 *  **infants** - "0" by default.
-*  **cabin** -  preferred booking class. "Y" for economy, "C" for business, "F" for first/premium. Empty by default (no preference).
+*  **cabin** -  preferred booking class. "Y" for economy, "W" for comfort, "C" for business, "F" for first/premium.
 *  **partner** - partner company identificator. We will send 'aviasales' value.
 *  **password** - password of current partner.
 *  **locale** - User locale (`en` by default).
@@ -156,7 +156,7 @@
   * **arrivalDate (mandatory)** - arrival date, 'YYYY-MM-DD', local
   * **arrivalTime (mandatory)** - arrival time, 'HH:MM', local
   * **equipment (optional)** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
-  * **cabin (optional)** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
+  * **cabin (optional)** - cabin class. could be 'F' for 'first', 'C' for 'business', 'W' for comfort, 'Y' for 'economy/couch'
   * **baggage (optional)** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
   * **handbags (optional)** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
   * **virtualInterline (optional)** — the feature describing the passenger has to check in again between segment with the interline and _next one_ `true|false`.
@@ -343,7 +343,7 @@ Response should contain all bookings created between date1 and date2.
   * **arrivalDate** - arrival date, 'YYYY-MM-DD', local
   * **arrivalTime** - arrival time, 'HH:MM', local
   * **equipment** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
-  * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'Y' for 'economy/couch'
+  * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'W' for comfort, 'Y' for 'economy/couch'
 * **adults** - Adults.
 * **children** - Children.
 * **infants** - Infants.
