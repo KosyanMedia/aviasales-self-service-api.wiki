@@ -160,6 +160,7 @@
   * **baggage (optional)** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
   * **handbags (optional)** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
   * **virtualInterline (optional)** — the feature describing the passenger has to check in again between segment with the interline and _next one_ `true|false`.
+  * **isCharter (optional)** - qualifies segment as charter `true|false`
   * **fareCode (optional)** – fare code or fare basis for current variant.
   * **isBus (optional)**/**isTrain(optional)** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
   *  **//technicalStop** — List of Technical Stops
