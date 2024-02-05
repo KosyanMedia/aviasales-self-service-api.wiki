@@ -2,7 +2,7 @@
 
 ### Пример запроса
 
-`curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'` 
+<curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'>
 
 ### Параметры запроса
 
@@ -14,7 +14,10 @@
 * **children** - количество пассажиров детей от 2 до 12 лет;
 * **infants** - количество пассажиров детей до 2х лет;
 * **cabin** - класс перелёта: 
-  * **Y** - эконом, **W** - премиум, **C** - бизнес, **F** - первый;
+  * **Y** - эконом;
+  * **W** - премиум;
+  * **C** - бизнес;
+  * **F** - первый.
 * **partner** - идентификатор клиента делающего запрос;
 * **password** - пароль клиента делающего запрос;
 * **locale** - локаль (по умолчанию ru);
