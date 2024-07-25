@@ -5,19 +5,23 @@
 
 ### Request parameters
 
-*  **from** - IATA code of departure city/airport.
-*  **to** - IATA code of arrival city/airport.
-*  **date1** - YYYY-MM-DD date of departure.
-*  **date2** - YYYY-MM-DD date of departure for a roundtrip journey. Sould be omitted for oneway searches.
-*  **adults** - "1" if omitted!
-*  **children** - "0" by default.
-*  **infants** - "0" by default.
-*  **cabin** -  preferred booking class. "Y" for economy, "W" for comfort, "C" for business, "F" for first/premium.
-*  **partner** - partner company identificator. We will send 'aviasales' value.
-*  **password** - password of current partner.
-*  **locale** - User locale (`en` by default).
-*  **currency** - User currency (`usd` by default).
-*  **market** - Market where integration launches (`us` by default).
+* **from** - IATA code of departure city/airport.
+* **to** - IATA code of arrival city/airport.
+* **date1** - YYYY-MM-DD date of departure.
+* **date2** - YYYY-MM-DD date of departure for a roundtrip journey. Sould be omitted for oneway searches.
+* **adults** - "1" if omitted!
+* **children** - "0" by default.
+* **infants** - "0" by default.
+* **cabin** - preferred booking class
+  * "Y" - economy
+  * "W" - comfort
+  * "C" - business
+  * "F" - first/premium.
+* **partner** - partner company identificator. We will send 'aviasales' value.
+* **password** - password of current partner.
+* **locale** - User locale (`en` by default).
+* **currency** - User currency (`usd` by default).
+* **market** - Market where integration launches (`us` by default).
 
 ### Response example
 
@@ -124,14 +128,15 @@
     </variants>
 
 
-* Server should respond in 30 seconds or less.
-* All non HTTP 200 responses are errors. Response should contain text description of error.
-* All HTTP 200 responses are successful responses.
-* `BOOKING_PAGE_DEEPLINK` string is an URL to booking page. Booking page language and currency must match the language and currency provided in the request.
 
 ### Empty response example (no proposals)
     <?xml version='1.0' encoding='utf-8' ?>
     <variants></variants>
+
+* Server should respond in 30 seconds or less.
+* All non HTTP 200 responses are errors. Response should contain text description of error.
+* All HTTP 200 responses are successful responses.
+* `BOOKING_PAGE_DEEPLINK` string is an URL to booking page. Booking page language and currency must match the language and currency provided in the request.
 
 ### Response content
 
@@ -181,7 +186,7 @@ Full deeplink booking URL built as follows:
 2. Add `marker=<marker_value>` to query params section (make sure the request parameters of the original deep link URL comply with the [RFC 3986 standard](https://datatracker.ietf.org/doc/html/rfc3986#section-3.4))
 3. Encode query params section
 
-**marker_value** is a string containing 256 characters or less. Markers should be returned as a part of booking information in statistics.
+`marker_value` - is a string containing 256 characters or less. Markers should be returned as a part of booking information in statistics.
 
 ### Request multi city example
 `curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&from2=LED&to2=IKT&date2=2017-10-01&from3=IKT&to3=VVO&date3=2017-10-03&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'`
@@ -279,10 +284,10 @@ Full deeplink booking URL built as follows:
 
 ### Request parameters
 
-*  **date1** - YYYY-MM-DD date.
-*  **date2** - YYYY-MM-DD date.
-*  **partner** - partner identifier.
-*  **password** - password of current partner.
+* **date1** - YYYY-MM-DD date.
+* **date2** - YYYY-MM-DD date.
+* **partner** - partner identifier.
+* **password** - password of current partner.
 
 Response should contain all bookings created between date1 and date2.
 
@@ -350,6 +355,27 @@ Response should contain all bookings created between date1 and date2.
 * **infants** - Infants.
 
 **Please use Fast API tester located in Aviasales Backoffice in order to check the integration format. Contact Integrations Support for credentials**
+
+### Valid **state** tag values
+
+* **PROCESSING**: temporary state. Payment/confirmation has not been received yet (pending). This state must change to either PAID or CANCELLED within 24 hours. The `<price>` and `<profit>` tags must contain the real amount of the order cost and profit and be positive values other than zero. Orders in the PROCESSING state are not included in the invoice, but since we expect the state to be finalized within 24 hours, situations where non-finalized reservations appear in the reconciliation at the end of the month should not occur.
+
+* **PAID**: the order is paid. If no changes are made to the order, the state PAID will remain until the end of the statistics life. In case of any changes, an order in the PAID state can take any state except PROCESSING. The `<price>` and `<profit>` tags must contain the real amount of the order cost and profit and be positive values other than zero. For orders in the PAID state, we expect to be paid a commission in the amount of the value in the `<profit>` tag.
+
+* **CANCELLED**: the order is cancelled. A reservation can take this state after the PROCESSING or PAID statees. The `<price>` and `<profit>` tags must contain the real amount of the failed order cost and profit and be positive values other than zero. Orders in the CANCELLED state are not included in the end-of-month invoice, as we do not expect to be paid any commission for them.
+
+* **REFUND**: refunds for which Aviasales will return a commission to the partner, as specified in the agreement. A transaction can only be converted to this state from the PAID state. The `<price>` and `<profit>` tags must contain positive values other than zero and should remain the same as the order changed from PAID to REFUND. If the purchase and refund occurred in the same month, orders that changed their state to REFUND are not included in the final invoice, and we do not expect to be paid any commission on them. If the purchase was made in previous months, and we have already get paid a commission for the order, then it must also be changed to the REFUND state in the API, and we will pay the commission for this order back. In order to recalculate the total amount of commission, you need to include a list of refunds into your monthly financial report.
+
+* **PAID_REFUND**: orders for which the commission is not returned to the partner, as specified in the agreement. A transaction can only acquire this state after the PAID state. The values in the `<price>` and `<profit>` tags must remain the same as the order moved from PAID to PAID_REFUND. For orders in the PAID_REFUND state, we expect to be paid a commission equal to the values in the `<profit>` tag.
+
+* **PART_REFUND**: a partial refund. A booking can switch from the PAID state to PART_REFUND only if part of the tickets/segments were returned, but at least one paid ticket/segment remains in the order. In this case, the order must acquire the PART_REFUND state. If the returned ticket/segment falls under the REFUND rules (i.e. Aviasales has to return the commission for this part according to the agreement), the price of the booking in the PART_REFUND state must be reduced by the refund amount. The value in `<price>` is equal to the cost of the remaining order price, the value in `<profit>` is reduced accordingly. If returned tickets/segments fall under the rules of PAID_REFUND, we expect to be paid a full commission on the entire order, including the returned part. Do not reduce `<price>` and `<profit>` values in this case.
+
+### Valid state transitions chart
+![](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/states_transitions.png)
+
+### Order lifecycle
+![](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/en_lifecycle.png)
+
 
 ## Supported directions
 
