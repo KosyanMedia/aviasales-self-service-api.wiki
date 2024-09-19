@@ -49,6 +49,7 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
+                    <totalBaggageCount>1</totalBaggageCount>
                     <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
@@ -90,6 +91,7 @@
                     <cabin>Y</cabin>
                     <baggage>1PC23</baggage>
                     <handbags>1PC5</handbags>
+                    <totalBaggageCount>1</totalBaggageCount>
                     <virtualInterline>false</virtualInterline>
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
@@ -163,6 +165,7 @@
   * **cabin (optional)** — класс перелёта. "Y" - эконом, "W" - премиум, "C" - бизнес, "F" - первый;
   * **baggage (optional)** — строка в формате {N}PC{WW} где `N` — количество мест багажа по текущему тарифу, и `WW` — максимальный вес каждого места. При отсутствии информации о багаже необходимо отправить пустое значение. Для тарифов, не предусматривающих багаж, используется строка `0PC`;
   * **handbags (optional)** — строка в формате {N}PC{WW} где `N` — количество мест ручной клади по текущему тарифу, и `WW` — её максимальный вес. При отсутствии информации о ручной клади необходимо отправить пустое значение. Для тарифов, не предусматривающих ручную кладь, используется строка `0PC`;
+  * **totalBaggageCount (optional)** – суммарное число багажа для всех пассажиров в рамках перелета 
   * **virtualInterline (optional)** — признак того, что пассажиру нужно заново пройти регистрацию между перелётом с признаком и *следующим* перелётом `true|false`;
   * **isCharter (optional)** — признак чартерного перелёта `true|false`;
   * **fareCode (optional)** — код тарифа для текущего варианта перелёта. Пожалуйста, передавайте нам реальное значение fareCode, это поможет нам в ряде случаев предоставить пользователю информацию об условиях тарифа;
