@@ -32,7 +32,6 @@
             <currency>rub</currency>
             <url>BOOKING_PAGE_DEEPLINK</url>
             <seats>3</seats>
-            <isCharter>false</isCharter>
             <commission>0.0493</commission>
             <segment>
                 <flight>
@@ -147,7 +146,6 @@
 * **currency (mandatory)** — валюта используемая в цене билетов;
 * **url (mandatory)** — URL приземляющий пользователя на страницу бронирования билетов;
 * **seats (optional)** — количество билетов, доступных для бронирования по текущему тарифу. Цифра в диапазоне `0..9`. `0` — нет доступных билетов и `9` — доступно 9 и более билетов;
-* **isCharter (optional)** — признак чартерного варианта `true|false`;
 * **commission (optional)** — процентная ставка комиссии для конкретного предложения;
 * **segment** — сегменты перелёта. Первый сегмент перелёт туда, второй обратно;
 * **segment/flight** — 1..n, все перелёты в одну сторону;
@@ -168,6 +166,7 @@
   * **totalBaggageCount (optional)** – суммарное число багажа для всех пассажиров в рамках перелета 
   * **virtualInterline (optional)** — признак того, что пассажиру нужно заново пройти регистрацию между перелётом с признаком и *следующим* перелётом `true|false`;
   * **isCharter (optional)** — признак чартерного перелёта `true|false`;
+  * **charterType (optional)** — вид чартерного перелёта `reguar|block`;
   * **fareCode (optional)** — код тарифа для текущего варианта перелёта. Пожалуйста, передавайте нам реальное значение fareCode, это поможет нам в ряде случаев предоставить пользователю информацию об условиях тарифа;
   * **isBus (optional)**/**isTrain (optional)** — признак того, что сегмент является частью мультимодальной перевозки и выполняется автобусом/поездом `true|false`;
   * **//technicalStop** — список технических остановок;
@@ -203,7 +202,6 @@
             <currency>rub</currency>
             <url>BOOKING_PAGE_DEEPLINK</url>
             <seats>3</seats>
-            <isCharter>false</isCharter>
             <commission>0.0493</commission>
             <segment>
                 <flight>
