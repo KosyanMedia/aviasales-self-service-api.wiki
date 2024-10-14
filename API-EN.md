@@ -32,7 +32,6 @@
        <currency>usd</currency>
        <url>BOOKING_PAGE_DEEPLINK</url>
        <seats>6</seats>
-       <isCharter>false</isCharter>
        <commission>0.045</commission>
        <segment>
         <flight>
@@ -148,7 +147,6 @@
 * **currency (mandatory)** - currency code used in price. For example RUB.
 * **url (mandatory)** - deeplink to variant page for booking.
 * **seats (optional)** – seats available for booking by current fare. `0..9` number. `0` for no tickets available and `9` for more than 9 tickets available.
-* **isCharter (optional)** - qualifies itinerary as charter `true|false`
 * **commission (optional)** - commission rate for a specific proposal
 * **segment** - 1 element for one way, 2 for roundtrip
 * **segment/flight** - 1..n, more than one if there're connecting points in the requested leg
@@ -169,6 +167,7 @@
   * **totalBaggageCount (optional)** — total baggage count for all passengers for a specific flight. Please pass an empty value if no information available.
   * **virtualInterline (optional)** — the feature describing the passenger has to check in again between segment with the interline and _next one_ `true|false`.
   * **isCharter (optional)** - qualifies segment as charter `true|false`
+  * **charterType (optional)** - specify a charter type `regular|block`
   * **fareCode (optional)** – fare code or fare basis for current variant.
   * **isBus (optional)**/**isTrain(optional)** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
   *  **//technicalStop** — List of Technical Stops
@@ -202,7 +201,6 @@ Full deeplink booking URL built as follows:
             <currency>rub</currency>
             <url>BOOKING_PAGE_DEEPLINK</url>
             <seats>3</seats>
-            <isCharter>false</isCharter>
             <commission>0.0493</commission>
             <segment>
                 <flight>
