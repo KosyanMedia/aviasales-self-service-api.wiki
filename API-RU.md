@@ -53,6 +53,7 @@
                     <fareCode>WOW1</fareCode>
                     <isBus>false</isBus>
                     <isTrain>false</isTrain>
+                    <isCharter>false</isCharter>
                     <fare>
                         <returnBeforeFlight>
                             <available>true</available>
