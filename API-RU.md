@@ -4,15 +4,17 @@
 
 Запрос One Way:
 
-`curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
+`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
 
 Запрос Round Trip:
 
-`curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
+`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
 
 Запрос сложного маршрута (Open Jaw):
 
-`curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&from2=LED&to2=IKT&date2=2017-10-01&from3=IKT&to3=VVO&date3=2017-10-03&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'`
+`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&from2=LED&to2=IKT&date2=2017-10-01&from3=IKT&to3=VVO&date3=2017-10-03&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'`
+
+Эндпойнт для получения вариантов перелётов обязательно должен работать по защищённому протоколу HTTPS.
 
 ### 1.2. Параметры запроса
 		
@@ -166,6 +168,8 @@
 
 Для отслеживания продаж и привязывания к посетителям передаётся дополнительный GET-параметр `marker`.
 
+URL для покупки билетов обязательно должен работать по защищённому протоколу HTTPS.
+
 Полный URL бронирования строится следующим образом: 
 1. Парсим изначальный URL диплинка из тега `variant/url`.
 2. В секцию параметров добавляем параметр `marker=<marker_value>`.
@@ -195,7 +199,9 @@ ok -- validation done
 ## 2. Получение статистики продаж
 
 ### 2.1. Пример запроса
-`curl 'http://example.ru/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret&locale=ru'`
+`curl 'https://example.ru/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret&locale=ru'`
+
+Эндпойнт для получения статистики продаж обязательно должен работать по защищённому протоколу HTTPS.
 
 ### 2.2. Параметры запроса
 * `date1` - дата в формате `YYYY-MM-DD`;
@@ -343,7 +349,9 @@ ok -- validation done
 ## 3. Получение списка направлений
 
 ### 3.1. Пример запроса
-`curl 'http://example.ru/api/supported_directions?partner=aviasales&password=secret'`
+`curl 'https://example.ru/api/supported_directions?partner=aviasales&password=secret'`
+
+Эндпойнт для получения списка направлений обязательно должен работать по защищённому протоколу HTTPS.
 
 ### 3.2. Пример ответа
 ```
