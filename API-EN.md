@@ -48,7 +48,6 @@
          <cabin>Y</cabin>
          <baggage>1PC23</baggage>
          <handbags>1PC5</handbags>
-         <totalBaggageCount>1</totalBaggageCount>
          <virtualInterline>false</virtualInterline>
          <fareCode>WOW1</fareCode>
          <isBus>false</isBus>
@@ -97,7 +96,6 @@
             <cabin>Y</cabin>
             <baggage>1PC23</baggage>
             <handbags>1PC5</handbags>
-            <totalBaggageCount>1</totalBaggageCount>
             <virtualInterline>false</virtualInterline>
             <fareCode>WOW1</fareCode>
             <isBus>false</isBus>
@@ -165,7 +163,6 @@
   * **cabin (optional)** - cabin class. could be 'F' for 'first', 'C' for 'business', 'W' for comfort, 'Y' for 'economy/couch'
   * **baggage (optional)** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
   * **handbags (optional)** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
-  * **totalBaggageCount (optional)** — total baggage count for all passengers for a specific flight. Please pass an empty value if no information available.
   * **virtualInterline (optional)** — the feature describing the passenger has to check in again between segment with the interline and _next one_ `true|false`.
   * **isCharter (optional)** - qualifies segment as charter `true|false`
   * **charterType (optional)** - specify a charter type `regular|block`
