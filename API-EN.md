@@ -1,398 +1,390 @@
-## Requesting price/availability
+# API EN
 
-### Request example
-  `curl 'http://example.com/api/search?from=BKK&to=BOM&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=jtrdr&password=pass&locale=en&currency=usd&market=us'` 
+## 1. Requesting flight options with prices
 
-### Request parameters
+### 1.1. Request examples
 
-* **from** - IATA code of departure city/airport.
-* **to** - IATA code of arrival city/airport.
-* **date1** - YYYY-MM-DD date of departure.
-* **date2** - YYYY-MM-DD date of departure for a roundtrip journey. Sould be omitted for oneway searches.
-* **adults** - "1" if omitted!
-* **children** - "0" by default.
-* **infants** - "0" by default.
-* **cabin** - preferred booking class
-  * "Y" - economy
-  * "W" - comfort
-  * "C" - business
-  * "F" - first/premium.
-* **partner** - partner company identificator. We will send 'aviasales' value.
-* **password** - password of current partner.
-* **locale** - User locale (`en` by default).
-* **currency** - User currency (`usd` by default).
-* **market** - Market where integration launches (`us` by default).
+One Way request:`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
 
-### Response example
+Round Trip request: `curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
 
-    <?xml version='1.0' encoding='utf-8' ?>
-     <variants>
-      <variant>
-       <price>2664</price>
-       <currency>usd</currency>
-       <url>BOOKING_PAGE_DEEPLINK</url>
-       <seats>6</seats>
-       <commission>0.045</commission>
-       <segment>
-        <flight>
-         <operatingCarrier>UN</operatingCarrier>
-         <marketingCarrier>SU</marketingCarrier>
-         <number>3</number>
-         <departure>BKK</departure>
-         <departureDate>2021-09-25</departureDate>
-         <departureTime>09:55</departureTime>
-         <arrival>BOM</arrival>
-         <arrivalDate>2012-09-25</arrivalDate>
-         <arrivalTime>11:10</arrivalTime>
-         <equipment>735</equipment> 
-         <cabin>Y</cabin>
-         <baggage>1PC23</baggage>
-         <handbags>1PC5</handbags>
-         <virtualInterline>false</virtualInterline>
-         <fareCode>WOW1</fareCode>
-         <isBus>false</isBus>
-         <isTrain>false</isTrain>
-         <isCharter>false</isCharter>
-         <technicalStop>
-             <airportCode>AER</airportCode>
-         </technicalStop>
-         <technicalStop>
-             <airportCode>AAQ</airportCode>
-         </technicalStop>
-         <fare>
-               <returnBeforeFlight>
-                   <available>true</available>
-                   <currency>RUB</currency>
-                   <penalty>0</penalty> --- return before departure is possible free of charge
-               </returnBeforeFlight>
-               <returnAfterFlight>
-                   <available>true</available>
-                   <currency>RUB</currency>
-                   <penalty>2940.00</penalty> --- return after departure is possible for a surcharge
-               </returnAfterFlight>
-               <changeBeforeFlight>
-                   <available>false</available> --- exchange before departure is not possible
-               </changeBeforeFlight>
-               <changeAfterFlight>
-                   <available>true</available>
-                   <currency>RUB</currency>
-                   <penalty>7640.00</penalty>
-               </changeAfterFlight>
-          </fare>
-        </flight>
-       </segment>
-       <segment>
-        <flight>
-          <operatingCarrier>UN</operatingCarrier>
-            <marketingCarrier>SU</marketingCarrier>
-            <number>3</number>
-            <departure>BOM</departure>
-            <departureDate>2021-10-01</departureDate>
-            <departureTime>09:55</departureTime>
-            <arrival>DEL</arrival>
-            <arrivalDate>2017-10-01</arrivalDate>
-            <arrivalTime>11:10</arrivalTime>
-            <equipment>736</equipment>
-            <cabin>Y</cabin>
-            <baggage>1PC23</baggage>
-            <handbags>1PC5</handbags>
-            <virtualInterline>false</virtualInterline>
-            <fareCode>WOW1</fareCode>
-            <isBus>false</isBus>
-            <isTrain>false</isTrain>
-            <technicalStop>
-            </technicalStop>
-         <fare>
-               <returnBeforeFlight>
-                   <available>false</available>
-               </returnBeforeFlight>
-               <returnAfterFlight>
-                   <available>true</available>
-                   <currency>RUB</currency>
-                   <penalty>2940.00</penalty>
-               </returnAfterFlight>
-               <changeBeforeFlight>
-                   <available>false</available>
-               </changeBeforeFlight>
-               <changeAfterFlight>
-                   <available>true</available>
-                   <currency>RUB</currency>
-                   <penalty>0</penalty>
-               </changeAfterFlight>
-          </fare>
-           </flight>
-        </segment>
-      </variant>
-    <variant>
-    ...more variants...
-    </variants>
+Multi-city (Open Jaw) request:`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&from2=LED&to2=IKT&date2=2017-10-01&from3=IKT&to3=VVO&date3=2017-10-03&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'`
 
+The endpoint used to request flight options must be available over HTTPS.
 
+### 1.2. Request parameters
 
-### Empty response example (no proposals)
-    <?xml version='1.0' encoding='utf-8' ?>
-    <variants></variants>
+* `from` — IATA code of the departure point;
+* `to` — IATA code of the destination point;
+* `date1` — departure date in `YYYY-MM-DD` format;
+* `date2` — return date in `YYYY-MM-DD` format. Must be omitted for one-way searches;
+* `adults` — number of adult passengers;
+* `children` — number of child passengers aged 2 to 12;
+* `infants` — number of infant passengers under 2;
+* `cabin` — preferred cabin class:
+  * `Y` — economy;
+  * `W` — comfort (premium economy);
+  * `C` — business;
+  * `F` — first;
+* `partner` — identifier of the client sending the request;
+* `password` — password of the client sending the request;
+* `locale` — user locale (`ru` by default);
+* `currency` — user currency (`rub` by default);
+* `market` — market where the request was generated (`ru` by default).
 
-* Server should respond in 30 seconds or less.
-* All non HTTP 200 responses are errors. Response should contain text description of error.
-* All HTTP 200 responses are successful responses.
-* `BOOKING_PAGE_DEEPLINK` string is an URL to booking page. Booking page language and currency must match the language and currency provided in the request.
+### 1.3. One Way response example
 
-### Response content
+[XML](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/search_response_examples/search_oneway.xml)
 
-* **/variants** - root element containing ticket variants.
-* **//variant** - full flight variant
-* **price (mandatory)** - total price for all the passengers.
-* **currency (mandatory)** - currency code used in price. For example RUB.
-* **url (mandatory)** - deeplink to variant page for booking.
-* **seats (optional)** – seats available for booking by current fare. `0..9` number. `0` for no tickets available and `9` for more than 9 tickets available.
-* **commission (optional)** - commission rate for a specific proposal
-* **segment** - 1 element for one way, 2 for roundtrip
-* **segment/flight** - 1..n, more than one if there're connecting points in the requested leg
-* **//flight** - one hop flight information 
-  * **operatingCarrier (mandatory)** - airline IATA code (2 latin letters) aircraft belongs to this airline
-  * **marketingCarrier (optional)** - airline IATA code (2 latin letters) of code sharing airline. Should be specified if differs with `operatingCarrier`
-  * **number (mandatory)** - 2..4 digits, full flight number is (operatingCarrier + number)
-  * **departure (mandatory)** - departure airport IATA code (3 latin letters)
-  * **departureDate (mandatory)** - departure date, 'YYYY-MM-DD', local
-  * **departureTime (mandatory)** - departure time, 'HH:MM', local
-  * **arrival (mandatory)** - arrival airport IATA code (3 latin letters)
-  * **arrivalDate (mandatory)** - arrival date, 'YYYY-MM-DD', local
-  * **arrivalTime (mandatory)** - arrival time, 'HH:MM', local
-  * **equipment (optional)** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
-  * **cabin (optional)** - cabin class. could be 'F' for 'first', 'C' for 'business', 'W' for comfort, 'Y' for 'economy/couch'
-  * **baggage (optional)** — baggage string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no baggage information available, and `0PC` value for hand baggage only fares.
-  * **handbags (optional)** — handbags string code in format {N}PC{WW} where `N` is a number of bags permitted by current fare and `WW` is a max weight of every bag. Please pass an empty string if no handbags information available.
-  * **virtualInterline (optional)** — the feature describing the passenger has to check in again between segment with the interline and _next one_ `true|false`.
-  * **isCharter (optional)** - qualifies segment as charter `true|false`
-  * **charterType (optional)** - specify a charter type `regular|block`
-  * **fareCode (optional)** – fare code or fare basis for current variant.
-  * **isBus (optional)**/**isTrain(optional)** — qualifies segment as part of multimodal itinerary carried by bus/train `true|false`.
-  *  **//technicalStop** — List of Technical Stops
-     *  **airportCode** — IATA-code of the airport
-  *  **//fare (optional)** — extended information on the fare conditions for a specific flight
-  * * **returnBeforeFlight** — information about the possibility to return the ticket before departure
-  * * * **available** — true if it's possible/false of it's impossibple
-  * * * **currency** — surcharge currency
-  * * * **penalty** — surcharge value. If the service is provided free of charge, we expect to receive 0
-  * * **returnAfterFlight** — information on the possibility of returning the ticket after departure. nesting tags are similar to the returnBeforeFlight tag
-  * * **changeBeforeFlight** — information on the possibility of exchanging a ticket before departure. nesting tags are similar to the returnBeforeFlight tag
-  * * **changeAfterFlight** — information on the possibility of exchanging a ticket after departure. nesting tags are similar to the returnBeforeFlight tag
+[JSON](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/search_response_examples/search_oneway.json)
 
-  
-Client redirects user browser to the url from **variant/url** tag. Client is also able to add tracking marker (also called sub-id) string to variant/url URL to track customers.
-Full deeplink booking URL built as follows: 
-1. Parse Deeplink URL
-2. Add `marker=<marker_value>` to query params section (make sure the request parameters of the original deep link URL comply with the [RFC 3986 standard](https://datatracker.ietf.org/doc/html/rfc3986#section-3.4))
-3. Encode query params section
+These files contain examples of the following tags/keys:
 
-`marker_value` - is a string containing 256 characters or less. Markers should be returned as a part of booking information in statistics.
+* `seats`;
+* `totalBaggageCount`;
+* `returnBeforeFlight`;
+* `returnAfterFlight`;
+* `changeBeforeFlight`;
+* `changeAfterFlight`;
+* `isCharter`;
+* `charterType`;
+* `technicalStops`.
 
-### Request multi city example
-`curl 'http://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&from2=LED&to2=IKT&date2=2017-10-01&from3=IKT&to3=VVO&date3=2017-10-03&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'`
+### 1.4. Round Trip response example
 
-### Response multi city example
-    <?xml version='1.0' encoding='utf-8' ?>
-    <variants>
-        <variant>
-            <price>2664</price>
-            <currency>rub</currency>
-            <url>BOOKING_PAGE_DEEPLINK</url>
-            <seats>3</seats>
-            <commission>0.0493</commission>
-            <segment>
-                <flight>
-                    <operatingCarrier>UN</operatingCarrier>
-                    <marketingCarrier>SU</marketingCarrier>
-                    <number>3</number>
-                    <departure>DME</departure>
-                    <departureDate>2017-09-25</departureDate>
-                    <departureTime>09:55</departureTime>
-                    <arrival>LED</arrival>
-                    <arrivalDate>2017-09-25</arrivalDate>
-                    <arrivalTime>11:10</arrivalTime>
-                    <equipment>735</equipment>
-                    <cabin>Y</cabin>
-                    <baggage>1PC23</baggage>
-                    <handbags>1PC5</handbags>
-                    <virtualInterline>false</virtualInterline>
-                    <fareCode>WOW1</fareCode>
-                    <isBus>false</isBus>
-                    <isTrain>false</isTrain>
-                </flight>
-            </segment>
-            <segment>
-                <flight>
-                    <operatingCarrier>UN</operatingCarrier>
-                    <marketingCarrier>SU</marketingCarrier>
-                    <number>3</number>
-                    <departure>LED</departure>
-                    <departureDate>2017-10-01</departureDate>
-                    <departureTime>09:55</departureTime>
-                    <arrival>IKT</arrival>
-                    <arrivalDate>2017-10-01</arrivalDate>
-                    <arrivalTime>11:10</arrivalTime>
-                    <equipment>736</equipment>
-                    <cabin>Y</cabin>
-                    <baggage>1PC23</baggage>
-                    <handbags>1PC5</handbags>
-                    <virtualInterline>true</virtualInterline>
-                    <fareCode>WOW1</fareCode>
-                    <isBus>false</isBus>
-                    <isTrain>false</isTrain>
-                    <technicalStop>
-                        <airportCode>AER</airportCode>
-                    </technicalStop>
-                    <technicalStop>
-                        <airportCode>AAQ</airportCode>
-                    </technicalStop>
-                </flight>
-            </segment>
-            <segment>
-                <flight>
-                    <operatingCarrier>SU</operatingCarrier>
-                    <marketingCarrier>SU</marketingCarrier>
-                    <number>3</number>
-                    <departure>IKT</departure>
-                    <departureDate>2017-10-03</departureDate>
-                    <departureTime>10:55</departureTime>
-                    <arrival>VVO</arrival>
-                    <arrivalDate>2017-10-03</arrivalDate>
-                    <arrivalTime>15:00</arrivalTime>
-                    <equipment>736</equipment>
-                    <cabin>Y</cabin>
-                    <baggage>1PC23</baggage>
-                    <handbags>1PC5</handbags>
-                    <virtualInterline>false</virtualInterline>
-                    <fareCode>WOW1</fareCode>
-                    <isBus>false</isBus>
-                    <isTrain>false</isTrain>
-                </flight>
-            </segment>
-        </variant>
-        <variant>
-        ...more variants...
-        </variant>
-    </variants>
+[XML](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/search_response_examples/search_roundtrip.xml)
 
-## Sales reporting
+[JSON](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/search_response_examples/search_roundtrip.json)
 
-### Request example
+These files contain an example of the `virtualInterline` tag/key. In the second segment of the second variant, there is a virtual interline connection between flights VZ-3718 and S7-6312.
 
-  `curl 'http://example.com/api/statistics?date1=2016-05-01&date2=2016-06-01&partner=aviasales&password=secret'`
+### 1.5. Open Jaw response example
 
-### Request parameters
+[XML](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/search_response_examples/search_openjaw.xml)
 
-* **date1** - YYYY-MM-DD date.
-* **date2** - YYYY-MM-DD date.
-* **partner** - partner identifier.
-* **password** - password of current partner.
+[JSON](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/search_response_examples/search_openjaw.json)
 
-Response should contain all bookings created between date1 and date2.
+These files contain an Open Jaw itinerary example: HKT-SIN, SIN-KUL, KUL-HKT.
 
-### Response example:
+### 1.6. Empty response example
 
-    <bookings>
-      <booking>
-        <id>JHKHVR</id>
-        <PNR>AEFE3S</PNR>
-        <created_at>2012-05-02 00:02:01</created_at>
-        <marker>1232:1222.t</marker>
-        <price>1199</price>
-        <profit>200</profit>
-        <currency>RUB</currency>
-        <state>PAID</state>
-        <segment>
-          <flight>
-            <operatingCarrier>UN</operatingCarrier>
-            <number>3</number>
-            <departure>DME</departure>
-            <departureDate>2012-09-25</departureDate>
-            <departureTime>09:55</departureTime>
-            <arrival>LED</arrival>
-            <arrivalDate>2012-09-25</arrivalDate>
-            <arrivalTime>11:10</arrivalTime>
-            <equipment>735</equipment>
-            <cabin>Y</cabin>
-          </flight>
-        </segment>
-        <adults>1</adults>
-        <children>0</children>
-        <infants>0</infants>
-      </booking>
-      ...more bookings...
-    </bookings>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<variants></variants>
+```
 
-#### Response content
+### 1.7. Response requirements
 
-* **/bookings** - root element containgin all bookings.
-* **//booking** - information on one booking.
-* **id** - unique identifier of booking.
-* **PNR** - PNR of booking.
-* **created_at** - YYYY-MM-DD HH:MM date and time of booking in UTC time.
-* **marker** - marker sent to booking deeplink in GET parameter marker.
-* **from** - origin IATA.
-* **to** - destination IATA.
-* **price** - prices of tickets.
-* **profit** - metasearch agency profit for this booking.
-* **currency** - currency for fields price and profit.
-* **state** - state of booking. Possible values PROCESSING/PAID/CANCELLED.
-* **segment** - same as in search results.
-* **//flight** - one hop flight information 
-  * **operatingCarrier** - airline IATA code (2 latin letters) aircraft belongs to this airline
-  * **number** - 2..4 digits, full flight number is (operatingCarrier + number)
-  * **departure** - departure airport IATA code (3 latin letters)
-  * **departureDate** - departure date, 'YYYY-MM-DD', local
-  * **departureTime** - departure time, 'HH:MM', local
-  * **arrival** - arrival airport IATA code (3 latin letters)
-  * **arrivalDate** - arrival date, 'YYYY-MM-DD', local
-  * **arrivalTime** - arrival time, 'HH:MM', local
-  * **equipment** - IATA (or russian domestic) aircraft/bus/train equipment type code. several letters/digits
-  * **cabin** - cabin class. could be 'F' for 'first', 'C' for 'business', 'W' for comfort, 'Y' for 'economy/couch'
-* **adults** - Adults.
-* **children** - Children.
-* **infants** - Infants.
+* The server must return search results in less than 20 seconds.
+* All responses with a status other than `HTTP 200` are treated as errors. The response body must contain an error description.
+* All responses with the `HTTP 200` status are treated as successful.
+* The `BOOKING_PAGE_DEEPLINK` string is a URL leading to the booking page. The booking page language and currency must match the language and currency provided in the request.
 
-**Please use Fast API tester located in Aviasales Backoffice in order to check the integration format. Contact Integrations Support for credentials**
+### 1.8. Response content
 
-### Valid **state** tag values
+* `/variants` — root element containing flight variants;
+* `//variant` — a complete flight variant;
+* `price` (required) — total price for all passengers for this flight variant;
+* `currency` (required) — currency in which the flight price is specified;
+* `url` (required) — deeplink taking the user to the ticket booking page;
+* `seats` (optional) — number of tickets available for booking at the specified fare. The value must be a number in the `0..9` range. `0` means that no tickets are available. `9` means that 9 or more tickets are available;
+* `commission` (optional) — commission rate for a specific proposal;
+* `segment` — flight segments. The first segment is the outbound journey, and the second segment is the return journey;
+* `segment/flight` — one or more flights. All flights within a segment are in the same direction;
+* `//flight` — information about one flight:
+  * `operatingCarrier` (required) — IATA code of the airline operating the flight;
+  * `marketingCarrier` (optional) — IATA code of the airline marketing the flight. Must be specified if it differs from the operating airline's IATA code (that is, for a codeshare flight);
+  * `number` (required) — flight number;
+  * `departure` (required) — IATA code of the departure airport;
+  * `departureDate` (required) — departure date in `'YYYY-MM-DD'` format, local time;
+  * `departureTime` (required) — departure time in `'HH:MM'` format, local time;
+  * `arrival` (required) — IATA code of the arrival airport;
+  * `arrivalDate` (required) — arrival date in `'YYYY-MM-DD'` format, local time;
+  * `arrivalTime` (required) — arrival time in `'HH:MM'` format, local time;
+  * `equipment` (optional) — IATA code of the aircraft or other vehicle operating the service;
+  * `cabin` (optional) — cabin class. `"Y"` — economy, `"W"` — comfort or premium economy, `"C"` — business, `"F"` — first;
+  * `baggage` (optional) — baggage allowance string in the `{N}PC{WW}x{DDD}` or `{N}PC{WW}x{D}x{D}x{D}` format, where `N` is the number of checked baggage pieces included in the current fare, `WW` is the maximum weight of each piece, `{DDD}` is the sum of dimensions, and `x{D}x{D}x{D}` contains the individual dimensions. Pass an empty value when baggage information is unavailable. Use `0PC` for fares that do not include checked baggage. Dimensions may be omitted. When provided, only one of the following formats is supported: `x{DDD}` or `x{D}x{D}x{D}`;
+  * `handbags` (optional) — cabin baggage allowance string in the `{N}PC{WW}x{DDD}` or `{N}PC{WW}x{D}x{D}x{D}` format, where `N` is the number of cabin baggage pieces included in the current fare, `WW` is the maximum weight of each piece, `{DDD}` is the sum of dimensions, and `x{D}x{D}x{D}` contains the individual dimensions. Pass an empty value when cabin baggage information is unavailable. Use `0PC` for fares that do not include cabin baggage. Dimensions may be omitted. When provided, only one of the following formats is supported: `x{DDD}` or `x{D}x{D}x{D}`;
+  * `personalItem` (optional) — personal item allowance string in the `{N}PC{WW}x{DDD}` or `{N}PC{WW}x{D}x{D}x{D}` format, where `N` is the number of personal items included in the current fare and `WW` is the maximum weight of each item. Pass an empty value when personal item information is unavailable. Use `0PC` for fares that do not include a personal item. Dimensions may be omitted. When provided, only one of the following formats is supported: `x{DDD}` or `x{D}x{D}x{D}`;
+  * `totalBaggageCount` (optional) — total number of checked baggage pieces for all passengers on this flight. Use this field when the number of baggage pieces offered differs from the number of passengers;
+  * `virtualInterline` (optional) — indicates that the passenger must check in again between the flight carrying this flag and the next flight. Possible values: `true|false`;
+  * `isCharter` (optional) — indicates a charter flight. Possible values: `true|false`;
+  * `charterType` (optional) — charter flight type. Possible values: `regular|block`;
+  * `fareCode` (optional) — fare code or fare basis for this flight variant. Please provide the actual `fareCode` value. In some cases, it helps us display fare conditions to the user;
+  * `isBus` (optional)/`isTrain` (optional) — indicates that the segment is part of a multimodal itinerary and is operated by bus/train. Possible values: `true|false`;
+  * `//technicalStop` (optional) — list of technical stops:
+    * `airportCode` — IATA code of the technical stop airport;
+  * `//fare` (optional) — extended fare conditions for this flight. See section 1.9 for combination examples:
+    * `returnBeforeFlight` — information on whether the ticket can be returned before departure:
+      * `available` — accepts `true` or `false`;
+      * `currency` — penalty currency;
+      * `penalty` — penalty amount. If the service is available free of charge, we expect to receive `0`;
+    * `returnAfterFlight` — information on whether the ticket can be returned after departure. The nested tags are the same as for `returnBeforeFlight`;
+    * `changeBeforeFlight` — information on whether the ticket can be exchanged before departure. The nested tags are the same as for `returnBeforeFlight`;
+    * `changeAfterFlight` — information on whether the ticket can be exchanged after departure. The nested tags are the same as for `returnBeforeFlight`.
 
-* **PROCESSING**: temporary state. Payment/confirmation has not been received yet (pending). This state must change to either PAID or CANCELLED within 24 hours. The `<price>` and `<profit>` tags must contain the real amount of the order cost and profit and be positive values other than zero. Orders in the PROCESSING state are not included in the invoice, but since we expect the state to be finalized within 24 hours, situations where non-finalized reservations appear in the reconciliation at the end of the month should not occur.
+### 1.9. Fare condition combination examples
 
-* **PAID**: the order is paid. If no changes are made to the order, the state PAID will remain until the end of the statistics life. In case of any changes, an order in the PAID state can take any state except PROCESSING. The `<price>` and `<profit>` tags must contain the real amount of the order cost and profit and be positive values other than zero. For orders in the PAID state, we expect to be paid a commission in the amount of the value in the `<profit>` tag.
+**Free return or exchange**
 
-* **CANCELLED**: the order is cancelled. A reservation can take this state after the PROCESSING or PAID statees. The `<price>` and `<profit>` tags must contain the real amount of the failed order cost and profit and be positive values other than zero. Orders in the CANCELLED state are not included in the end-of-month invoice, as we do not expect to be paid any commission for them.
+In this example, a return before departure is available. No penalty is charged. The penalty amount is specified as 0 RUB. The currency may be either the currency in which the airline charges its penalties or the ticket price currency.
 
-* **REFUND**: refunds for which Aviasales will return a commission to the partner, as specified in the agreement. A transaction can only be converted to this state from the PAID state. The `<price>` and `<profit>` tags must contain positive values other than zero and should remain the same as the order changed from PAID to REFUND. If the purchase and refund occurred in the same month, orders that changed their state to REFUND are not included in the final invoice, and we do not expect to be paid any commission on them. If the purchase was made in previous months, and we have already get paid a commission for the order, then it must also be changed to the REFUND state in the API, and we will pay the commission for this order back. In order to recalculate the total amount of commission, you need to include a list of refunds into your monthly financial report.
+```xml
+<returnBeforeFlight>
+  <available>true</available>
+  <currency>RUB</currency>
+  <penalty>0.00</penalty>
+</returnBeforeFlight>
+```
 
-* **PAID_REFUND**: orders for which the commission is not returned to the partner, as specified in the agreement. A transaction can only acquire this state after the PAID state. The values in the `<price>` and `<profit>` tags must remain the same as the order moved from PAID to PAID_REFUND. For orders in the PAID_REFUND state, we expect to be paid a commission equal to the values in the `<profit>` tag.
+**Paid return or exchange without a specified penalty amount**
 
-* **PART_REFUND**: a partial refund. A booking can switch from the PAID state to PART_REFUND only if part of the tickets/segments were returned, but at least one paid ticket/segment remains in the order. In this case, the order must acquire the PART_REFUND state. If the returned ticket/segment falls under the REFUND rules (i.e. Aviasales has to return the commission for this part according to the agreement), the price of the booking in the PART_REFUND state must be reduced by the refund amount. The value in `<price>` is equal to the cost of the remaining order price, the value in `<profit>` is reduced accordingly. If returned tickets/segments fall under the rules of PAID_REFUND, we expect to be paid a full commission on the entire order, including the returned part. Do not reduce `<price>` and `<profit>` values in this case.
+In this example, a penalty is charged for a return before departure. The penalty amount and currency are not specified.
 
-### Valid state transitions chart
-![](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/states_transitions.png)
+```xml
+<returnBeforeFlight>
+  <available>true</available>
+</returnBeforeFlight>
+```
 
-### Order lifecycle
-![](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/en_lifecycle.png)
+**Paid return or exchange with a specified penalty amount**
 
+In this example, a penalty is charged for a return before departure. The penalty amount is 2,000 RUB. The currency matches the currency in which the airline charges its penalties.
 
-## Supported directions
+```xml
+<returnBeforeFlight>
+  <available>true</available>
+  <currency>RUB</currency>
+  <penalty>2000.00</penalty>
+</returnBeforeFlight>
+```
 
-### Request example
-`curl 'http://example.ru/api/supported_directions?partner=aviasales&password=secret'`
+**Return or exchange is not allowed**
 
-### Response example:
+In this example, return or exchange is not available. The penalty amount and currency are not specified.
 
-`LON,PAR`
+```xml
+<returnBeforeFlight>
+  <available>false</available>
+</returnBeforeFlight>
+```
 
-`PAR,LON`
+### 1.10. Ticket purchase URL
 
-`...`
+The user will be redirected to the URL from the `variant/url` tag to purchase tickets. Make sure that the query parameters in the `variant/url` URL comply with the [RFC 3986 standard](https://datatracker.ietf.org/doc/html/rfc3986#section-3.4).
 
-`NYC,MOW`
+An additional GET parameter, `marker`, is passed to track sales and associate them with visitors.
 
-`MOW,NYC`
+The ticket purchase URL must be available over HTTPS.
 
-### Response content
+The full booking URL is built as follows:
 
-We expect to receive in response a pair of IATA codes of departure and arrival cities.
+1. Parse the original deeplink URL from the `variant/url` tag.
+2. Add `marker=<marker_value>` to the query parameters.
+3. Encode the query parameter section using `urlencode`.
+
+`marker_value` is a string containing no more than 256 characters. We pass this marker when redirecting the user to the ticket purchase page. If the user makes a booking after the redirect, the marker must be included in the booking information returned in sales statistics.
+
+### 1.11. API response validation
+
+A [Fast API testing tool](https://backoffice.aviasales.ru/gate-tester) is available in Aviasales Backoffice. You can use it to check whether your API complies with our format. Contact Integrations Support to request Backoffice access.
+
+An XML API response can be validated against the [XSD schema](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/search_response_examples/schema.xsd). Example:
+
+```bash
+xmllint --noout --schema schema.xsd search_oneway.xml
+
+search_oneway.xml validates
+```
+
+A JSON API response can be validated against the [JSON schema](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/search_response_examples/schema.json). Example:
+
+```bash
+pip install check-jsonschema
+check-jsonschema --schemafile schema.json search_oneway.json
+
+ok -- validation done
+```
+
+## 2. Sales reporting
+
+### 2.1. Request example
+
+```bash
+curl 'https://example.ru/api/statistics?date1=2012-05-01&date2=2012-06-01&partner=aviasales&password=secret&locale=ru'
+```
+
+The endpoint used to request sales statistics must be available over HTTPS.
+
+### 2.2. Request parameters
+
+* `date1` — date in `YYYY-MM-DD` format;
+* `date2` — date in `YYYY-MM-DD` format;
+* `partner` — partner identifier;
+* `password` — partner password;
+* `locale` — locale (`ru` by default).
+
+### 2.3. Response example
+
+The response must contain all bookings made during the period from `date1` through `date2`, inclusive.
+
+[XML](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/stat_response_examples/stat.xml)
+
+[JSON](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/stat_response_examples/stat.json)
+
+`ABC1000` is an example of an order priced at 70,000 RUB with a 4.5% commission. The order state is `PROCESSING`. This example also applies to orders in the `PAID`, `CANCELLED`, `REFUND`, and `PAID_REFUND` states.
+
+The `ABC1000` order also shows the flights that were actually purchased: two segments, where the first segment is the outbound journey and the second segment is the return journey. Each segment contains two flights with a connection between them.
+
+`DEF2000` is an example of an order priced at 100,000 RUB with a 2.5% commission. The order state is `PART_REFUND`. The order contains two segments, outbound and return. One of the segments, priced at 40,000 RUB, was refunded. The order price in sales statistics was changed to 60,000 RUB, and the order commission was recalculated based on the new price. There is no need to remove the refunded segment from the order.
+
+### 2.4. Response content
+
+* `/bookings` — root element containing booking descriptions;
+* `//booking` — information about one booking;
+* `id` (required) — unique booking identifier;
+* `PNR` (required) — booking PNR. This tag may contain multiple PNRs separated by spaces. Example: `W8W8W Y7Y7Y`;
+* `created_at` (required) — booking date and time in UTC, in `YYYY-MM-DD HH:MM:SS` format;
+* `marker` (required) — marker passed in the `marker` GET parameter when redirecting the user to the ticket purchase page;
+* `price` (required) — booking price;
+* `profit` (required) — Aviasales profit from this booking;
+* `currency` (required) — currency in which the profit and ticket price are specified;
+* `state` (required) — booking state. See section 2.5 for details;
+* `adults` (required) — number of adult passengers;
+* `children` (required) — number of child passengers aged 2 to 12;
+* `infants` (required) — number of infant passengers under 2;
+* `segment` (optional) — information about the flights included in the purchased ticket. The `segment` and `flight` tags/keys in the booking statistics response follow the same structure as the `segment` and `flight` tags/keys in the search response;
+* `//flight` — information about one flight:
+  * `operatingCarrier` — IATA code of the airline operating the flight;
+  * `number` — flight number;
+  * `departure` — IATA code of the departure airport;
+  * `departureDate` — departure date in `'YYYY-MM-DD'` format, local time;
+  * `departureTime` — departure time in `'HH:MM'` format, local time;
+  * `arrival` — IATA code of the arrival airport;
+  * `arrivalDate` — arrival date in `'YYYY-MM-DD'` format, local time;
+  * `arrivalTime` — arrival time in `'HH:MM'` format, local time;
+  * `equipment` — IATA code of the aircraft or other vehicle operating the service;
+  * `cabin` — cabin class: `"Y"` — economy, `"W"` — comfort or premium economy, `"C"` — business, `"F"` — first.
+
+### 2.5. Valid `state` tag values
+
+**`PROCESSING`**
+
+Temporary state. Payment or payment confirmation has not yet been received. An order in the `PROCESSING` state must move to either `PAID` or `CANCELLED` within 3 days.
+
+The `price` and `profit` tags/keys must contain the actual order price and profit. Both values must be greater than zero.
+
+Orders in the `PROCESSING` state are not included in the invoice. However, we expect orders in the `PROCESSING` state to be finalized within 3 days. Therefore, the final monthly report must not contain non-finalized bookings.
+
+**`PAID`**
+
+This state indicates that the order has been paid. If no changes are made to the order, the `PAID` state remains until the end of the statistics retention period. If an order in the `PAID` state is changed, it may move to any state except `PROCESSING`.
+
+The `price` and `profit` tags/keys must contain the actual order price and profit. Both values must be greater than zero.
+
+Aviasales expects to receive the commission specified in the `profit` tag/key for orders in the `PAID` state.
+
+**`CANCELLED`**
+
+This state indicates that the order has been cancelled. An order may move to this state from either `PROCESSING` or `PAID`.
+
+The `price` and `profit` tag/key values must be greater than zero. The `price` tag/key must contain the price of the order the user attempted to book. The `profit` tag/key must contain the commission calculated as a percentage of that price.
+
+Orders in the `CANCELLED` state are not included in the final monthly invoice. Aviasales does not expect to receive commission for them.
+
+**`REFUND`**
+
+This state is assigned to an order when both of the following conditions are met:
+
+* all tickets/segments in the order have been refunded;
+* the agreement with Aviasales states that Aviasales returns commission for refunds.
+
+An order may move to this state only from the `PAID` state.
+
+The `price` and `profit` tag/key values must be greater than zero. The values must remain the same as they were when the order was in the `PAID` state.
+
+If both the purchase and refund took place in the current month, the order is not included in the final monthly invoice. Aviasales does not expect to receive commission for it.
+
+If the purchase took place earlier and Aviasales has already received commission for the order, the order must be moved to the `REFUND` state in the API. Aviasales will return the commission for this order. To recalculate the total commission amount, attach a list of involuntary refunds to the monthly financial report.
+
+**`PAID_REFUND`**
+
+This state is assigned to an order when both of the following conditions are met:
+
+* all tickets/segments in the order have been refunded;
+* the agreement with Aviasales states that Aviasales does not return commission for refunds.
+
+An order may move to this state only from the `PAID` state.
+
+The `price` and `profit` tag/key values must be greater than zero. The values must remain the same as they were when the order was in the `PAID` state.
+
+Aviasales expects to receive the commission specified in the `profit` tag/key for orders in the `PAID_REFUND` state.
+
+**`PART_REFUND`**
+
+This state is assigned to an order when only some of the tickets/segments have been refunded and at least one paid ticket/segment remains in the order.
+
+An order may move to this state only from the `PAID` state.
+
+The `price` and `profit` tag/key values for an order in the `PART_REFUND` state must be changed when all of the following conditions are met:
+
+* the agreement with Aviasales states that Aviasales returns commission for refunds;
+* the order was moved from the `PAID` state to the `PART_REFUND` state;
+* the refunded tickets/segments are covered by the commission refund terms in the agreement.
+
+In this case, the `price` tag/key value is reduced by the refund amount. The `profit` tag/key value is calculated as a percentage of the new `price` tag/key value, that is, the price reduced by the refund amount.
+
+If the agreement with Aviasales states that Aviasales does not return commission for refunds, Aviasales expects to receive the full commission for the entire order, including the refunded tickets/segments. The `price` and `profit` tag/key values must not change.
+
+### 2.6. Valid order state transitions
+
+![Valid order state transitions](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/states_transitions.png)
+
+### 2.7. Booking lifecycle
+
+![Booking lifecycle](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/lifecycle.png)
+
+### 2.8. API response validation
+
+A [Fast API testing tool](https://backoffice.aviasales.ru/gate-tester) is available in Aviasales Backoffice. You can use it to check whether your API complies with our format. Contact Integrations Support to request Backoffice access.
+
+An XML API response can be validated against the [XSD schema](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/stat_response_examples/schema.xsd). Example:
+
+```bash
+xmllint --noout --schema schema.xsd stat.xml
+
+stat.xml validates
+```
+
+A JSON API response can be validated against the [JSON schema](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/stat_response_examples/schema.json). Example:
+
+```bash
+pip install check-jsonschema
+check-jsonschema --schemafile schema.json stat.json
+
+ok -- validation done
+```
+
+## 3. Requesting the list of supported routes
+
+### 3.1. Request example
+
+```bash
+curl 'https://example.ru/api/supported_directions?partner=aviasales&password=secret'
+```
+
+The endpoint used to request the list of supported routes must be available over HTTPS.
+
+### 3.2. Response example
+
+```text
+MOW,LED
+LED,MOW
+...
+MOW,KUF
+KUF,MOW
+```
+
+### 3.3. Response content
+
+The response must contain pairs of departure and arrival city IATA codes. The IATA codes in each pair are separated by a comma. Each response line contains one pair.
