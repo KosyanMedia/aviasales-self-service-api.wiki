@@ -4,11 +4,17 @@
 
 ### 1.1. Request examples
 
-One Way request:`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
+One Way request:
 
-Round Trip request: `curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
+`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
 
-Multi-city (Open Jaw) request:`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&from2=LED&to2=IKT&date2=2017-10-01&from3=IKT&to3=VVO&date3=2017-10-03&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'`
+Round Trip request:
+
+`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&date2=2017-10-01&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub&market=ru'`
+
+Multi-city (Open Jaw) request:
+
+`curl 'https://example.ru/api/search?from=MOW&to=LED&date1=2017-09-25&from2=LED&to2=IKT&date2=2017-10-01&from3=IKT&to3=VVO&date3=2017-10-03&adults=2&children=1&infants=1&cabin=Y&partner=avsl&password=pass&locale=ru&currency=rub'`
 
 The endpoint used to request flight options must be available over HTTPS.
 
