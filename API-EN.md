@@ -232,7 +232,7 @@ The endpoint used to request sales statistics must be available over HTTPS.
 
 ### 2.3. Response example
 
-The response must contain all bookings made during the period from `date1` through `date2`, inclusive.
+The response must contain all bookings made during the period from `date1` through `date2`, inclusive. Regardless of the requested date range, the API response always returns bookings in the final state.
 
 [XML](https://github.com/KosyanMedia/aviasales-self-service-api/blob/master/stat_response_examples/stat.xml)
 
