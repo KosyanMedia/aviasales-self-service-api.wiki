@@ -53,7 +53,6 @@ These files contain examples of the following tags/keys:
 * `changeBeforeFlight`;
 * `changeAfterFlight`;
 * `isCharter`;
-* `charterType`;
 * `technicalStops`.
 
 ### 1.4. Round Trip response example
@@ -115,7 +114,6 @@ These files contain an Open Jaw itinerary example: HKT-SIN, SIN-KUL, KUL-HKT.
   * `totalBaggageCount` (optional) — total number of checked baggage pieces for all passengers on this flight. Use this field when the number of baggage pieces offered differs from the number of passengers;
   * `virtualInterline` (optional) — indicates that the passenger must check in again between the flight carrying this flag and the next flight. Possible values: `true|false`;
   * `isCharter` (optional) — indicates a charter flight. Possible values: `true|false`;
-  * `charterType` (optional) — charter flight type. Possible values: `regular|block`;
   * `fareCode` (optional) — fare code or fare basis for this flight variant. Please provide the actual `fareCode` value. In some cases, it helps us display fare conditions to the user;
   * `isBus` (optional)/`isTrain` (optional) — indicates that the segment is part of a multimodal itinerary and is operated by bus/train. Possible values: `true|false`;
   * `//technicalStop` (optional) — list of technical stops:
