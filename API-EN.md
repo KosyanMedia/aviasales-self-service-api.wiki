@@ -255,7 +255,7 @@ The `ABC1000` order also shows the flights that were actually purchased: two seg
 * `adults` (required) — number of adult passengers;
 * `children` (required) — number of child passengers aged 2 to 12;
 * `infants` (required) — number of infant passengers under 2;
-* `segment` (optional) — information about the flights included in the purchased ticket. The `segment` and `flight` tags/keys in the booking statistics response follow the same structure as the `segment` and `flight` tags/keys in the search response;
+* `segment` (required) — information about the flights included in the purchased ticket. The `segment` and `flight` tags/keys in the booking statistics response follow the same structure as the `segment` and `flight` tags/keys in the search response;
 * `//flight` — information about one flight:
   * `operatingCarrier` — IATA code of the airline operating the flight;
   * `number` — flight number;
